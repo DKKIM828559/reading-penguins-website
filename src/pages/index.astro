@@ -10,6 +10,7 @@ import StickyCTA from '~/components/widgets/StickyCTA.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
 import { Image as AstroImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
 import duoImg from '~/assets/images/picco-pomi-transparent.png';
 import book1Cover from '~/assets/images/book1-cover.jpg';
 import workbookCover from '~/assets/images/book1-workbook-cover.jpg';
@@ -124,20 +125,40 @@ const pillars = [
 ];
 
 /* 3. 콘텐츠 */
-const books = [
-  { no: 'BOOK 1', level: 'L1', title: 'Footprints at the Secret Base' },
-  { no: 'BOOK 2', level: 'L1', title: 'Maple Guards the Cornbread' },
-  { no: 'BOOK 3', level: 'L1', title: "Hoo's There?" },
-];
-const nextBooks = [
-  { no: 'BOOK 4', title: 'Up Goes the Basket!' },
-  { no: 'BOOK 5', title: 'Sled or Fort' },
-  { no: 'BOOK 6', title: 'Shade for Rent' },
-];
 const questions = [
   { ko: '인물은 왜 그렇게 선택했을까?', en: 'Why did she choose that?' },
   { ko: '친구의 마음은 어땠을까?', en: 'How did his friend feel?' },
   { ko: '나라면 어떻게 했을까?', en: 'What would you do?' },
+];
+
+const allBooks = [
+  { n: 1, level: 'L1', title: 'Footprints at the Secret Base' },
+  { n: 2, level: 'L1', title: 'Maple Guards the Cornbread' },
+  { n: 3, level: 'L1', title: "Hoo's There?" },
+  { n: 4, level: 'L2', title: 'Up Goes the Basket!' },
+  { n: 5, level: 'L2', title: 'Sled or Fort' },
+  { n: 6, level: 'L2', title: 'Shade for Rent' },
+];
+// 표지 이미지가 생기면 번호에 맞춰 추가합니다. 없는 권은 임시 표지로 표시됩니다.
+const shelves = [
+  {
+    name: '스토리북',
+    en: 'Storybooks',
+    short: 'STORYBOOK',
+    desc: '종이책과 eBook으로 만나실 수 있습니다. 출간 소식은 카카오톡 채널로 알려드립니다.',
+    aspect: 'aspect-[2/3]',
+    placeholder: 'bg-white',
+    covers: { 1: book1Cover } as Record<number, ImageMetadata>,
+  },
+  {
+    name: '워크북',
+    en: 'Spiral Review for Speaking',
+    short: 'WORKBOOK',
+    desc: '앱 학습을 마친 아이가 다음 책으로 넘어가기 전, 말하기를 다시 꺼내 보는 워크북입니다.',
+    aspect: 'aspect-[7/10]',
+    placeholder: 'bg-[var(--rp-mint)]',
+    covers: { 1: workbookCover } as Record<number, ImageMetadata>,
+  },
 ];
 
 /* 3. 튜터 */
@@ -410,62 +431,57 @@ const faqs = [
       subtitle="피코와 포미, 레베카, 메이플의 이야기. 혼자 챕터북을 읽는 7세 이상 아이를 위한 6권 시리즈입니다."
       classes={H}
     />
-    <div class="grid gap-10 md:grid-cols-2">
-      <figure class="m-0 flex flex-col">
-        <AstroImage
-          src={book1Cover}
-          alt="전이리더스 Book 1 Footprints at the Secret Base 스토리북 표지"
-          widths={[400, 600, 800]}
-          sizes="(max-width: 767px) 100vw, 500px"
-          class="w-full border border-slate-200 shadow-lg"
-        />
-        <figcaption class="mt-5">
-          <p class="text-sm font-bold text-secondary">스토리북</p>
-          <h3 class="mt-1 text-xl font-bold text-heading">종이책과 eBook</h3>
-          <p class="mt-2 text-muted">
-            종이책과 eBook으로 만나실 수 있습니다. 출간 소식은 카카오톡 채널로 알려드립니다.
-          </p>
-        </figcaption>
-      </figure>
-      <figure class="m-0 flex flex-col">
-        <AstroImage
-          src={workbookCover}
-          alt="전이리더스 Book 1 워크북 표지"
-          widths={[400, 600, 800]}
-          sizes="(max-width: 767px) 100vw, 500px"
-          class="w-full border border-slate-200 shadow-lg"
-        />
-        <figcaption class="mt-5">
-          <p class="text-sm font-bold text-secondary">워크북</p>
-          <h3 class="mt-1 text-xl font-bold text-heading" lang="en">Spiral Review for Speaking</h3>
-          <p class="mt-2 text-muted">
-            앱 학습을 마친 아이가 다음 책으로 넘어가기 전, 말하기를 다시 꺼내 보는 워크북입니다.
-          </p>
-        </figcaption>
-      </figure>
-    </div>
-
-    <div class="mt-14 grid gap-8 border-t border-slate-200 pt-8 md:grid-cols-[10rem_1fr_1fr] dark:border-slate-700">
-      <p class="text-xl font-bold text-heading" lang="en">The Great Adventure Squad</p>
-      {
-        [
-          { level: 'L1', items: books },
-          { level: 'L2', items: nextBooks },
-        ].map((g) => (
-          <div lang="en">
-            <p class="text-sm font-bold tracking-widest text-secondary">{g.level}</p>
-            <ul class="mt-3 space-y-2">
-              {g.items.map((b) => (
-                <li class="flex gap-3">
-                  <span class="w-16 shrink-0 text-sm text-muted">{b.no}</span>
-                  <span class="text-lg">{b.title}</span>
-                </li>
-              ))}
-            </ul>
+    {
+      shelves.map((shelf) => (
+        <div class="mt-12 first:mt-0">
+          <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-slate-300/70 pb-3 dark:border-slate-700">
+            <h3 class="text-xl font-bold text-heading">
+              {shelf.name}{' '}
+              <span class="ml-1 text-base font-semibold text-muted" lang="en">
+                {shelf.en}
+              </span>
+            </h3>
+            <p class="text-sm text-muted">{shelf.desc}</p>
           </div>
-        ))
-      }
-    </div>
+          <ul class="grid grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-4 lg:grid-cols-6">
+            {allBooks.map((b) => (
+              <li class="flex flex-col">
+                {shelf.covers[b.n] ? (
+                  <AstroImage
+                    src={shelf.covers[b.n]}
+                    alt={`Book ${b.n} ${b.title} ${shelf.name} 표지`}
+                    widths={[240, 360, 480]}
+                    sizes="(max-width: 1023px) 30vw, 180px"
+                    class:list={['w-full rounded-sm object-cover shadow-md', shelf.aspect]}
+                  />
+                ) : (
+                  <div
+                    class:list={[
+                      'flex w-full flex-col justify-between rounded-sm p-2 shadow-sm sm:p-3 ring-1 ring-slate-300/60',
+                      shelf.aspect,
+                      shelf.placeholder,
+                    ]}
+                    lang="en"
+                  >
+                    <span class="self-end rounded bg-[var(--rp-navy)] px-1.5 py-0.5 text-[10px] font-semibold text-white">
+                      BOOK {b.n} · {b.level}
+                    </span>
+                    <span class="text-xs leading-snug font-bold text-[var(--rp-navy)] sm:text-sm">{b.title}</span>
+                    <span class="text-[10px] font-semibold tracking-wider text-[var(--rp-navy)]/60">{shelf.short}</span>
+                  </div>
+                )}
+                <p class="mt-2.5 text-xs font-semibold text-secondary" lang="en">
+                  BOOK {b.n} · {b.level}
+                </p>
+                <p class="mt-0.5 text-xs leading-snug font-medium text-heading sm:text-sm" lang="en">
+                  {b.title}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
   </WidgetWrapper>
 
   <WidgetWrapper id="sel" containerClass="max-w-6xl">
