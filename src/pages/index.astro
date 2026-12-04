@@ -202,19 +202,28 @@ const lessonFormats = [
 ];
 
 // 원어민 튜터 프로필 (사진은 src/assets/images 에 넣고 photo에 import, bio는 있을 때만 표시)
-const tutors: { photo?: ImageMetadata; alt: string; name: string; role: string; bio?: string }[] = [
-  { photo: tutor1, alt: '원어민 튜터 Ella', name: 'Ella', role: t('UT Austin · 사회학 전공', 'UT Austin · Sociology') },
+const TEXAS = t('원어민 튜터 · 미국 텍사스', 'Native tutor · Texas, USA');
+const tutors: { photo?: ImageMetadata; alt: string; name: string; role: string; school: string; bio?: string }[] = [
+  {
+    photo: tutor1,
+    alt: '원어민 튜터 Ella',
+    name: 'Ella',
+    role: TEXAS,
+    school: t('UT Austin 사회학 전공', 'UT Austin, Sociology'),
+  },
   {
     photo: tutor2,
     alt: '원어민 튜터 Ether',
     name: 'Ether',
-    role: t('UT Austin · 유아교육 전공', 'UT Austin · Early Childhood Education'),
+    role: TEXAS,
+    school: t('UT Austin 유아교육 전공', 'UT Austin, Early Childhood Education'),
   },
   {
     photo: tutor3,
     alt: '원어민 튜터 Jeff',
     name: 'Jeff',
-    role: t('UT Austin · 컴퓨터과학 전공', 'UT Austin · Computer Science'),
+    role: TEXAS,
+    school: t('UT Austin 컴퓨터과학 전공', 'UT Austin, Computer Science'),
   },
 ];
 
@@ -749,6 +758,7 @@ const faqs = [
               )}
               <p class="mt-4 text-lg font-bold text-heading" set:html={tu.name} />
               <p class="mt-1 text-sm font-semibold text-secondary" set:html={tu.role} />
+              <p class="mt-1 text-sm text-muted" set:html={tu.school} />
               {tu.bio && <p class="mt-2 text-muted" set:html={tu.bio} />}
             </li>
           ))
