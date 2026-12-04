@@ -6,9 +6,9 @@ export const KAKAO_CHANNEL = 'https://pf.kakao.com/_lxoiiX';
 export const headerData = {
   links: [
     { text: t('왜 리딩펭귄', 'Why us'), href: getPermalink('/#problem') },
+    { text: t('튜터', 'Tutors'), href: getPermalink('/#tutors') },
     { text: t('프로그램', 'Program'), href: getPermalink('/#program') },
     { text: t('콘텐츠', 'Content'), href: getPermalink('/#books') },
-    { text: t('튜터', 'Tutors'), href: getPermalink('/#tutors') },
     { text: t('자주 묻는 질문', 'FAQ'), href: getPermalink('/#faq') },
   ],
   actions: [{ text: t('카카오톡 채널 추가', 'KakaoTalk'), href: KAKAO_CHANNEL, target: '_blank' }],
