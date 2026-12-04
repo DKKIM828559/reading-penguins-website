@@ -11,6 +11,8 @@ import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
 import { Image as AstroImage } from 'astro:assets';
 import duoImg from '~/assets/images/picco-pomi-transparent.png';
+import book1Cover from '~/assets/images/book1-cover.jpg';
+import workbookCover from '~/assets/images/book1-workbook-cover.jpg';
 import StructuredData from '~/components/common/StructuredData.astro';
 
 import { SITE, I18N } from 'astrowind:config';
@@ -140,7 +142,7 @@ const faqs = [
   <!-- Hero -->
   <Hero2
     tagline="LISTEN · THINK · SPEAK"
-    title="읽고 사고하여 <br class='hidden md:inline' />유창한 영어로 말하게 합니다."
+    title="읽고 사고하여 <span class='md:block'>유창한 영어로 말하게 합니다.</span>"
     subtitle="말할 영어와 생각할 내용을 먼저 채워주고, 그것을 자기 말로 꺼내게 합니다."
     actions={[
       { variant: 'primary', text: CTA_LABEL, href: KAKAO_CHANNEL, target: '_blank', icon: 'tabler:message-circle' },
@@ -270,45 +272,61 @@ const faqs = [
       subtitle="피코와 포미, 레베카, 메이플의 이야기. 혼자 챕터북을 읽는 7세 이상 아이를 위한 6권 시리즈입니다."
       classes={H}
     />
-    <div class="grid gap-6 sm:grid-cols-3">
+    <div class="grid gap-10 md:grid-cols-2">
+      <figure class="m-0 flex flex-col">
+        <AstroImage
+          src={book1Cover}
+          alt="전이리더스 Book 1 Footprints at the Secret Base 스토리북 표지"
+          widths={[400, 600, 800]}
+          sizes="(max-width: 767px) 100vw, 500px"
+          class="w-full border border-slate-200 shadow-lg"
+        />
+        <figcaption class="mt-5">
+          <p class="text-sm font-bold text-secondary">스토리북</p>
+          <h3 class="mt-1 text-xl font-bold text-heading">종이책과 eBook</h3>
+          <p class="mt-2 text-muted">
+            종이책과 eBook으로 만나실 수 있습니다. 출간 소식은 카카오톡 채널로 알려드립니다.
+          </p>
+        </figcaption>
+      </figure>
+      <figure class="m-0 flex flex-col">
+        <AstroImage
+          src={workbookCover}
+          alt="전이리더스 Book 1 워크북 표지"
+          widths={[400, 600, 800]}
+          sizes="(max-width: 767px) 100vw, 500px"
+          class="w-full border border-slate-200 shadow-lg"
+        />
+        <figcaption class="mt-5">
+          <p class="text-sm font-bold text-secondary">워크북</p>
+          <h3 class="mt-1 text-xl font-bold text-heading" lang="en">Spiral Review for Speaking</h3>
+          <p class="mt-2 text-muted">
+            앱 학습을 마친 아이가 다음 책으로 넘어가기 전, 말하기를 다시 꺼내 보는 워크북입니다.
+          </p>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="mt-14 grid gap-8 border-t border-slate-200 pt-8 md:grid-cols-[10rem_1fr_1fr] dark:border-slate-700">
+      <p class="font-heading text-lg font-bold text-heading" lang="en">The Great Adventure Squad</p>
       {
-        books.map((b) => (
-          <div class="flex min-h-[180px] flex-col border border-slate-200 bg-white shadow-sm sm:aspect-[4/5]">
-            <div class="bg-primary px-4 py-3 text-xs tracking-[0.2em] text-white" lang="en">
-              {b.no} · {b.level}
-            </div>
-            <p class="flex-1 px-4 pt-5 font-heading text-2xl leading-snug text-[rgb(22_33_58)]" lang="en">
-              {b.title}
-            </p>
-            <p class="px-4 pb-4 text-xs tracking-[0.3em] text-slate-500" lang="en">
-              CHARLIE WADDLE
-            </p>
+        [
+          { level: 'L1', items: books },
+          { level: 'L2', items: nextBooks },
+        ].map((g) => (
+          <div lang="en">
+            <p class="text-sm font-bold tracking-widest text-secondary">{g.level}</p>
+            <ul class="mt-3 space-y-2">
+              {g.items.map((b) => (
+                <li class="flex gap-3">
+                  <span class="w-16 shrink-0 text-sm text-muted">{b.no}</span>
+                  <span class="font-heading">{b.title}</span>
+                </li>
+              ))}
+            </ul>
           </div>
         ))
       }
-    </div>
-    <div class="mt-8 flex flex-wrap items-baseline gap-x-8 gap-y-2" lang="en">
-      <span class="text-sm font-bold tracking-widest text-secondary">L2 COMING NEXT</span>
-      {
-        nextBooks.map((b) => (
-          <span class="font-heading text-lg">
-            <span class="mr-2 text-xs text-muted">{b.no}</span>
-            {b.title}
-          </span>
-        ))
-      }
-    </div>
-    <div class="mt-12 grid gap-8 border-t border-slate-200 pt-8 md:grid-cols-2 dark:border-slate-700">
-      <div>
-        <h3 class="text-xl font-bold text-heading">종이책과 eBook</h3>
-        <p class="mt-2 text-muted">종이책과 eBook으로 만나실 수 있습니다. 출간 소식은 카카오톡 채널로 알려드립니다.</p>
-      </div>
-      <div>
-        <h3 class="text-xl font-bold text-heading">워크북 <span lang="en">Spiral Review for Speaking</span></h3>
-        <p class="mt-2 text-muted">
-          앱 학습을 마친 아이가 다음 책으로 넘어가기 전, 말하기를 다시 꺼내 보는 워크북입니다.
-        </p>
-      </div>
     </div>
   </WidgetWrapper>
 
@@ -377,7 +395,6 @@ const faqs = [
       </div>
     </div>
   </WidgetWrapper>
-
 
   <FAQs id="faq" tagline="FAQ" title="자주 묻는 질문" items={faqs} schema classes={{ headline: H }}>
     <Fragment slot="bg">
