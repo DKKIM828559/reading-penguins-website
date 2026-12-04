@@ -2,13 +2,15 @@
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero2 from '~/components/widgets/Hero2.astro';
-import Content from '~/components/widgets/Content.astro';
+import Comparison from '~/components/widgets/Comparison.astro';
 import Steps2 from '~/components/widgets/Steps2.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import StickyCTA from '~/components/widgets/StickyCTA.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
 import Headline from '~/components/ui/Headline.astro';
+import { Image as AstroImage } from 'astro:assets';
+import duoImg from '~/assets/images/picco-pomi-transparent.png';
 import StructuredData from '~/components/common/StructuredData.astro';
 
 import { SITE, I18N } from 'astrowind:config';
@@ -16,6 +18,7 @@ import { KAKAO_CHANNEL } from '~/navigation';
 import favIconSvg from '~/assets/favicons/favicon.svg';
 
 const CTA_LABEL = '카카오톡 채널 추가';
+const H = { container: 'max-w-3xl', title: 'text-3xl md:text-[2.5rem]', subtitle: 'text-lg' };
 
 const metadata = {
   title: '리딩펭귄 | 읽고 사고하여 유창한 영어로 말하게 합니다',
@@ -43,6 +46,42 @@ const structuredData = [
   },
 ];
 
+/* 0. 문제 */
+const problems = [
+  {
+    title: '언어는 쓰지 않으면 잊힙니다',
+    text: '영어유치원을 마친 아이에게 필요한 것은 쌓은 영어를 지키는 것이 아니라, 계속 키우는 것입니다.',
+  },
+  {
+    title: '주 1~2회 수업 뒤, 나머지 날은 비어 있습니다',
+    text: '원어민 선생님을 붙여도 아이가 영어로 말하는 날은 일주일에 하루나 이틀입니다. 아이가 만나는 영어도 선생님 한 사람의 영어입니다.',
+  },
+  {
+    title: '그 환경은 돈으로도 만들기 어렵습니다',
+    text: '아이를 원어민처럼 말하게 하는 것은 또래 친구, 다양한 이야기, 넘치는 말할 기회입니다. 이런 환경을 한국에서 인위적으로 만들기는 어렵습니다.',
+  },
+];
+
+/* 2. 솔루션 */
+const pillars = [
+  {
+    no: '채우기',
+    title: '전이리더스 이야기',
+    text: '내레이션과 캐릭터 음성으로 듣는 자체 제작 이야기로, 말할 영어와 생각할 내용을 먼저 채웁니다.',
+  },
+  {
+    no: '꺼내기',
+    title: '피코·포미와 매일 말하기',
+    text: '앱에서 이야기 속 인물이 되어 말하고, 읽은 이야기를 자기 말로 다시 들려줍니다.',
+  },
+  {
+    no: '넓히기',
+    title: '원어민 튜터 레슨',
+    text: '앱에서 키운 말을 사람과의 대화로 넓힙니다. 피코가 답하지 못한 아이의 질문은 레슨으로 이어집니다.',
+  },
+];
+
+/* 3. 콘텐츠 */
 const books = [
   { no: 'BOOK 1', level: 'L1', title: 'Footprints at the Secret Base' },
   { no: 'BOOK 2', level: 'L1', title: 'Maple Guards the Cornbread' },
@@ -53,12 +92,14 @@ const nextBooks = [
   { no: 'BOOK 5', title: 'Sled or Fort' },
   { no: 'BOOK 6', title: 'Shade for Rent' },
 ];
-
 const questions = [
   { ko: '인물은 왜 그렇게 선택했을까?', en: 'Why did she choose that?' },
   { ko: '친구의 마음은 어땠을까?', en: 'How did his friend feel?' },
   { ko: '나라면 어떻게 했을까?', en: 'What would you do?' },
 ];
+
+/* 3. 튜터 */
+const lessonFormats = ['주 1회 40분 · 1:2 클래스', '주 1회 20분 · 1:1 클래스', '주 2회 각 20분 · 1:1 클래스'];
 
 const faqs = [
   {
@@ -96,46 +137,105 @@ const faqs = [
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={structuredData} />
 
+  <!-- Hero -->
   <Hero2
     tagline="LISTEN · THINK · SPEAK"
     title="읽고 사고하여 <br class='hidden md:inline' />유창한 영어로 말하게 합니다."
     subtitle="말할 영어와 생각할 내용을 먼저 채워주고, 그것을 자기 말로 꺼내게 합니다."
     actions={[
       { variant: 'primary', text: CTA_LABEL, href: KAKAO_CHANNEL, target: '_blank', icon: 'tabler:message-circle' },
-      { text: '학습 방식 보기', href: '#method' },
+      { text: '왜 리딩펭귄인가', href: '#problem' },
     ]}
-    image={{ src: '~/assets/images/picco-pomi-ice.jpg', alt: '얼음 위에서 이야기를 만나는 피코와 포미' }}
+    image={{ src: '~/assets/images/characters.jpg', alt: '피코와 포미, 친구들, 그리고 개 메이플', aspect: 'auto' }}
   >
     <Fragment slot="content">
       <p class="mt-6 text-sm text-muted">12월 파일럿 참여 안내를 카카오톡 채널로 보내드립니다.</p>
     </Fragment>
   </Hero2>
 
-  <Content
-    id="method"
-    tagline="Input"
-    title="가르쳐주는 게 아니라 스스로 영어를 습득하게 합니다."
-    items={[
+  <!-- 0. 문제와 탄생 -->
+  <WidgetWrapper id="problem" containerClass="max-w-6xl">
+    <Headline tagline="문제" title="영어유치원에서 쌓은 말하기, 졸업 후에도 자라고 있나요?" classes={H} />
+    <ol class="grid gap-x-10 gap-y-8 md:grid-cols-3">
       {
-        title: '피코와 포미가 이야기를 읽어 줍니다',
-        description: '내레이션과 캐릭터 음성으로 이야기 전체를 소리로 먼저 만납니다.',
+        problems.map((p, i) => (
+          <li class="border-t-2 border-primary pt-5">
+            <span class="text-sm font-bold text-secondary">{`0${i + 1}`}</span>
+            <h3 class="mt-2 text-xl leading-snug font-bold text-heading">{p.title}</h3>
+            <p class="mt-3 text-muted">{p.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+
+    <div class="mt-16 grid gap-8 rounded-lg bg-[rgb(251_247_236)] p-8 md:grid-cols-[1fr_2fr] md:p-12 dark:bg-slate-900">
+      <p class="font-heading text-2xl leading-snug font-bold text-heading">
+        리딩펭귄은 이 공백을 채우려고 시작했습니다.
+      </p>
+      <div class="space-y-4 text-lg text-default">
+        <p>언어를 습득시키는 환경은 한 사람만으로는 완성되지 않습니다.</p>
+        <p>
+          그래서 리딩펭귄은 선생님 한 명이 아니라, 여러 인물과 여러 목소리의 이야기, 그리고 그 이야기를 꺼내어 말할
+          상대로 이루어진 환경을 집 안에 만들었습니다.
+        </p>
+      </div>
+    </div>
+  </WidgetWrapper>
+
+  <!-- 1. 차별점 -->
+  <Comparison
+    id="difference"
+    tagline="차별점"
+    title="선생님 한 명이 아니라, 환경을 드립니다"
+    subtitle="영어유치원을 마친 뒤 많이 선택하는 두 방법과 리딩펭귄을 나란히 놓았습니다."
+    mode="versus"
+    firstColumnLabel=""
+    columns={[{ title: '원어민 방문수업' }, { title: '화상영어' }, { title: '리딩펭귄', highlight: true }]}
+    rows={[
+      { label: '말하는 빈도', values: ['주 1~2회', '예약한 시간', '매일, 아이가 원할 때'] },
+      {
+        label: '만나는 영어',
+        values: ['선생님 한 사람의 영어', '선생님 한 사람의 영어', '여러 인물, 여러 목소리, 여러 상황'],
       },
       {
-        title: '읽는 아이는 읽으며 듣고, 읽기 전인 아이는 들으며 따라옵니다',
-        description: '글자를 읽는 수준과 상관없이 같은 이야기 안에서 영어를 받아들입니다.',
+        label: '말하는 재료',
+        values: ['선생님에 따라 다름', '선생님과 교재에 따라 다름', '소리로 먼저 채운 자체 이야기'],
       },
-      {
-        title: '충분히 쌓이면 자기 말로 꺼냅니다',
-        description: '이야기 속 장면과 표현이 쌓인 뒤에 이해한 내용을 자기 말로 이야기합니다.',
-      },
+      { label: '학습의 순서', values: ['선생님의 계획', '플랫폼의 과정', '듣기, 연기, 다시 말하기, 생각 나누기'] },
+      { label: '부모가 확인하는 것', values: ['선생님의 피드백', '수업 기록', '아이가 실제로 한 말'] },
     ]}
-    image={{ src: '~/assets/images/picco-pomi-transparent.png', alt: '피코와 포미 캐릭터', aspect: 'auto' }}
-  />
+    classes={{ headline: H }}
+  >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-slate-50 dark:bg-transparent"></div>
+    </Fragment>
+  </Comparison>
+
+  <!-- 2. 솔루션 -->
+  <WidgetWrapper id="program" containerClass="max-w-6xl">
+    <Headline
+      tagline="프로그램"
+      title="가르쳐주는 게 아니라 스스로 영어를 습득하게 합니다."
+      subtitle="피코와 포미가 이야기를 읽어 줍니다. 혼자 읽는 아이는 읽으며 듣고, 아직 읽기 전인 아이는 들으며 따라옵니다. 이야기 속 장면과 표현이 충분히 쌓이면, 아이는 이해한 내용을 자기 말로 이야기합니다."
+      classes={H}
+    />
+    <div class="grid gap-x-10 gap-y-8 md:grid-cols-3">
+      {
+        pillars.map((p) => (
+          <div class="border-t-2 border-primary pt-5">
+            <span class="text-sm font-bold text-secondary">{p.no}</span>
+            <h3 class="mt-2 text-xl font-bold text-heading">{p.title}</h3>
+            <p class="mt-3 text-muted">{p.text}</p>
+          </div>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
 
   <Steps2
     id="flow"
-    tagline="How it works"
-    title="이렇게 진행됩니다"
+    tagline="학습 흐름"
+    title="한 챕터는 이렇게 진행됩니다"
     subtitle="한 챕터를 두 부분으로 나눠 할 수 있습니다. 시간이 다 되어 끝나는 것이 아니라, 활동을 마치면 끝납니다."
     items={[
       {
@@ -155,49 +255,25 @@ const faqs = [
         description: '"왜 그랬을까?" 정답 없는 질문에 답하고, 피코와 자유롭게 이야기합니다.',
       },
     ]}
+    classes={{ headline: H }}
   >
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-slate-50 dark:bg-transparent"></div>
     </Fragment>
   </Steps2>
 
-  <WidgetWrapper id="sel" isDark containerClass="max-w-6xl">
-    <Headline
-      tagline="Philosophy & SEL"
-      title="철학과 SEL(Social and Emotional Learning, 사회정서학습)을 전이리더스북 내용과 독후 대화에 연결하고 있습니다."
-      subtitle="이야기를 읽는 데서 끝나지 않습니다. 인물은 왜 그렇게 선택했는지, 친구의 마음은 어땠을지, 나라면 어떻게 했을지. 리딩펭귄은 이야기 속 질문을 독후 대화로 이어, 아이가 영어로 생각을 말하는 경험을 쌓게 합니다."
-      classes={{
-        container: 'max-w-4xl',
-        title: 'text-3xl md:text-4xl leading-snug text-white',
-        subtitle: 'text-slate-300',
-        tagline: 'text-[rgb(250_173_93)]',
-      }}
-    />
-    <div class="grid gap-6 md:grid-cols-3">
-      {
-        questions.map((q) => (
-          <div class="border-t border-white/25 pt-5">
-            <p class="font-heading text-xl text-white">{q.ko}</p>
-            <p class="mt-2 italic text-slate-300" lang="en">
-              {q.en}
-            </p>
-          </div>
-        ))
-      }
-    </div>
-  </WidgetWrapper>
-
+  <!-- 3. 세부: 콘텐츠 -->
   <WidgetWrapper id="books" containerClass="max-w-6xl">
     <Headline
-      tagline="Transitional Readers · 7+"
+      tagline="콘텐츠 · Transitional Readers"
       title="말하기 유창성을 위해 고급 구어체 문장과 개연적 스토리를 담은 어드밴스드 리딩"
       subtitle="피코와 포미, 레베카, 메이플의 이야기. 혼자 챕터북을 읽는 7세 이상 아이를 위한 6권 시리즈입니다."
-      classes={{ container: 'max-w-4xl', title: 'text-3xl md:text-4xl leading-snug' }}
+      classes={H}
     />
     <div class="grid gap-6 sm:grid-cols-3">
       {
         books.map((b) => (
-          <div class="flex min-h-[180px] flex-col sm:aspect-[4/5] border border-slate-200 bg-white shadow-sm">
+          <div class="flex min-h-[180px] flex-col border border-slate-200 bg-white shadow-sm sm:aspect-[4/5]">
             <div class="bg-primary px-4 py-3 text-xs tracking-[0.2em] text-white" lang="en">
               {b.no} · {b.level}
             </div>
@@ -222,34 +298,97 @@ const faqs = [
         ))
       }
     </div>
-    <p class="mt-6 text-muted">종이책과 eBook으로 만나실 수 있습니다. 출간 소식은 카카오톡 채널로 알려드립니다.</p>
+    <div class="mt-12 grid gap-8 border-t border-slate-200 pt-8 md:grid-cols-2 dark:border-slate-700">
+      <div>
+        <h3 class="text-xl font-bold text-heading">종이책과 eBook</h3>
+        <p class="mt-2 text-muted">종이책과 eBook으로 만나실 수 있습니다. 출간 소식은 카카오톡 채널로 알려드립니다.</p>
+      </div>
+      <div>
+        <h3 class="text-xl font-bold text-heading">워크북 <span lang="en">Spiral Review for Speaking</span></h3>
+        <p class="mt-2 text-muted">
+          앱 학습을 마친 아이가 다음 책으로 넘어가기 전, 말하기를 다시 꺼내 보는 워크북입니다.
+        </p>
+      </div>
+    </div>
   </WidgetWrapper>
 
-  <Content
-    id="picco"
-    isReversed
-    tagline="Picco & Pomi"
-    title="100% 일관성을 기대하기 힘든 휴먼 튜터와 달리 피코와 포미의 성의와 열정은 어느 아이에게나 일관적입니다."
-    image={{ src: '~/assets/images/picco-pomi-transparent.png', alt: '피코와 포미 캐릭터', aspect: 'auto' }}
-    classes={{ headline: { container: 'max-w-4xl', title: 'text-3xl md:text-4xl leading-snug' } }}
-  >
-    <Fragment slot="content">
-      아이의 말하기 상대는 언제나 피코와 포미입니다. 아이가 영어로 무언가 말하면, 귀를 쫑긋 세우고 끝까지 들어줍니다.
-      맞든 틀리든 괜찮습니다. 영어로 많이 말해 보는 것이 먼저입니다.
-    </Fragment>
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-slate-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Content>
-
-  <WidgetWrapper id="inspired" containerClass="max-w-4xl">
-    <p class="text-sm font-bold uppercase tracking-widest text-secondary">Inspired by</p>
-    <p class="mt-4 font-heading text-2xl leading-relaxed md:text-3xl" lang="en">
-      This program is inspired by Dr. Stephen Krashen, Dr. Patricia K. Kuhl, and Austin Public Library.
-    </p>
+  <WidgetWrapper id="sel" isDark containerClass="max-w-6xl">
+    <Headline
+      tagline="철학과 사회정서학습"
+      title="철학과 SEL(Social and Emotional Learning, 사회정서학습)을 전이리더스북 내용과 독후 대화에 연결하고 있습니다."
+      subtitle="이야기를 읽는 데서 끝나지 않습니다. 인물은 왜 그렇게 선택했는지, 친구의 마음은 어땠을지, 나라면 어떻게 했을지. 리딩펭귄은 이야기 속 질문을 독후 대화로 이어, 아이가 영어로 생각을 말하는 경험을 쌓게 합니다."
+      classes={{
+        container: 'max-w-3xl',
+        title: 'text-3xl md:text-[2.5rem] text-white',
+        subtitle: 'text-lg text-slate-300',
+      }}
+    />
+    <div class="grid gap-6 md:grid-cols-3">
+      {
+        questions.map((q) => (
+          <div class="border-t border-white/25 pt-5">
+            <p class="font-heading text-xl text-white">{q.ko}</p>
+            <p class="mt-2 text-slate-300 italic" lang="en">
+              {q.en}
+            </p>
+          </div>
+        ))
+      }
+    </div>
   </WidgetWrapper>
 
-  <FAQs id="faq" tagline="FAQ" title="자주 묻는 질문" items={faqs} schema>
+  <!-- 3. 세부: 튜터 -->
+  <WidgetWrapper id="tutors" containerClass="max-w-6xl">
+    <Headline
+      tagline="튜터"
+      title="매일은 피코와 포미가, 대화의 확장은 원어민 튜터가"
+      subtitle="리딩펭귄의 말하기 상대는 두 겹입니다."
+      classes={H}
+    />
+    <div class="grid gap-8 md:grid-cols-2">
+      <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
+        <AstroImage src={duoImg} alt="피코와 포미 캐릭터" width={320} class="h-32 w-auto self-start object-contain" />
+        <p class="mt-6 text-sm font-bold text-secondary">AI 튜터 · 매일</p>
+        <h3 class="mt-2 text-xl leading-snug font-bold text-heading">
+          100% 일관성을 기대하기 힘든 휴먼 튜터와 달리 피코와 포미의 성의와 열정은 어느 아이에게나 일관적입니다.
+        </h3>
+        <p class="mt-3 text-muted">
+          아이의 말하기 상대는 언제나 피코와 포미입니다. 아이가 영어로 무언가 말하면, 귀를 쫑긋 세우고 끝까지
+          들어줍니다. 맞든 틀리든 괜찮습니다. 영어로 많이 말해 보는 것이 먼저입니다.
+        </p>
+      </div>
+      <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
+        <p class="text-sm font-bold text-secondary">원어민 튜터 레슨 · 준비 중</p>
+        <h3 class="mt-2 text-xl leading-snug font-bold text-heading">앱에서 키운 말을 사람과의 대화로 넓힙니다.</h3>
+        <p class="mt-3 text-muted">
+          원어민 튜터는 아이가 읽고 말한 이야기에서 대화를 시작합니다. 피코가 답하지 못한 아이의 질문도 레슨에서
+          이어집니다.
+        </p>
+        <ul class="mt-6 space-y-3">
+          {
+            lessonFormats.map((f) => (
+              <li class="flex items-center gap-3 border-t border-slate-200 pt-3 dark:border-slate-700">
+                <span class="h-2 w-2 shrink-0 rounded-full bg-accent" />
+                {f}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </WidgetWrapper>
+
+  <!-- 4. 그 밖의 것 -->
+  <WidgetWrapper id="inspired" containerClass="max-w-6xl">
+    <div class="border-t border-slate-200 pt-10 dark:border-slate-700">
+      <p class="text-sm font-bold text-secondary">Inspired by</p>
+      <p class="mt-4 max-w-3xl font-heading text-2xl leading-relaxed md:text-3xl" lang="en">
+        This program is inspired by Dr. Stephen Krashen, Dr. Patricia K. Kuhl, and Austin Public Library.
+      </p>
+    </div>
+  </WidgetWrapper>
+
+  <FAQs id="faq" tagline="FAQ" title="자주 묻는 질문" items={faqs} schema classes={{ headline: H }}>
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-slate-50 dark:bg-transparent"></div>
     </Fragment>
@@ -258,6 +397,7 @@ const faqs = [
   <CallToAction
     id="join"
     layout="banner"
+    classes={{ headline: { container: 'text-center mx-auto' } }}
     title="가장 먼저 알려드리겠습니다"
     subtitle="카카오톡 채널을 추가해 두시면 파일럿 참여 안내와 출간 소식을 보내드립니다."
     actions={[{ variant: 'primary', text: CTA_LABEL, href: KAKAO_CHANNEL, target: '_blank' }]}

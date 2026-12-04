@@ -4,9 +4,10 @@ export const KAKAO_CHANNEL = 'https://pf.kakao.com/_lxoiiX';
 
 export const headerData = {
   links: [
-    { text: '학습 방식', href: getPermalink('/#method') },
-    { text: '학습 흐름', href: getPermalink('/#flow') },
-    { text: '전이리더스', href: getPermalink('/#books') },
+    { text: '왜 리딩펭귄', href: getPermalink('/#problem') },
+    { text: '프로그램', href: getPermalink('/#program') },
+    { text: '콘텐츠', href: getPermalink('/#books') },
+    { text: '튜터', href: getPermalink('/#tutors') },
     { text: '자주 묻는 질문', href: getPermalink('/#faq') },
   ],
   actions: [{ text: '카카오톡 채널 추가', href: KAKAO_CHANNEL, target: '_blank' }],
@@ -17,9 +18,10 @@ export const footerData = {
     {
       title: '리딩펭귄',
       links: [
-        { text: '학습 방식', href: getPermalink('/#method') },
-        { text: '학습 흐름', href: getPermalink('/#flow') },
-        { text: '전이리더스', href: getPermalink('/#books') },
+        { text: '왜 리딩펭귄', href: getPermalink('/#problem') },
+        { text: '프로그램', href: getPermalink('/#program') },
+        { text: '콘텐츠', href: getPermalink('/#books') },
+        { text: '튜터', href: getPermalink('/#tutors') },
       ],
     },
     {
