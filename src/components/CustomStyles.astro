@@ -96,6 +96,11 @@
     display: inline;
   }
 
+  /* 영어 섹션 헤드는 줄간격을 조금 좁게 */
+  html:not([data-lang='ko']) .font-heading .t {
+    line-height: 1.15;
+  }
+
   .rp-lang-toggle {
     display: inline-flex;
     border: 1px solid rgb(148 163 184 / 60%);
