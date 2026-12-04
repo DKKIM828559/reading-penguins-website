@@ -2,7 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero2 from '~/components/widgets/Hero2.astro';
-import Comparison from '~/components/widgets/Comparison.astro';
+import { Icon } from 'astro-icon/components';
 import Steps2 from '~/components/widgets/Steps2.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -13,6 +13,8 @@ import { Image as AstroImage } from 'astro:assets';
 import duoImg from '~/assets/images/picco-pomi-transparent.png';
 import book1Cover from '~/assets/images/book1-cover.jpg';
 import workbookCover from '~/assets/images/book1-workbook-cover.jpg';
+import iceImg from '~/assets/images/picco-pomi-ice.jpg';
+import sceneImg from '~/assets/images/story-scene.jpg';
 import StructuredData from '~/components/common/StructuredData.astro';
 
 import { SITE, I18N } from 'astrowind:config';
@@ -20,7 +22,7 @@ import { KAKAO_CHANNEL } from '~/navigation';
 import favIconSvg from '~/assets/favicons/favicon.svg';
 
 const CTA_LABEL = '카카오톡 채널 추가';
-const H = { container: 'max-w-3xl', title: 'text-3xl md:text-[2.5rem]', subtitle: 'text-lg' };
+const H = { container: 'max-w-3xl', title: 'text-3xl md:text-[2.5rem] leading-[1.3]', subtitle: 'text-lg' };
 
 const metadata = {
   title: '리딩펭귄 | 스피킹 유창성을 키우는 영어독서를 만듭니다',
@@ -61,6 +63,44 @@ const problems = [
   {
     title: '그 환경은 돈으로도 만들기 어렵습니다',
     text: '아이를 원어민처럼 말하게 하는 것은 또래 친구, 다양한 이야기, 넘치는 말할 기회입니다. 이런 환경을 한국에서 인위적으로 만들기는 어렵습니다.',
+  },
+];
+
+/* 1. 차별점 */
+const alternatives = [
+  { kind: '사람 한 명', name: '원어민 방문수업' },
+  { kind: '화면 속 한 명', name: '화상영어' },
+];
+const diffRows = [
+  {
+    icon: 'tabler:calendar-event',
+    label: '말하는 빈도',
+    others: ['주 1~2회', '예약한 시간'],
+    rp: '매일, 아이가 원할 때',
+  },
+  {
+    icon: 'tabler:users',
+    label: '만나는 영어',
+    others: ['선생님 한 사람의 영어', '선생님 한 사람의 영어'],
+    rp: '여러 인물, 여러 목소리, 여러 상황',
+  },
+  {
+    icon: 'tabler:book-2',
+    label: '말하는 재료',
+    others: ['선생님에 따라 다름', '선생님과 교재에 따라 다름'],
+    rp: '소리로 먼저 채운 자체 이야기',
+  },
+  {
+    icon: 'tabler:route',
+    label: '학습의 순서',
+    others: ['선생님의 계획', '플랫폼의 과정'],
+    rp: '듣기, 연기, 다시 말하기, 생각 나누기',
+  },
+  {
+    icon: 'tabler:eye',
+    label: '부모가 확인하는 것',
+    others: ['선생님의 피드백', '수업 기록'],
+    rp: '아이가 실제로 한 말',
   },
 ];
 
@@ -150,6 +190,9 @@ const faqs = [
     ]}
     image={{ src: '~/assets/images/characters.jpg', alt: '피코와 포미, 친구들, 그리고 개 메이플', aspect: 'auto' }}
   >
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
+    </Fragment>
     <Fragment slot="content">
       <p class="mt-6 text-sm text-muted">12월 파일럿 참여 안내를 카카오톡 채널로 보내드립니다.</p>
     </Fragment>
@@ -169,64 +212,156 @@ const faqs = [
         ))
       }
     </ol>
+  </WidgetWrapper>
 
-    <div class="mt-16 grid gap-8 rounded-lg bg-[rgb(251_247_236)] p-8 md:grid-cols-[1fr_2fr] md:p-12 dark:bg-slate-900">
-      <p class="font-heading text-2xl leading-snug font-bold text-heading">
-        리딩펭귄은 이 공백을 채우려고 시작했습니다.
-      </p>
-      <div class="space-y-4 text-lg text-default">
-        <p>언어를 습득시키는 환경은 한 사람만으로는 완성되지 않습니다.</p>
-        <p>
-          그래서 리딩펭귄은 선생님 한 명이 아니라, 여러 인물과 여러 목소리의 이야기, 그리고 그 이야기를 꺼내어 말할
-          상대로 이루어진 환경을 집 안에 만들었습니다.
+  <!-- 0-1. 탄생 서사 -->
+  <WidgetWrapper id="origin" containerClass="max-w-6xl">
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[var(--rp-mint)] dark:bg-transparent"></div>
+    </Fragment>
+    <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+      <AstroImage
+        src={iceImg}
+        alt="얼음 위에서 이야기를 만나는 피코와 포미"
+        widths={[480, 720, 960]}
+        sizes="(max-width: 767px) 100vw, 540px"
+        class="w-full rounded-2xl shadow-xl"
+      />
+      <div>
+        <p class="mb-3 text-sm font-bold text-secondary">리딩펭귄의 시작</p>
+        <p class="text-3xl leading-[1.3] font-bold tracking-tight text-heading md:text-[2.5rem]">
+          리딩펭귄은 이 공백을 채우려고 시작했습니다.
         </p>
+        <div class="mt-6 space-y-4 text-lg text-default">
+          <p>언어를 습득시키는 환경은 한 사람만으로는 완성되지 않습니다.</p>
+          <p>
+            그래서 리딩펭귄은 선생님 한 명이 아니라, 여러 인물과 여러 목소리의 이야기, 그리고 그 이야기를 꺼내어 말할
+            상대로 이루어진 환경을 집 안에 만들었습니다.
+          </p>
+        </div>
       </div>
     </div>
   </WidgetWrapper>
 
   <!-- 1. 차별점 -->
-  <Comparison
-    id="difference"
-    tagline="차별점"
-    title="선생님 한 명이 아니라, 환경을 드립니다"
-    subtitle="영어유치원을 마친 뒤 많이 선택하는 두 방법과 리딩펭귄을 나란히 놓았습니다."
-    mode="versus"
-    firstColumnLabel=""
-    columns={[{ title: '원어민 방문수업' }, { title: '화상영어' }, { title: '리딩펭귄', highlight: true }]}
-    rows={[
-      { label: '말하는 빈도', values: ['주 1~2회', '예약한 시간', '매일, 아이가 원할 때'] },
+  <WidgetWrapper id="difference" containerClass="max-w-6xl">
+    <Headline
+      tagline="차별점"
+      title="선생님 한 명이 아니라, 환경을 드립니다"
+      subtitle="영어유치원을 마친 뒤 많이 선택하는 두 방법과 리딩펭귄을 나란히 놓았습니다."
+      classes={H}
+    />
+
+    <!-- 데스크톱: 비교표 -->
+    <div class="hidden overflow-hidden rounded-2xl border border-slate-200 shadow-sm md:block dark:border-slate-700">
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr>
+            <th scope="col" class="w-[22%] bg-white px-6 py-6 dark:bg-slate-900"><span class="sr-only">기준</span></th>
+            {
+              alternatives.map((alt) => (
+                <th scope="col" class="w-[24%] bg-slate-50 px-6 py-6 align-bottom dark:bg-slate-800">
+                  <span class="block text-sm font-medium text-muted">{alt.kind}</span>
+                  <span class="mt-1 block text-xl font-bold text-heading">{alt.name}</span>
+                </th>
+              ))
+            }
+            <th scope="col" class="w-[30%] bg-[var(--rp-navy)] px-6 py-6 align-bottom">
+              <span class="block text-sm font-medium text-[var(--rp-peach)]">환경을 만드는 방법</span>
+              <span class="mt-1 block text-2xl font-bold text-white">리딩펭귄</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            diffRows.map((r) => (
+              <tr class="border-t border-slate-200 dark:border-slate-700">
+                <th scope="row" class="bg-white px-6 py-5 align-middle dark:bg-slate-900">
+                  <span class="flex items-center gap-3 text-lg font-bold text-heading">
+                    <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--rp-mint)] text-primary">
+                      <Icon name={r.icon} class="h-5 w-5" />
+                    </span>
+                    {r.label}
+                  </span>
+                </th>
+                {r.others.map((v) => (
+                  <td class="bg-slate-50 px-6 py-5 align-middle text-lg text-slate-500 dark:bg-slate-800 dark:text-slate-400">
+                    {v}
+                  </td>
+                ))}
+                <td class="bg-[var(--rp-navy)] px-6 py-5 align-middle text-lg font-semibold text-white">
+                  <span class="flex items-start gap-2">
+                    <Icon name="tabler:circle-check-filled" class="mt-1 h-5 w-5 shrink-0 text-[var(--rp-peach)]" />
+                    {r.rp}
+                  </span>
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <!-- 모바일: 기준별 카드 -->
+    <div class="space-y-4 md:hidden">
       {
-        label: '만나는 영어',
-        values: ['선생님 한 사람의 영어', '선생님 한 사람의 영어', '여러 인물, 여러 목소리, 여러 상황'],
-      },
-      {
-        label: '말하는 재료',
-        values: ['선생님에 따라 다름', '선생님과 교재에 따라 다름', '소리로 먼저 채운 자체 이야기'],
-      },
-      { label: '학습의 순서', values: ['선생님의 계획', '플랫폼의 과정', '듣기, 연기, 다시 말하기, 생각 나누기'] },
-      { label: '부모가 확인하는 것', values: ['선생님의 피드백', '수업 기록', '아이가 실제로 한 말'] },
-    ]}
-    classes={{ headline: H }}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-slate-50 dark:bg-transparent"></div>
-    </Fragment>
-  </Comparison>
+        diffRows.map((r) => (
+          <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
+            <div class="flex items-center gap-3 bg-white px-5 py-4 text-lg font-bold text-heading dark:bg-slate-900">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--rp-mint)] text-primary">
+                <Icon name={r.icon} class="h-5 w-5" />
+              </span>
+              {r.label}
+            </div>
+            <dl class="bg-slate-50 px-5 py-3 text-base dark:bg-slate-800">
+              {alternatives.map((alt, i) => (
+                <div class="flex justify-between gap-4 py-1.5">
+                  <dt class="shrink-0 text-muted">{alt.name}</dt>
+                  <dd class="text-right text-slate-500 dark:text-slate-400">{r.others[i]}</dd>
+                </div>
+              ))}
+            </dl>
+            <div class="flex items-start gap-2 bg-[var(--rp-navy)] px-5 py-4 text-base font-semibold text-white">
+              <Icon name="tabler:circle-check-filled" class="mt-0.5 h-5 w-5 shrink-0 text-[var(--rp-peach)]" />
+              <span>
+                <span class="mr-2 text-[var(--rp-peach)]">리딩펭귄</span>
+                {r.rp}
+              </span>
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </WidgetWrapper>
 
   <!-- 2. 솔루션 -->
   <WidgetWrapper id="program" containerClass="max-w-6xl">
-    <Headline
-      tagline="프로그램"
-      title="가르쳐주는 게 아니라 스스로 영어를 습득하게 합니다."
-      subtitle="피코와 포미가 이야기를 읽어 줍니다. 혼자 읽는 아이는 읽으며 듣고, 아직 읽기 전인 아이는 들으며 따라옵니다. 이야기 속 장면과 표현이 충분히 쌓이면, 아이는 이해한 내용을 자기 말로 이야기합니다."
-      classes={H}
-    />
-    <div class="grid gap-x-10 gap-y-8 md:grid-cols-3">
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
+    </Fragment>
+    <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
+      <Headline
+        tagline="프로그램"
+        title="가르쳐주는 게 아니라 스스로 영어를 습득하게 합니다."
+        subtitle="피코와 포미가 이야기를 읽어 줍니다. 혼자 읽는 아이는 읽으며 듣고, 아직 읽기 전인 아이는 들으며 따라옵니다. 이야기 속 장면과 표현이 충분히 쌓이면, 아이는 이해한 내용을 자기 말로 이야기합니다."
+        classes={{ ...H, container: 'mb-0 md:mb-0' }}
+      />
+      <AstroImage
+        src={sceneImg}
+        alt="비밀기지 앞에서 커다란 발자국을 발견한 피코와 포미"
+        widths={[480, 720, 900]}
+        sizes="(max-width: 767px) 100vw, 540px"
+        class="w-full rounded-2xl shadow-xl"
+      />
+    </div>
+    <div class="mt-14 grid gap-6 md:grid-cols-3">
       {
         pillars.map((p) => (
-          <div class="border-t-2 border-primary pt-5">
-            <span class="text-sm font-bold text-secondary">{p.no}</span>
-            <h3 class="mt-2 text-xl font-bold text-heading">{p.title}</h3>
+          <div class="rounded-2xl bg-white p-7 shadow-sm dark:bg-slate-900">
+            <span class="inline-block rounded-full bg-[var(--rp-mint)] px-3 py-1 text-sm font-bold text-primary">
+              {p.no}
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-heading">{p.title}</h3>
             <p class="mt-3 text-muted">{p.text}</p>
           </div>
         ))
@@ -260,12 +395,15 @@ const faqs = [
     classes={{ headline: H }}
   >
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-slate-50 dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-[var(--rp-sky)] dark:bg-transparent"></div>
     </Fragment>
   </Steps2>
 
   <!-- 3. 세부: 콘텐츠 -->
   <WidgetWrapper id="books" containerClass="max-w-6xl">
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
+    </Fragment>
     <Headline
       tagline="콘텐츠 · Transitional Readers"
       title="말하기 유창성을 위해 고급 구어체 문장과 개연적 스토리를 담은 어드밴스드 리딩"
@@ -308,7 +446,7 @@ const faqs = [
     </div>
 
     <div class="mt-14 grid gap-8 border-t border-slate-200 pt-8 md:grid-cols-[10rem_1fr_1fr] dark:border-slate-700">
-      <p class="font-heading text-lg font-bold text-heading" lang="en">The Great Adventure Squad</p>
+      <p class="font-serif text-xl font-semibold text-heading" lang="en">The Great Adventure Squad</p>
       {
         [
           { level: 'L1', items: books },
@@ -320,7 +458,7 @@ const faqs = [
               {g.items.map((b) => (
                 <li class="flex gap-3">
                   <span class="w-16 shrink-0 text-sm text-muted">{b.no}</span>
-                  <span class="font-heading">{b.title}</span>
+                  <span class="font-serif text-lg">{b.title}</span>
                 </li>
               ))}
             </ul>
@@ -330,14 +468,18 @@ const faqs = [
     </div>
   </WidgetWrapper>
 
-  <WidgetWrapper id="sel" isDark containerClass="max-w-6xl">
+  <WidgetWrapper id="sel" containerClass="max-w-6xl">
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[var(--rp-navy)]"></div>
+    </Fragment>
     <Headline
       tagline="철학과 사회정서학습"
       title="철학과 SEL(Social and Emotional Learning, 사회정서학습)을 전이리더스북 내용과 독후 대화에 연결하고 있습니다."
       subtitle="이야기를 읽는 데서 끝나지 않습니다. 인물은 왜 그렇게 선택했는지, 친구의 마음은 어땠을지, 나라면 어떻게 했을지. 리딩펭귄은 이야기 속 질문을 독후 대화로 이어, 아이가 영어로 생각을 말하는 경험을 쌓게 합니다."
       classes={{
         container: 'max-w-3xl',
-        title: 'text-3xl md:text-[2.5rem] text-white',
+        title: 'text-3xl md:text-[2.5rem] leading-[1.3] text-white',
+        tagline: 'text-[var(--rp-peach)]',
         subtitle: 'text-lg text-slate-300',
       }}
     />
@@ -345,8 +487,8 @@ const faqs = [
       {
         questions.map((q) => (
           <div class="border-t border-white/25 pt-5">
-            <p class="font-heading text-xl text-white">{q.ko}</p>
-            <p class="mt-2 text-slate-300 italic" lang="en">
+            <p class="text-xl font-semibold text-white">{q.ko}</p>
+            <p class="mt-2 font-serif text-slate-300 italic" lang="en">
               {q.en}
             </p>
           </div>
@@ -398,7 +540,7 @@ const faqs = [
 
   <FAQs id="faq" tagline="FAQ" title="자주 묻는 질문" items={faqs} schema classes={{ headline: H }}>
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-slate-50 dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-[var(--rp-mint)] dark:bg-transparent"></div>
     </Fragment>
   </FAQs>
 
