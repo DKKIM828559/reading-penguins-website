@@ -727,13 +727,13 @@ const faqs = [
                 <AstroImage
                   src={tu.photo}
                   alt={tu.alt}
-                  widths={[320, 480, 640]}
-                  sizes="(max-width: 639px) 100vw, 360px"
-                  class="aspect-square w-full rounded-2xl object-cover shadow-md"
+                  widths={[176, 352]}
+                  sizes="176px"
+                  class="aspect-square w-40 rounded-full object-cover shadow-md ring-4 ring-white sm:w-44 dark:ring-slate-800"
                 />
               ) : (
-                <div class="flex aspect-square w-full flex-col items-center justify-center gap-3 rounded-2xl border-2 border-dashed border-slate-300 bg-[var(--rp-sky)] text-slate-400 dark:border-slate-600 dark:bg-slate-800">
-                  <Icon name="tabler:user" class="h-16 w-16" />
+                <div class="flex aspect-square w-40 flex-col items-center justify-center gap-1 rounded-full border-2 border-dashed border-slate-300 bg-[var(--rp-sky)] text-slate-400 sm:w-44 dark:border-slate-600 dark:bg-slate-800">
+                  <Icon name="tabler:user" class="h-12 w-12" />
                   <span class="text-sm font-medium" set:html={t('사진 자리', 'Photo')} />
                 </div>
               )}
