@@ -1,0 +1,70 @@
+site:
+  name: 리딩펭귄
+  site: 'https://readingpenguins.com'
+  base: '/'
+  trailingSlash: false
+
+  googleSiteVerificationId: null
+
+# Default SEO metadata
+metadata:
+  title:
+    default: '리딩펭귄 | 읽고 사고하여 유창한 영어로 말하게 합니다'
+    template: '%s | 리딩펭귄'
+  description: "말할 영어와 생각할 내용을 먼저 채워주고, 그것을 자기 말로 꺼내게 합니다."
+  robots:
+    index: true
+    follow: true
+  openGraph:
+    site_name: 리딩펭귄
+    images:
+      - url: '~/assets/images/default.png'
+        width: 1200
+        height: 628
+    type: website
+  twitter:
+    cardType: summary_large_image
+
+i18n:
+  language: ko
+  textDirection: ltr
+
+apps:
+  blog:
+    isEnabled: false # 칼럼 글이 들어오면 true로 (경로 /notes)
+    postsPerPage: 8
+
+    post:
+      isEnabled: true
+      permalink: '/notes/%slug%' # Variables: %slug%, %year%, %month%, %day%, %hour%, %minute%, %second%, %category%
+      robots:
+        index: true
+
+    list:
+      isEnabled: true
+      pathname: 'notes' # Blog main path, you can change this to "articles" (/articles)
+      robots:
+        index: true
+
+    category:
+      isEnabled: true
+      pathname: 'category' # Category main path /category/some-category, you can change this to "group" (/group/some-category)
+      robots:
+        index: true
+
+    tag:
+      isEnabled: true
+      pathname: 'tag' # Tag main path /tag/some-tag, you can change this to "topics" (/topics/some-category)
+      robots:
+        index: false
+
+    isRelatedPostsEnabled: true
+    relatedPostsCount: 4
+
+analytics:
+  vendors:
+    googleAnalytics:
+      id: null # or "G-XXXXXXXXXX"
+
+ui:
+  theme: 'light:only' # Values: "system" | "light" | "dark" | "light:only" | "dark:only"

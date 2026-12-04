@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import logo from '~/assets/images/logo.png';
+---
+
+<Image
+  src={logo}
+  alt="리딩펭귄 Reading Penguins"
+  class="h-10 md:h-11 w-auto"
+  width={420}
+  height={202}
+  loading="eager"
+/>

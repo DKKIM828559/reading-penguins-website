@@ -1,0 +1,56 @@
+---
+// 리딩펭귄 브랜드 토큰.
+// 본문: Pretendard (한글 웹 표준 산세리프), 제목: Noto Serif KR (전이리더스 표지의 세리프 톤과 연결).
+// 색: 표지 상단 띠의 남색을 주색으로, 로고의 파랑과 주황을 보조색으로.
+---
+
+<style is:inline>
+  :root {
+    --aw-font-sans:
+      'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+      system-ui, sans-serif;
+    --aw-font-serif: 'Noto Serif KR', 'Apple SD Gothic Neo', Georgia, serif;
+    --aw-font-heading: 'Noto Serif KR', 'Apple SD Gothic Neo', Georgia, serif;
+
+    --aw-color-primary: rgb(27 42 78);
+    --aw-color-secondary: rgb(58 121 188);
+    --aw-color-accent: rgb(245 144 41);
+
+    --aw-color-text-heading: rgb(22 33 58);
+    --aw-color-text-default: rgb(33 41 60);
+    --aw-color-text-muted: rgb(33 41 60 / 68%);
+    --aw-color-bg-page: rgb(255 255 255);
+
+    --aw-color-bg-page-dark: rgb(13 19 33);
+
+    ::selection {
+      background-color: rgb(58 121 188 / 20%);
+    }
+  }
+
+  .dark {
+    --aw-font-sans:
+      'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic',
+      system-ui, sans-serif;
+    --aw-font-serif: 'Noto Serif KR', 'Apple SD Gothic Neo', Georgia, serif;
+    --aw-font-heading: 'Noto Serif KR', 'Apple SD Gothic Neo', Georgia, serif;
+
+    --aw-color-primary: rgb(127 176 234);
+    --aw-color-secondary: rgb(127 176 234);
+    --aw-color-accent: rgb(250 173 93);
+
+    --aw-color-text-heading: rgb(240 243 249);
+    --aw-color-text-default: rgb(220 227 240);
+    --aw-color-text-muted: rgb(220 227 240 / 66%);
+    --aw-color-bg-page: rgb(13 19 33);
+
+    ::selection {
+      background-color: rgb(127 176 234 / 30%);
+      color: white;
+    }
+  }
+
+  html {
+    word-break: keep-all;
+  }
+</style>
