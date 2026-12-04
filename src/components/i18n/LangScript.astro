@@ -6,6 +6,10 @@
 
 <script is:inline>
   (function () {
+    // 사이트 제작 중: 한국어 기본, 자동 전환 끔.
+    // 영어 우선 + 한국 접속 시 자동 전환으로 되돌리려면 DEFAULT_LANG = 'en', AUTO_KO = true
+    const DEFAULT_LANG = 'ko';
+    const AUTO_KO = false;
     const KEY = 'rp-lang';
     const root = document.documentElement;
     let busy = false;
@@ -108,10 +112,10 @@
     }
 
     const saved = stored();
-    setLang(saved === 'ko' || saved === 'en' ? saved : 'en');
+    setLang(saved === 'ko' || saved === 'en' ? saved : DEFAULT_LANG);
     document.addEventListener('astro:page-load', init);
     document.addEventListener('DOMContentLoaded', init);
-    if (!saved && inKorea()) {
+    if (AUTO_KO && !saved && inKorea()) {
       setTimeout(function () {
         if (!stored()) switchTo('ko', true);
       }, 3000);
