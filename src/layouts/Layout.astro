@@ -4,7 +4,6 @@ import '@fontsource/noto-serif-kr/700.css';
 import '@fontsource-variable/inter';
 import '~/assets/styles/tailwind.css';
 
-
 import { I18N } from 'astrowind:config';
 
 import CommonMeta from '~/components/common/CommonMeta.astro';
@@ -15,6 +14,7 @@ import Metadata from '~/components/common/Metadata.astro';
 import SiteVerification from '~/components/common/SiteVerification.astro';
 import Analytics from '~/components/common/Analytics.astro';
 import Intersect from '~/components/common/Intersect.astro';
+import LangScript from '~/components/i18n/LangScript.astro';
 
 // Comment the line below to disable View Transitions
 import { ClientRouter } from 'astro:transitions';
@@ -26,12 +26,13 @@ export interface Props {
 }
 
 const { metadata = {} } = Astro.props;
-const { language, textDirection } = I18N;
+const { textDirection } = I18N;
 ---
 
 <!doctype html>
-<html lang={language} dir={textDirection} class="2xl:text-[20px]">
+<html lang="en" data-lang="en" dir={textDirection} class="2xl:text-[20px]">
   <head>
+    <LangScript />
     <CommonMeta />
     <Favicons />
     <CustomStyles />
@@ -39,7 +40,6 @@ const { language, textDirection } = I18N;
     <Metadata {...metadata} />
     <SiteVerification />
     <Analytics />
-
 
     <!-- Comment the line below to disable View Transitions -->
     <ClientRouter fallback="swap" />

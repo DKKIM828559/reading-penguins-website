@@ -60,7 +60,64 @@
   }
 
   /* 영어 문장·책 제목: Inter */
-  [lang='en'] {
+  [lang='en']:not(.t-en):not(html) {
     font-family: 'Inter Variable', Inter, system-ui, sans-serif;
+  }
+
+  /* 이중 언어 텍스트 */
+  .t {
+    display: inline-block;
+    max-width: 100%;
+    backface-visibility: hidden;
+  }
+  .t-ko,
+  html[data-lang='ko'] .t-en,
+  .t.show-ko > .t-en,
+  .only-ko {
+    display: none;
+  }
+  html[data-lang='ko'] .t-ko,
+  .t.show-ko > .t-ko {
+    display: inline;
+  }
+  html[data-lang='ko'] .t.show-en > .t-ko {
+    display: none;
+  }
+  html[data-lang='ko'] .t.show-en > .t-en {
+    display: inline;
+  }
+  .only-ko-inline {
+    display: none;
+  }
+  html[data-lang='ko'] .only-ko {
+    display: block;
+  }
+  html[data-lang='ko'] .only-ko-inline {
+    display: inline;
+  }
+
+  .rp-lang-toggle {
+    display: inline-flex;
+    border: 1px solid rgb(148 163 184 / 60%);
+    border-radius: 9999px;
+    padding: 2px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .rp-lang-toggle button {
+    border-radius: 9999px;
+    padding: 4px 10px;
+    line-height: 1.2;
+    color: var(--aw-color-text-muted);
+    cursor: pointer;
+  }
+  html:not([data-lang='ko']) .rp-lang-toggle [data-set-lang='en'],
+  html[data-lang='ko'] .rp-lang-toggle [data-set-lang='ko'] {
+    background: var(--rp-navy);
+    color: white;
+  }
+  .rp-lang-toggle button:focus-visible {
+    outline: 2px solid var(--aw-color-secondary);
+    outline-offset: 2px;
   }
 </style>

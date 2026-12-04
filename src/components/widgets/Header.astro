@@ -1,6 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Logo from '~/components/Logo.astro';
+import LangToggle from '~/components/i18n/LangToggle.astro';
 import ToggleTheme from '~/components/common/ToggleTheme.astro';
 import ToggleMenu from '~/components/common/ToggleMenu.astro';
 import Button from '~/components/ui/Button.astro';
@@ -91,7 +92,8 @@ const persistKey = `header-${Array.from(
         <a class="flex items-center" href={getHomePermalink()}>
           <Logo />
         </a>
-        <div class="flex items-center lg:hidden">
+        <div class="flex items-center gap-2 lg:hidden">
+          <LangToggle />
           <ToggleMenu />
         </div>
       </div>
@@ -141,7 +143,7 @@ const persistKey = `header-${Array.from(
                     ]}
                     href={href}
                   >
-                    {text}
+                    <Fragment set:html={text} />
                   </a>
                 )}
               </li>
@@ -172,7 +174,8 @@ const persistKey = `header-${Array.from(
           </div>
           {
             actions?.length ? (
-              <span class="ml-4 rtl:ml-0 rtl:mr-4">
+              <span class="ml-4 flex items-center rtl:ml-0 rtl:mr-4">
+                <LangToggle class="mr-1 hidden lg:inline-flex" />
                 {actions.map((btnProps) => (
                   <Button {...btnProps} class="ml-2 py-2.5 px-5.5 lg:px-6 font-semibold shadow-none text-sm w-auto" />
                 ))}

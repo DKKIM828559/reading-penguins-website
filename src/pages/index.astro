@@ -21,8 +21,9 @@ import StructuredData from '~/components/common/StructuredData.astro';
 import { SITE, I18N } from 'astrowind:config';
 import { KAKAO_CHANNEL } from '~/navigation';
 import favIconSvg from '~/assets/favicons/favicon.svg';
+import { t } from '~/utils/i18n';
 
-const CTA_LABEL = '카카오톡 채널 추가';
+const CTA_LABEL = t('카카오톡 채널 추가', 'Add our KakaoTalk channel');
 const H = { container: 'max-w-3xl', title: 'text-3xl md:text-[2.5rem] leading-[1.3]', subtitle: 'text-lg' };
 
 const metadata = {
@@ -54,73 +55,94 @@ const structuredData = [
 /* 0. 문제 */
 const problems = [
   {
-    title: '언어는 쓰지 않으면 잊힙니다',
-    text: '영어유치원을 마친 아이에게 필요한 것은 쌓은 영어를 지키는 것이 아니라, 계속 키우는 것입니다.',
+    title: t('언어는 쓰지 않으면 잊힙니다', 'A language you don’t use fades'),
+    text: t(
+      '영어유치원을 마친 아이에게 필요한 것은 쌓은 영어를 지키는 것이 아니라, 계속 키우는 것입니다.',
+      'After English kindergarten, the goal is not to protect the English your child has built, but to keep it growing.'
+    ),
   },
   {
-    title: '주 1~2회 수업 뒤, 나머지 날은 비어 있습니다',
-    text: '원어민 선생님을 붙여도 아이가 영어로 말하는 날은 일주일에 하루나 이틀입니다. 아이가 만나는 영어도 선생님 한 사람의 영어입니다.',
+    title: t('주 1~2회 수업 뒤, 나머지 날은 비어 있습니다', 'One or two lessons a week leave the other days empty'),
+    text: t(
+      '원어민 선생님을 붙여도 아이가 영어로 말하는 날은 일주일에 하루나 이틀입니다. 아이가 만나는 영어도 선생님 한 사람의 영어입니다.',
+      'Even with a native speaking tutor, your child speaks English only one or two days a week, and hears only one person’s English.'
+    ),
   },
   {
-    title: '그 환경은 돈으로도 만들기 어렵습니다',
-    text: '아이를 원어민처럼 말하게 하는 것은 또래 친구, 다양한 이야기, 넘치는 말할 기회입니다. 이런 환경을 한국에서 인위적으로 만들기는 어렵습니다.',
+    title: t('그 환경은 돈으로도 만들기 어렵습니다', 'That environment is hard to buy'),
+    text: t(
+      '아이를 원어민처럼 말하게 하는 것은 또래 친구, 다양한 이야기, 넘치는 말할 기회입니다. 이런 환경을 한국에서 인위적으로 만들기는 어렵습니다.',
+      'What makes children sound like native speakers is friends their age, many different stories, and endless chances to speak. That environment is hard to create in Korea.'
+    ),
   },
 ];
 
 /* 1. 차별점 */
 const alternatives = [
-  { kind: '사람 한 명', name: '원어민 방문수업' },
-  { kind: '화면 속 한 명', name: '화상영어' },
+  { kind: t('사람 한 명', 'One person'), name: t('원어민 방문수업', 'Native tutor at home') },
+  { kind: t('화면 속 한 명', 'One person on a screen'), name: t('화상영어', 'Online English lessons') },
 ];
 const diffRows = [
   {
     icon: 'tabler:calendar-event',
-    label: '말하는 빈도',
-    others: ['주 1~2회', '예약한 시간'],
-    rp: '매일, 아이가 원할 때',
+    label: t('말하는 빈도', 'How often they speak'),
+    others: [t('주 1~2회', '1 or 2 times a week'), t('예약한 시간', 'At booked times')],
+    rp: t('매일, 아이가 원할 때', 'Every day, whenever they want'),
   },
   {
     icon: 'tabler:users',
-    label: '만나는 영어',
-    others: ['선생님 한 사람의 영어', '선생님 한 사람의 영어'],
-    rp: '여러 인물, 여러 목소리, 여러 상황',
+    label: t('만나는 영어', 'The English they hear'),
+    others: [t('선생님 한 사람의 영어', 'One teacher’s English'), t('선생님 한 사람의 영어', 'One teacher’s English')],
+    rp: t('여러 인물, 여러 목소리, 여러 상황', 'Many characters, voices, and situations'),
   },
   {
     icon: 'tabler:book-2',
-    label: '말하는 재료',
-    others: ['선생님에 따라 다름', '선생님과 교재에 따라 다름'],
-    rp: '소리로 먼저 채운 자체 이야기',
+    label: t('말하는 재료', 'What they talk about'),
+    others: [
+      t('선생님에 따라 다름', 'Depends on the teacher'),
+      t('선생님과 교재에 따라 다름', 'Depends on the teacher and materials'),
+    ],
+    rp: t('소리로 먼저 채운 자체 이야기', 'Original stories they have already heard'),
   },
   {
     icon: 'tabler:route',
-    label: '학습의 순서',
-    others: ['선생님의 계획', '플랫폼의 과정'],
-    rp: '듣기, 연기, 다시 말하기, 생각 나누기',
+    label: t('학습의 순서', 'Learning sequence'),
+    others: [t('선생님의 계획', 'The teacher’s plan'), t('플랫폼의 과정', 'The platform’s course')],
+    rp: t('듣기, 연기, 다시 말하기, 생각 나누기', 'Listen, act, retell, share thoughts'),
   },
   {
     icon: 'tabler:eye',
-    label: '부모가 확인하는 것',
-    others: ['선생님의 피드백', '수업 기록'],
-    rp: '아이가 실제로 한 말',
+    label: t('부모가 확인하는 것', 'What parents can check'),
+    others: [t('선생님의 피드백', 'Teacher feedback'), t('수업 기록', 'Lesson records')],
+    rp: t('아이가 실제로 한 말', 'What the child actually said'),
   },
 ];
 
 /* 2. 솔루션 */
 const pillars = [
   {
-    no: '채우기',
-    title: '전이리더스 이야기',
-    text: '내레이션과 캐릭터 음성으로 듣는 자체 제작 이야기로, 말할 영어와 생각할 내용을 먼저 채웁니다.',
+    no: t('채우기', 'Fill'),
+    title: t('전이리더스 이야기', 'Transitional Readers stories'),
+    text: t(
+      '내레이션과 캐릭터 음성으로 듣는 자체 제작 이야기로, 말할 영어와 생각할 내용을 먼저 채웁니다.',
+      'Original stories told through narration and character voices fill children with English to say and ideas to think about.'
+    ),
   },
   {
-    no: '꺼내기',
-    title: '피코·포미와 매일 말하기',
-    text: '앱에서 이야기 속 인물이 되어 말하고, 읽은 이야기를 자기 말로 다시 들려줍니다.',
+    no: t('꺼내기', 'Bring out'),
+    title: t('피코·포미와 매일 말하기', 'Talk every day with Picco and Pomi'),
+    text: t(
+      '앱에서 이야기 속 인물이 되어 말하고, 읽은 이야기를 자기 말로 다시 들려줍니다.',
+      'In the app, children speak as characters in the story and retell it in their own words.'
+    ),
   },
   {
-    no: '넓히기',
-    title: '원어민 튜터 레슨',
-    text: '앱에서 키운 말을 사람과의 대화로 넓힙니다. 피코가 답하지 못한 아이의 질문은 레슨으로 이어집니다.',
+    no: t('넓히기', 'Expand'),
+    title: t('원어민 튜터 레슨', 'Lessons with native tutors'),
+    text: t(
+      '앱에서 키운 말을 사람과의 대화로 넓힙니다. 피코가 답하지 못한 아이의 질문은 레슨으로 이어집니다.',
+      'Children carry the language they built in the app into real conversations. Questions Picco couldn’t answer continue in the lesson.'
+    ),
   },
 ];
 
@@ -142,19 +164,27 @@ const allBooks = [
 // 표지 이미지가 생기면 번호에 맞춰 추가합니다. 없는 권은 임시 표지로 표시됩니다.
 const shelves = [
   {
-    name: '스토리북',
+    name: t('스토리북', 'Storybooks'),
     en: 'Storybooks',
+    enKoOnly: true,
     short: 'STORYBOOK',
-    desc: '종이책과 eBook으로 만나실 수 있습니다. 출간 소식은 카카오톡 채널로 알려드립니다.',
+    desc: t(
+      '종이책과 eBook으로 만나실 수 있습니다. 출간 소식은 카카오톡 채널로 알려드립니다.',
+      'Available in print and as eBooks. We’ll share release news through our KakaoTalk channel.'
+    ),
     aspect: 'aspect-[2/3]',
     placeholder: 'bg-white',
     covers: { 1: book1Cover } as Record<number, ImageMetadata>,
   },
   {
-    name: '워크북',
+    name: t('워크북', 'Workbooks'),
     en: 'Spiral Review for Speaking',
+    enKoOnly: false,
     short: 'WORKBOOK',
-    desc: '앱 학습을 마친 아이가 다음 책으로 넘어가기 전, 말하기를 다시 꺼내 보는 워크북입니다.',
+    desc: t(
+      '앱 학습을 마친 아이가 다음 책으로 넘어가기 전, 말하기를 다시 꺼내 보는 워크북입니다.',
+      'For children who have finished the app lessons, a workbook to bring their speaking back out before the next book.'
+    ),
     aspect: 'aspect-[7/10]',
     placeholder: 'bg-[var(--rp-mint)]',
     covers: { 1: workbookCover } as Record<number, ImageMetadata>,
@@ -162,37 +192,54 @@ const shelves = [
 ];
 
 /* 3. 튜터 */
-const lessonFormats = ['주 1회 40분 · 1:2 클래스', '주 1회 20분 · 1:1 클래스', '주 2회 각 20분 · 1:1 클래스'];
+const lessonFormats = [
+  t('주 1회 40분 · 1:2 클래스', 'Once a week, 40 min · 1:2 class'),
+  t('주 1회 20분 · 1:1 클래스', 'Once a week, 20 min · 1:1 class'),
+  t('주 2회 각 20분 · 1:1 클래스', 'Twice a week, 20 min each · 1:1 class'),
+];
 
 const faqs = [
   {
-    title: '몇 살부터 할 수 있나요?',
-    description:
+    title: t('몇 살부터 할 수 있나요?', 'What age is it for?'),
+    description: t(
       '영어발화 프로그램은 4세 이상입니다. 짧은 이야기를 듣고 따라가며, 짧은 문장으로 따라 말할 수 있는 아이에게 맞습니다. 4~6세는 보호자 보조 하에, 7세 이상은 혼자 이용할 수 있습니다. 전이리더스 책은 혼자 챕터북을 읽는 7세 이상 아이를 위한 것입니다.',
+      'The speaking program is for ages 4 and up. It suits children who can follow a short story by listening and repeat short sentences. Children aged 4 to 6 use it with a parent nearby; children 7 and up can use it on their own. The Transitional Readers books are for children 7 and up who read chapter books on their own.'
+    ),
   },
   {
-    title: '영어를 처음 접하는 아이도 할 수 있나요?',
-    description:
+    title: t('영어를 처음 접하는 아이도 할 수 있나요?', 'Can a complete beginner use it?'),
+    description: t(
       '리딩펭귄은 영어 초보자용 프로그램이 아닙니다. 짧은 이야기를 듣고 따라갈 수 있는 정도의 영어가 준비된 아이에게 가장 잘 맞습니다.',
+      'Reading Penguins is not a program for English beginners. It works best for children who already have enough English to follow a short story by listening.'
+    ),
   },
   {
-    title: '한 번에 얼마나 걸리나요?',
-    description:
+    title: t('한 번에 얼마나 걸리나요?', 'How long does one session take?'),
+    description: t(
       '한 챕터를 두 부분으로 나눠 할 수 있고, 중단한 곳에서 이어집니다. 안내 시간은 파일럿에서 실제로 측정한 뒤 알려드립니다.',
+      'Each chapter can be done in two parts, and children pick up where they left off. We will share session times after measuring them in the pilot.'
+    ),
   },
   {
-    title: '무엇이 필요한가요?',
-    description:
+    title: t('무엇이 필요한가요?', 'What do we need?'),
+    description: t(
       '태블릿과 헤드셋입니다. 인터넷 브라우저에서 바로 열리므로 앱을 내려받지 않아도 됩니다. 아이 목소리를 들어야 하므로 마이크 사용을 허용해 주세요.',
+      'A tablet and a headset. It opens right in a web browser, so there is no app to download. Please allow microphone access so we can hear your child’s voice.'
+    ),
   },
   {
-    title: '보호자는 무엇을 하나요?',
-    description:
+    title: t('보호자는 무엇을 하나요?', 'What does the parent do?'),
+    description: t(
       '기기를 준비하고, 헤드셋을 씌워 주고, 시작과 이어하기를 눌러 주세요. 그다음은 옆에서 지켜봐 주시면 됩니다. 말하기 상대는 피코와 포미가 맡습니다. 답을 알려주거나 따라 말하게 하지 않는 것을 권장합니다.',
+      'Set up the device, put the headset on, and tap Start or Continue. After that, just stay nearby. Picco and Pomi are the speaking partners. We recommend not giving answers or having your child repeat after you.'
+    ),
   },
   {
-    title: '지금 이용할 수 있나요?',
-    description: '12월 파일럿을 준비하고 있습니다. 카카오톡 채널을 추가해 두시면 참여 안내를 가장 먼저 보내드립니다.',
+    title: t('지금 이용할 수 있나요?', 'Can we use it now?'),
+    description: t(
+      '12월 파일럿을 준비하고 있습니다. 카카오톡 채널을 추가해 두시면 참여 안내를 가장 먼저 보내드립니다.',
+      'We are preparing a December pilot. Add our KakaoTalk channel and we will send you the invitation first.'
+    ),
   },
 ];
 ---
@@ -203,11 +250,17 @@ const faqs = [
   <!-- Hero -->
   <Hero2
     tagline="LISTEN · THINK · SPEAK"
-    title="<span class='md:whitespace-nowrap'>스피킹 유창성을 키우는</span> <span class='md:block'>영어독서를 만듭니다.</span>"
-    subtitle="생각을 먼저 채워주고, 자신의 언어로 표현하게 합니다."
+    title={t(
+      "<span class='md:whitespace-nowrap'>스피킹 유창성을 키우는</span> <span class='md:block'>영어독서를 만듭니다.</span>",
+      "<span class='md:whitespace-nowrap'>English reading that</span> <span class='md:block'>grows speaking fluency.</span>"
+    )}
+    subtitle={t(
+      '생각을 먼저 채워주고, 자신의 언어로 표현하게 합니다.',
+      'We fill the thinking first, then let children express it in their own words.'
+    )}
     actions={[
       { variant: 'primary', text: CTA_LABEL, href: KAKAO_CHANNEL, target: '_blank', icon: 'tabler:message-circle' },
-      { text: '왜 리딩펭귄인가', href: '#problem' },
+      { text: t('왜 리딩펭귄인가', 'Why Reading Penguins'), href: '#problem' },
     ]}
     image={{ src: '~/assets/images/characters.jpg', alt: '피코와 포미, 친구들, 그리고 개 메이플', aspect: 'auto' }}
   >
@@ -215,20 +268,33 @@ const faqs = [
       <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
     </Fragment>
     <Fragment slot="content">
-      <p class="mt-6 text-sm text-muted">12월 파일럿 참여 안내를 카카오톡 채널로 보내드립니다.</p>
+      <p
+        class="mt-6 text-sm text-muted"
+        set:html={t(
+          '12월 파일럿 참여 안내를 카카오톡 채널로 보내드립니다.',
+          'We’ll send December pilot invitations through our KakaoTalk channel.'
+        )}
+      />
     </Fragment>
   </Hero2>
 
   <!-- 0. 문제와 탄생 -->
   <WidgetWrapper id="problem" containerClass="max-w-6xl">
-    <Headline tagline="문제" title="힘들게 싹 틔운 발화와 유창성, 지금도 잘 자라고 있나요?" classes={H} />
+    <Headline
+      tagline={t('문제', 'The problem')}
+      title={t(
+        '힘들게 싹 틔운 발화와 유창성, 지금도 잘 자라고 있나요?',
+        'Your child worked hard to start speaking English. Is that fluency still growing?'
+      )}
+      classes={H}
+    />
     <ol class="grid gap-x-10 gap-y-8 md:grid-cols-3">
       {
         problems.map((p, i) => (
           <li class="border-t-2 border-primary pt-5">
             <span class="text-sm font-bold text-secondary">{`0${i + 1}`}</span>
-            <h3 class="mt-2 text-xl leading-snug font-bold text-heading">{p.title}</h3>
-            <p class="mt-3 text-muted">{p.text}</p>
+            <h3 class="mt-2 text-xl leading-snug font-bold text-heading" set:html={p.title} />
+            <p class="mt-3 text-muted" set:html={p.text} />
           </li>
         ))
       }
@@ -249,16 +315,24 @@ const faqs = [
         class="w-full rounded-2xl shadow-xl"
       />
       <div>
-        <p class="mb-3 text-sm font-bold text-secondary">리딩펭귄의 시작</p>
-        <p class="font-heading text-3xl leading-[1.3] font-bold tracking-tight text-heading md:text-[2.5rem]">
-          리딩펭귄은 이 공백을 채우려고 시작했습니다.
-        </p>
+        <p class="mb-3 text-sm font-bold text-secondary" set:html={t('리딩펭귄의 시작', 'How it began')} />
+        <p
+          class="font-heading text-3xl leading-[1.3] font-bold tracking-tight text-heading md:text-[2.5rem]"
+          set:html={t('리딩펭귄은 이 공백을 채우려고 시작했습니다.', 'Reading Penguins began to fill that gap.')}
+        />
         <div class="mt-6 space-y-4 text-lg text-default">
-          <p>언어를 습득시키는 환경은 한 사람만으로는 완성되지 않습니다.</p>
-          <p>
-            그래서 리딩펭귄은 선생님 한 명이 아니라, 여러 인물과 여러 목소리의 이야기, 그리고 그 이야기를 꺼내어 말할
-            상대로 이루어진 환경을 집 안에 만들었습니다.
-          </p>
+          <p
+            set:html={t(
+              '언어를 습득시키는 환경은 한 사람만으로는 완성되지 않습니다.',
+              'No single person can create a complete environment for learning a language.'
+            )}
+          />
+          <p
+            set:html={t(
+              '그래서 리딩펭귄은 선생님 한 명이 아니라, 여러 인물과 여러 목소리의 이야기, 그리고 그 이야기를 꺼내어 말할 상대로 이루어진 환경을 집 안에 만들었습니다.',
+              'So instead of one teacher, Reading Penguins built an environment at home: stories full of characters and voices, and someone to talk with about them.'
+            )}
+          />
         </div>
       </div>
     </div>
@@ -267,9 +341,12 @@ const faqs = [
   <!-- 1. 차별점 -->
   <WidgetWrapper id="difference" containerClass="max-w-6xl">
     <Headline
-      tagline="차별점"
-      title="선생님 한 명이 아니라, 환경을 드립니다"
-      subtitle="영어유치원을 마친 뒤 많이 선택하는 두 방법과 리딩펭귄을 나란히 놓았습니다."
+      tagline={t('차별점', 'What’s different')}
+      title={t('선생님 한 명이 아니라, 환경을 드립니다', 'Not one teacher, but a whole environment')}
+      subtitle={t(
+        '영어유치원을 마친 뒤 많이 선택하는 두 방법과 리딩펭귄을 나란히 놓았습니다.',
+        'Reading Penguins side by side with the two options families most often choose after English kindergarten.'
+      )}
       classes={H}
     />
 
@@ -282,14 +359,17 @@ const faqs = [
             {
               alternatives.map((alt) => (
                 <th scope="col" class="w-[24%] bg-slate-50 px-5 py-5 align-bottom dark:bg-slate-800">
-                  <span class="block text-xs font-medium text-muted">{alt.kind}</span>
-                  <span class="mt-1 block text-lg font-bold text-heading">{alt.name}</span>
+                  <span class="block text-xs font-medium text-muted" set:html={alt.kind} />
+                  <span class="mt-1 block text-lg font-bold text-heading" set:html={alt.name} />
                 </th>
               ))
             }
             <th scope="col" class="w-[30%] bg-[var(--rp-navy)] px-5 py-5 align-bottom">
-              <span class="block text-xs font-medium text-[var(--rp-peach)]">환경을 만드는 방법</span>
-              <span class="mt-1 block text-xl font-bold text-white">리딩펭귄</span>
+              <span
+                class="block text-xs font-medium text-[var(--rp-peach)]"
+                set:html={t('환경을 만드는 방법', 'Building an environment')}
+              />
+              <span class="mt-1 block text-xl font-bold text-white" set:html={t('리딩펭귄', 'Reading Penguins')} />
             </th>
           </tr>
         </thead>
@@ -302,18 +382,18 @@ const faqs = [
                     <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--rp-mint)] text-primary">
                       <Icon name={r.icon} class="h-4 w-4" />
                     </span>
-                    {r.label}
+                    <Fragment set:html={r.label} />
                   </span>
                 </th>
                 {r.others.map((v) => (
                   <td class="bg-slate-50 px-5 py-3.5 align-middle text-[15px] text-slate-500 dark:bg-slate-800 dark:text-slate-400">
-                    {v}
+                    <Fragment set:html={v} />
                   </td>
                 ))}
                 <td class="bg-[var(--rp-navy)] px-5 py-3.5 align-middle text-[15px] font-semibold text-white">
                   <span class="flex items-start gap-2">
                     <Icon name="tabler:circle-check-filled" class="mt-0.5 h-4 w-4 shrink-0 text-[var(--rp-peach)]" />
-                    {r.rp}
+                    <Fragment set:html={r.rp} />
                   </span>
                 </td>
               </tr>
@@ -332,21 +412,21 @@ const faqs = [
               <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--rp-mint)] text-primary">
                 <Icon name={r.icon} class="h-5 w-5" />
               </span>
-              {r.label}
+              <Fragment set:html={r.label} />
             </div>
             <dl class="bg-slate-50 px-5 py-3 text-[15px] dark:bg-slate-800">
               {alternatives.map((alt, i) => (
                 <div class="flex justify-between gap-4 py-1.5">
-                  <dt class="shrink-0 text-muted">{alt.name}</dt>
-                  <dd class="text-right text-slate-500 dark:text-slate-400">{r.others[i]}</dd>
+                  <dt class="shrink-0 text-muted" set:html={alt.name} />
+                  <dd class="text-right text-slate-500 dark:text-slate-400" set:html={r.others[i]} />
                 </div>
               ))}
             </dl>
             <div class="flex items-start gap-2 bg-[var(--rp-navy)] px-5 py-3.5 text-[15px] font-semibold text-white">
               <Icon name="tabler:circle-check-filled" class="mt-0.5 h-5 w-5 shrink-0 text-[var(--rp-peach)]" />
               <span>
-                <span class="mr-2 text-[var(--rp-peach)]">리딩펭귄</span>
-                {r.rp}
+                <span class="mr-2 text-[var(--rp-peach)]" set:html={t('리딩펭귄', 'Reading Penguins')} />
+                <Fragment set:html={r.rp} />
               </span>
             </div>
           </div>
@@ -362,9 +442,15 @@ const faqs = [
     </Fragment>
     <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
       <Headline
-        tagline="프로그램"
-        title="가르쳐주는 게 아니라 스스로 영어를 습득하게 합니다."
-        subtitle="피코와 포미가 이야기를 읽어 줍니다. 혼자 읽는 아이는 읽으며 듣고, 아직 읽기 전인 아이는 들으며 따라옵니다. 이야기 속 장면과 표현이 충분히 쌓이면, 아이는 이해한 내용을 자기 말로 이야기합니다."
+        tagline={t('프로그램', 'Program')}
+        title={t(
+          '가르쳐주는 게 아니라 스스로 영어를 습득하게 합니다.',
+          'We don’t teach English. Children acquire it themselves.'
+        )}
+        subtitle={t(
+          '피코와 포미가 이야기를 읽어 줍니다. 혼자 읽는 아이는 읽으며 듣고, 아직 읽기 전인 아이는 들으며 따라옵니다. 이야기 속 장면과 표현이 충분히 쌓이면, 아이는 이해한 내용을 자기 말로 이야기합니다.',
+          'Picco and Pomi read the story aloud. Children who read on their own read along as they listen, and children who don’t read yet follow by listening. Once the scenes and expressions have built up, children tell what they understood in their own words.'
+        )}
         classes={{ ...H, container: 'mb-0 md:mb-0' }}
       />
       <AstroImage
@@ -379,11 +465,12 @@ const faqs = [
       {
         pillars.map((p) => (
           <div class="rounded-2xl bg-white p-7 shadow-sm dark:bg-slate-900">
-            <span class="inline-block rounded-full bg-[var(--rp-mint)] px-3 py-1 text-sm font-bold text-primary">
-              {p.no}
-            </span>
-            <h3 class="mt-4 text-xl font-bold text-heading">{p.title}</h3>
-            <p class="mt-3 text-muted">{p.text}</p>
+            <span
+              class="inline-block rounded-full bg-[var(--rp-mint)] px-3 py-1 text-sm font-bold text-primary"
+              set:html={p.no}
+            />
+            <h3 class="mt-4 text-xl font-bold text-heading" set:html={p.title} />
+            <p class="mt-3 text-muted" set:html={p.text} />
           </div>
         ))
       }
@@ -392,25 +479,40 @@ const faqs = [
 
   <Steps2
     id="flow"
-    tagline="학습 흐름"
-    title="한 챕터는 이렇게 진행됩니다"
-    subtitle="한 챕터를 두 부분으로 나눠 할 수 있습니다. 시간이 다 되어 끝나는 것이 아니라, 활동을 마치면 끝납니다."
+    tagline={t('학습 흐름', 'How it works')}
+    title={t('한 챕터는 이렇게 진행됩니다', 'How one chapter works')}
+    subtitle={t(
+      '한 챕터를 두 부분으로 나눠 할 수 있습니다. 시간이 다 되어 끝나는 것이 아니라, 활동을 마치면 끝납니다.',
+      'Each chapter can be done in two parts. A session ends when the activities are done, not when time runs out.'
+    )}
     items={[
       {
-        title: '듣고 이해하기',
-        description: '이야기와 핵심 표현을 캐릭터 음성으로 듣고, 피코와 포미의 질문에 답합니다.',
+        title: t('듣고 이해하기', 'Listen and understand'),
+        description: t(
+          '이야기와 핵심 표현을 캐릭터 음성으로 듣고, 피코와 포미의 질문에 답합니다.',
+          'Children hear the story and key expressions in character voices, then answer Picco and Pomi’s questions.'
+        ),
       },
       {
-        title: '캐릭터가 되어 말하기',
-        description: '이야기 속 인물이 되어 대사를 말합니다. 익숙해지면 대사를 가리고 말합니다.',
+        title: t('캐릭터가 되어 말하기', 'Speak as a character'),
+        description: t(
+          '이야기 속 인물이 되어 대사를 말합니다. 익숙해지면 대사를 가리고 말합니다.',
+          'Children speak lines as characters in the story. Once comfortable, they say them with the lines hidden.'
+        ),
       },
       {
-        title: '자기 말로 이야기하기',
-        description: '읽은 이야기를 자기 말로 다시 들려줍니다. 막히면 그림과 문장 시작이 도와줍니다.',
+        title: t('자기 말로 이야기하기', 'Tell it in their own words'),
+        description: t(
+          '읽은 이야기를 자기 말로 다시 들려줍니다. 막히면 그림과 문장 시작이 도와줍니다.',
+          'Children retell the story in their own words. Pictures and sentence starters help when they get stuck.'
+        ),
       },
       {
-        title: '생각을 나누기',
-        description: '"왜 그랬을까?" 정답 없는 질문에 답하고, 피코와 자유롭게 이야기합니다.',
+        title: t('생각을 나누기', 'Share their thoughts'),
+        description: t(
+          '"왜 그랬을까?" 정답 없는 질문에 답하고, 피코와 자유롭게 이야기합니다.',
+          'Children answer open questions like “Why did she do that?” and talk freely with Picco.'
+        ),
       },
     ]}
     classes={{ headline: H }}
@@ -426,9 +528,15 @@ const faqs = [
       <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
     </Fragment>
     <Headline
-      tagline="콘텐츠 · Transitional Readers"
-      title="말하기 유창성을 위해 고급 구어체 문장과 개연적 스토리를 담은 어드밴스드 리딩"
-      subtitle="피코와 포미, 레베카, 메이플의 이야기. 혼자 챕터북을 읽는 7세 이상 아이를 위한 6권 시리즈입니다."
+      tagline={t('콘텐츠 · Transitional Readers', 'Content · Transitional Readers')}
+      title={t(
+        '말하기 유창성을 위해 고급 구어체 문장과 개연적 스토리를 담은 어드밴스드 리딩',
+        'Advanced reading with rich spoken English and believable stories, built for speaking fluency'
+      )}
+      subtitle={t(
+        '피코와 포미, 레베카, 메이플의 이야기. 혼자 챕터북을 읽는 7세 이상 아이를 위한 6권 시리즈입니다.',
+        'The stories of Picco, Pomi, Rebecca, and Maple. A six book series for children 7 and up who read chapter books on their own.'
+      )}
       classes={H}
     />
     {
@@ -436,12 +544,15 @@ const faqs = [
         <div class="mt-12 first:mt-0">
           <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-slate-300/70 pb-3 dark:border-slate-700">
             <h3 class="text-xl font-bold text-heading">
-              {shelf.name}{' '}
-              <span class="ml-1 text-base font-semibold text-muted" lang="en">
+              <Fragment set:html={shelf.name} />{' '}
+              <span
+                class:list={['ml-1 text-base font-semibold text-muted', { 'only-ko-inline': shelf.enKoOnly }]}
+                lang="en"
+              >
                 {shelf.en}
               </span>
             </h3>
-            <p class="text-sm text-muted">{shelf.desc}</p>
+            <p class="text-sm text-muted" set:html={shelf.desc} />
           </div>
           <ul class="grid grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-4 lg:grid-cols-6">
             {allBooks.map((b) => (
@@ -449,7 +560,7 @@ const faqs = [
                 {shelf.covers[b.n] ? (
                   <AstroImage
                     src={shelf.covers[b.n]}
-                    alt={`Book ${b.n} ${b.title} ${shelf.name} 표지`}
+                    alt={`Book ${b.n} ${b.title} ${shelf.short.toLowerCase()} cover`}
                     widths={[240, 360, 480]}
                     sizes="(max-width: 1023px) 30vw, 180px"
                     class:list={['w-full rounded-sm object-cover shadow-md', shelf.aspect]}
@@ -489,9 +600,15 @@ const faqs = [
       <div class="absolute inset-0 bg-[var(--rp-navy)]"></div>
     </Fragment>
     <Headline
-      tagline="철학과 사회정서학습"
-      title="철학과 SEL(Social and Emotional Learning, 사회정서학습)을 전이리더스북 내용과 독후 대화에 연결하고 있습니다."
-      subtitle="이야기를 읽는 데서 끝나지 않습니다. 인물은 왜 그렇게 선택했는지, 친구의 마음은 어땠을지, 나라면 어떻게 했을지. 리딩펭귄은 이야기 속 질문을 독후 대화로 이어, 아이가 영어로 생각을 말하는 경험을 쌓게 합니다."
+      tagline={t('철학과 사회정서학습', 'Philosophy and SEL')}
+      title={t(
+        '철학과 SEL(Social and Emotional Learning, 사회정서학습)을 전이리더스북 내용과 독후 대화에 연결하고 있습니다.',
+        'We connect philosophy and SEL (Social and Emotional Learning) to the Transitional Readers stories and the conversations after reading.'
+      )}
+      subtitle={t(
+        '이야기를 읽는 데서 끝나지 않습니다. 인물은 왜 그렇게 선택했는지, 친구의 마음은 어땠을지, 나라면 어떻게 했을지. 리딩펭귄은 이야기 속 질문을 독후 대화로 이어, 아이가 영어로 생각을 말하는 경험을 쌓게 합니다.',
+        'It doesn’t end with reading the story. Why did a character make that choice? How did a friend feel? What would you have done? Reading Penguins turns questions from the story into conversations, so children gain experience putting their thoughts into English.'
+      )}
       classes={{
         container: 'max-w-3xl',
         title: 'text-3xl md:text-[2.5rem] leading-[1.3] text-white',
@@ -503,8 +620,8 @@ const faqs = [
       {
         questions.map((q) => (
           <div class="border-t border-white/25 pt-5">
-            <p class="text-xl font-semibold text-white">{q.ko}</p>
-            <p class="mt-2 text-slate-300 italic" lang="en">
+            <p class="text-xl font-semibold text-white" set:html={t(q.ko, q.en)} />
+            <p class="only-ko mt-2 text-slate-300 italic" lang="en">
               {q.en}
             </p>
           </div>
@@ -516,36 +633,61 @@ const faqs = [
   <!-- 3. 세부: 튜터 -->
   <WidgetWrapper id="tutors" containerClass="max-w-6xl">
     <Headline
-      tagline="튜터"
-      title="매일은 피코와 포미가, 대화의 확장은 원어민 튜터가"
-      subtitle="리딩펭귄의 말하기 상대는 두 겹입니다."
+      tagline={t('튜터', 'Tutors')}
+      title={t(
+        '매일은 피코와 포미가, 대화의 확장은 원어민 튜터가',
+        'Picco and Pomi every day, native tutors to go further'
+      )}
+      subtitle={t(
+        '리딩펭귄의 말하기 상대는 두 겹입니다.',
+        'Reading Penguins gives children two layers of speaking partners.'
+      )}
       classes={H}
     />
     <div class="grid gap-8 md:grid-cols-2">
       <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
         <AstroImage src={duoImg} alt="피코와 포미 캐릭터" width={320} class="h-32 w-auto self-start object-contain" />
-        <p class="mt-6 text-sm font-bold text-secondary">AI 튜터 · 매일</p>
-        <h3 class="mt-2 text-xl leading-snug font-bold text-heading">
-          100% 일관성을 기대하기 힘든 휴먼 튜터와 달리 피코와 포미의 성의와 열정은 어느 아이에게나 일관적입니다.
-        </h3>
-        <p class="mt-3 text-muted">
-          아이의 말하기 상대는 언제나 피코와 포미입니다. 아이가 영어로 무언가 말하면, 귀를 쫑긋 세우고 끝까지
-          들어줍니다. 맞든 틀리든 괜찮습니다. 영어로 많이 말해 보는 것이 먼저입니다.
-        </p>
+        <p class="mt-6 text-sm font-bold text-secondary" set:html={t('AI 튜터 · 매일', 'AI tutors · Every day')} />
+        <h3
+          class="mt-2 text-xl leading-snug font-bold text-heading"
+          set:html={t(
+            '100% 일관성을 기대하기 힘든 휴먼 튜터와 달리 피코와 포미의 성의와 열정은 어느 아이에게나 일관적입니다.',
+            'Unlike human tutors, who can never be 100% consistent, Picco and Pomi bring the same care and enthusiasm to every child.'
+          )}
+        />
+        <p
+          class="mt-3 text-muted"
+          set:html={t(
+            '아이의 말하기 상대는 언제나 피코와 포미입니다. 아이가 영어로 무언가 말하면, 귀를 쫑긋 세우고 끝까지 들어줍니다. 맞든 틀리든 괜찮습니다. 영어로 많이 말해 보는 것이 먼저입니다.',
+            'Picco and Pomi are always your child’s speaking partners. When your child says something in English, they listen closely to the very end. Right or wrong doesn’t matter. Speaking a lot of English comes first.'
+          )}
+        />
       </div>
       <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
-        <p class="text-sm font-bold text-secondary">원어민 튜터 레슨 · 준비 중</p>
-        <h3 class="mt-2 text-xl leading-snug font-bold text-heading">앱에서 키운 말을 사람과의 대화로 넓힙니다.</h3>
-        <p class="mt-3 text-muted">
-          원어민 튜터는 아이가 읽고 말한 이야기에서 대화를 시작합니다. 피코가 답하지 못한 아이의 질문도 레슨에서
-          이어집니다.
-        </p>
+        <p
+          class="text-sm font-bold text-secondary"
+          set:html={t('원어민 튜터 레슨 · 준비 중', 'Native tutor lessons · Coming soon')}
+        />
+        <h3
+          class="mt-2 text-xl leading-snug font-bold text-heading"
+          set:html={t(
+            '앱에서 키운 말을 사람과의 대화로 넓힙니다.',
+            'Taking what was built in the app into real conversation.'
+          )}
+        />
+        <p
+          class="mt-3 text-muted"
+          set:html={t(
+            '원어민 튜터는 아이가 읽고 말한 이야기에서 대화를 시작합니다. 피코가 답하지 못한 아이의 질문도 레슨에서 이어집니다.',
+            'Native tutors start the conversation from the stories your child has read and talked about. Questions Picco couldn’t answer continue in the lesson.'
+          )}
+        />
         <ul class="mt-6 space-y-3">
           {
             lessonFormats.map((f) => (
               <li class="flex items-center gap-3 border-t border-slate-200 pt-3 dark:border-slate-700">
                 <span class="h-2 w-2 shrink-0 rounded-full bg-accent" />
-                {f}
+                <Fragment set:html={f} />
               </li>
             ))
           }
@@ -554,7 +696,14 @@ const faqs = [
     </div>
   </WidgetWrapper>
 
-  <FAQs id="faq" tagline="FAQ" title="자주 묻는 질문" items={faqs} schema classes={{ headline: H }}>
+  <FAQs
+    id="faq"
+    tagline="FAQ"
+    title={t('자주 묻는 질문', 'Frequently asked questions')}
+    items={faqs}
+    schema
+    classes={{ headline: H }}
+  >
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-[var(--rp-mint)] dark:bg-transparent"></div>
     </Fragment>
@@ -564,8 +713,11 @@ const faqs = [
     id="join"
     layout="banner"
     classes={{ headline: { container: 'text-center mx-auto' } }}
-    title="가장 먼저 알려드리겠습니다"
-    subtitle="카카오톡 채널을 추가해 두시면 파일럿 참여 안내와 출간 소식을 보내드립니다."
+    title={t('가장 먼저 알려드리겠습니다', 'Be the first to know')}
+    subtitle={t(
+      '카카오톡 채널을 추가해 두시면 파일럿 참여 안내와 출간 소식을 보내드립니다.',
+      'Add our KakaoTalk channel to get pilot invitations and release news.'
+    )}
     actions={[{ variant: 'primary', text: CTA_LABEL, href: KAKAO_CHANNEL, target: '_blank' }]}
   />
 

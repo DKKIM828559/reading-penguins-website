@@ -1,0 +1,120 @@
+---
+// Language switching: English first; for visitors in Korea (time zone or browser
+// language), the text flips to Korean one line at a time after 3 seconds.
+// A choice made with the toggle is remembered and wins on later visits.
+---
+
+<script is:inline>
+  (function () {
+    const KEY = 'rp-lang';
+    const root = document.documentElement;
+    let busy = false;
+
+    function store(v) {
+      try {
+        localStorage.setItem(KEY, v);
+      } catch {
+        /* storage unavailable */
+      }
+    }
+    function stored() {
+      try {
+        return localStorage.getItem(KEY);
+      } catch {
+        return null;
+      }
+    }
+    function inKorea() {
+      let tz = '';
+      try {
+        tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+      } catch {
+        /* storage unavailable */
+      }
+      const langs = navigator.languages || [navigator.language || ''];
+      return (
+        tz === 'Asia/Seoul' ||
+        langs.some(function (l) {
+          return /^ko\b/i.test(l);
+        })
+      );
+    }
+    function setLang(lang) {
+      root.setAttribute('data-lang', lang);
+      root.setAttribute('lang', lang);
+    }
+    function visible(el) {
+      if (!el.offsetParent && el.getClientRects().length === 0) return false;
+      const r = el.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
+    }
+    function switchTo(lang, animate) {
+      if (busy || root.getAttribute('data-lang') === lang) return;
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!animate || reduce || !Element.prototype.animate) return setLang(lang);
+      busy = true;
+      const els = Array.prototype.filter.call(document.querySelectorAll('.t'), visible);
+      const cls = 'show-' + lang;
+      const step = Math.min(90, 1100 / Math.max(els.length, 1));
+      let done = 0;
+      if (!els.length) {
+        busy = false;
+        return setLang(lang);
+      }
+      els.forEach(function (el, i) {
+        setTimeout(function () {
+          const out = el.animate(
+            [
+              { transform: 'perspective(700px) rotateX(0deg)', opacity: 1 },
+              { transform: 'perspective(700px) rotateX(90deg)', opacity: 0 },
+            ],
+            { duration: 200, easing: 'ease-in', fill: 'forwards' }
+          );
+          out.onfinish = function () {
+            el.classList.add(cls);
+            const back = el.animate(
+              [
+                { transform: 'perspective(700px) rotateX(-90deg)', opacity: 0 },
+                { transform: 'perspective(700px) rotateX(0deg)', opacity: 1 },
+              ],
+              { duration: 280, easing: 'ease-out' }
+            );
+            out.cancel();
+            back.onfinish = function () {
+              done++;
+              if (done === els.length) {
+                setLang(lang);
+                els.forEach(function (e) {
+                  e.classList.remove('show-ko', 'show-en');
+                });
+                busy = false;
+              }
+            };
+          };
+        }, i * step);
+      });
+    }
+
+    function init() {
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        if (b.__rp) return;
+        b.__rp = true;
+        b.addEventListener('click', function () {
+          const lang = b.getAttribute('data-set-lang');
+          store(lang);
+          switchTo(lang, true);
+        });
+      });
+    }
+
+    const saved = stored();
+    setLang(saved === 'ko' || saved === 'en' ? saved : 'en');
+    document.addEventListener('astro:page-load', init);
+    document.addEventListener('DOMContentLoaded', init);
+    if (!saved && inKorea()) {
+      setTimeout(function () {
+        if (!stored()) switchTo('ko', true);
+      }, 3000);
+    }
+  })();
+</script>
