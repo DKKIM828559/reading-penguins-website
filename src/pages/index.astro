@@ -16,6 +16,9 @@ import book1Cover from '~/assets/images/book1-cover.jpg';
 import workbookCover from '~/assets/images/book1-workbook-cover.jpg';
 import iceImg from '~/assets/images/picco-pomi-ice.jpg';
 import sceneImg from '~/assets/images/story-scene.jpg';
+import tutor1 from '~/assets/images/tutor-1.jpg';
+import tutor2 from '~/assets/images/tutor-2.jpg';
+import tutor3 from '~/assets/images/tutor-3.jpg';
 import StructuredData from '~/components/common/StructuredData.astro';
 
 import { SITE, I18N } from 'astrowind:config';
@@ -209,7 +212,11 @@ const tutorPlaceholder = {
     'A short introduction goes here: experience and what they love to talk about with children, in two or three lines.'
   ),
 };
-const tutors = [tutorPlaceholder, tutorPlaceholder, tutorPlaceholder];
+const tutors = [
+  { ...tutorPlaceholder, photo: tutor1, alt: '원어민 튜터 1' },
+  { ...tutorPlaceholder, photo: tutor2, alt: '원어민 튜터 2' },
+  { ...tutorPlaceholder, photo: tutor3, alt: '원어민 튜터 3' },
+];
 
 const faqs = [
   {
