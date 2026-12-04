@@ -201,21 +201,21 @@ const lessonFormats = [
   t('주 2회 각 20분 · 1:1 클래스', 'Twice a week, 20 min each · 1:1 class'),
 ];
 
-// 원어민 튜터 프로필 (사진은 src/assets/images 에 넣고 photo에 import)
-const tutorPlaceholder = {
-  photo: undefined as ImageMetadata | undefined,
-  alt: '',
-  name: t('튜터 이름', 'Tutor name'),
-  role: t('원어민 튜터 · 출신 지역', 'Native tutor · Hometown'),
-  bio: t(
-    '간단한 소개가 들어갑니다. 경력, 아이들과 나누고 싶은 이야기 등을 두세 줄로 씁니다.',
-    'A short introduction goes here: experience and what they love to talk about with children, in two or three lines.'
-  ),
-};
-const tutors = [
-  { ...tutorPlaceholder, photo: tutor1, alt: '원어민 튜터 1' },
-  { ...tutorPlaceholder, photo: tutor2, alt: '원어민 튜터 2' },
-  { ...tutorPlaceholder, photo: tutor3, alt: '원어민 튜터 3' },
+// 원어민 튜터 프로필 (사진은 src/assets/images 에 넣고 photo에 import, bio는 있을 때만 표시)
+const tutors: { photo?: ImageMetadata; alt: string; name: string; role: string; bio?: string }[] = [
+  { photo: tutor1, alt: '원어민 튜터 Ella', name: 'Ella', role: t('UT Austin · 사회학 전공', 'UT Austin · Sociology') },
+  {
+    photo: tutor2,
+    alt: '원어민 튜터 Ether',
+    name: 'Ether',
+    role: t('UT Austin · 유아교육 전공', 'UT Austin · Early Childhood Education'),
+  },
+  {
+    photo: tutor3,
+    alt: '원어민 튜터 Jeff',
+    name: 'Jeff',
+    role: t('UT Austin · 컴퓨터과학 전공', 'UT Austin · Computer Science'),
+  },
 ];
 
 const faqs = [
@@ -723,7 +723,10 @@ const faqs = [
         <h3 class="text-xl font-bold text-heading" set:html={t('원어민 튜터를 소개합니다', 'Meet our native tutors')} />
         <p
           class="text-sm text-muted"
-          set:html={t('튜터 프로필은 준비되는 대로 공개합니다.', 'Tutor profiles will be added as they join.')}
+          set:html={t(
+            '리딩펭귄 이야기로 아이와 대화하는 원어민 튜터들입니다.',
+            'Native tutors who talk with children through the Reading Penguins stories.'
+          )}
         />
       </div>
       <ul class="grid gap-6 sm:grid-cols-3">
@@ -746,7 +749,7 @@ const faqs = [
               )}
               <p class="mt-4 text-lg font-bold text-heading" set:html={tu.name} />
               <p class="mt-1 text-sm font-semibold text-secondary" set:html={tu.role} />
-              <p class="mt-2 text-muted" set:html={tu.bio} />
+              {tu.bio && <p class="mt-2 text-muted" set:html={tu.bio} />}
             </li>
           ))
         }
