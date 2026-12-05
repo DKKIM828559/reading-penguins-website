@@ -28,7 +28,7 @@ import favIconSvg from '~/assets/favicons/favicon.svg';
 import { t } from '~/utils/i18n';
 
 const CTA_LABEL = t('카카오톡 채널 추가', 'Add our KakaoTalk channel');
-const H = { container: 'max-w-3xl', title: 'text-3xl md:text-[2.5rem] leading-[1.3]', subtitle: 'text-lg' };
+const H = { container: 'max-w-3xl', title: 'text-[1.65rem] md:text-[2rem] leading-[1.3]', subtitle: 'text-base' };
 
 const metadata = {
   title: '리딩펭귄 | 스피킹 유창성을 키우는 영어독서를 만듭니다',
@@ -345,7 +345,7 @@ const faqs = [
         problems.map((p, i) => (
           <li class="border-t-2 border-primary pt-5">
             <span class="text-sm font-bold text-secondary">{`0${i + 1}`}</span>
-            <h3 class="mt-2 text-xl leading-snug font-bold text-heading" set:html={p.title} />
+            <h3 class="mt-2 text-lg leading-snug font-bold text-heading" set:html={p.title} />
             {p.text && <p class="mt-3 text-muted" set:html={p.text} />}
           </li>
         ))
@@ -369,7 +369,7 @@ const faqs = [
       <div>
         <p class="mb-3 text-sm font-bold text-secondary" set:html={t('리딩펭귄이란?', 'What is Reading Penguins?')} />
         <p
-          class="font-heading text-3xl leading-[1.3] font-bold italic tracking-tight text-heading md:text-[2.5rem]"
+          class="font-heading text-[1.65rem] leading-[1.3] font-bold italic tracking-tight text-heading md:text-[2rem]"
           set:html={t('유창하지 않으면 의미가 없습니다!', 'Without fluency, it means nothing!')}
         />
         <div class="mt-6 space-y-4 text-base italic text-default">
@@ -401,7 +401,7 @@ const faqs = [
         class="mb-6 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-slate-200 pb-3 dark:border-slate-700"
       >
         <h3
-          class="text-xl font-bold text-heading"
+          class="text-lg font-bold text-heading"
           set:html={t(
             '우리 아이의 영어를 잘 들어주고 완전히 습득된 유창성으로 전이될 수 있게 돕습니다.',
             'They listen closely to your child’s English and help it become fully acquired, fluent speech.'
@@ -449,7 +449,7 @@ const faqs = [
           set:html={t('원어민 튜터 레슨 · 준비 중', 'Native tutor lessons · Coming soon')}
         />
         <h3
-          class="mt-2 text-xl leading-snug font-bold text-heading"
+          class="mt-2 text-lg leading-snug font-bold text-heading"
           set:html={t(
             '앱에서 키운 말을 사람과의 대화로 넓힙니다.',
             'Taking what was built in the app into real conversation.'
@@ -477,7 +477,7 @@ const faqs = [
         <AstroImage src={duoImg} alt="피코와 포미 캐릭터" width={320} class="h-32 w-auto self-start object-contain" />
         <p class="mt-6 text-sm font-bold text-secondary" set:html={t('AI 튜터 · 매일', 'AI tutors · Every day')} />
         <h3
-          class="mt-2 text-xl leading-snug font-bold text-heading"
+          class="mt-2 text-lg leading-snug font-bold text-heading"
           set:html={t(
             '100% 일관성을 기대하기 힘든 휴먼 튜터와 달리 피코와 포미의 성의와 열정은 어느 아이에게나 일관적입니다.',
             'Unlike human tutors, who can never be 100% consistent, Picco and Pomi bring the same care and enthusiasm to every child.'
@@ -528,7 +528,7 @@ const faqs = [
                 class="block text-xs font-medium text-[var(--rp-peach)]"
                 set:html={t('환경을 만드는 방법', 'Building an environment')}
               />
-              <span class="mt-1 block text-xl font-bold text-white" set:html={t('리딩펭귄', 'Reading Penguins')} />
+              <span class="mt-1 block text-lg font-bold text-white" set:html={t('리딩펭귄', 'Reading Penguins')} />
             </th>
           </tr>
         </thead>
@@ -628,7 +628,7 @@ const faqs = [
               class="inline-block rounded-full bg-[var(--rp-mint)] px-3 py-1 text-sm font-bold text-primary"
               set:html={p.no}
             />
-            <h3 class="mt-4 text-xl font-bold text-heading" set:html={p.title} />
+            <h3 class="mt-4 text-lg font-bold text-heading" set:html={p.title} />
             {p.text && <p class="mt-3 text-muted" set:html={p.text} />}
           </div>
         ))
@@ -702,7 +702,7 @@ const faqs = [
       shelves.map((shelf) => (
         <div class="mt-12 first:mt-0">
           <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-slate-300/70 pb-3 dark:border-slate-700">
-            <h3 class="text-xl font-bold text-heading">
+            <h3 class="text-lg font-bold text-heading">
               <Fragment set:html={shelf.name} />{' '}
               <span
                 class:list={['ml-1 text-base font-semibold text-muted', { 'only-ko-inline': shelf.enKoOnly }]}
@@ -770,16 +770,16 @@ const faqs = [
       )}
       classes={{
         container: 'max-w-3xl',
-        title: 'text-3xl md:text-[2.5rem] leading-[1.3] text-white',
+        title: 'text-[1.65rem] md:text-[2rem] leading-[1.3] text-white',
         tagline: 'text-[var(--rp-peach)]',
-        subtitle: 'text-lg text-slate-300',
+        subtitle: 'text-base text-slate-300',
       }}
     />
     <div class="grid gap-6 md:grid-cols-3">
       {
         questions.map((q) => (
           <div class="border-t border-white/25 pt-5">
-            <p class="text-xl font-semibold text-white" set:html={t(q.ko, q.en)} />
+            <p class="text-lg font-semibold text-white" set:html={t(q.ko, q.en)} />
             <p class="only-ko mt-2 text-slate-300 italic" lang="en">
               {q.en}
             </p>
