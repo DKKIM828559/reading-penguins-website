@@ -227,6 +227,15 @@ const tutors: { photo?: ImageMetadata; alt: string; name: string; role: string; 
   },
 ];
 
+// 칼럼 목록 (원문이 들어오면 각 글 주소로 연결)
+const notes = [
+  { title: t('Sound First', 'Sound First') },
+  { title: t('흘려듣기와 스며듣기', 'Passive listening and immersive listening') },
+  { title: t('파닉스와 ORT', 'Phonics and ORT') },
+  { title: t('스토리타임', 'Storytime') },
+  { title: t('Grade 4의 벽', 'The Grade 4 wall') },
+];
+
 const faqs = [
   {
     title: t('몇 살부터 할 수 있나요?', 'What age is it for?'),
@@ -786,6 +795,33 @@ const faqs = [
         ))
       }
     </div>
+  </WidgetWrapper>
+
+  <!-- 칼럼: 글 원문이 들어오면 /notes 글로 연결 -->
+  <WidgetWrapper id="notes" containerClass="max-w-6xl">
+    <Fragment slot="bg">
+      <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
+    </Fragment>
+    <Headline
+      tagline={t('칼럼', 'Column')}
+      title={t('유아 영어, 현장에서 본 것들', 'Notes on early English learning')}
+      subtitle={t(
+        '리딩펭귄이 왜 이렇게 설계되었는지, 그 생각을 글로 나눕니다.',
+        'Why Reading Penguins is designed the way it is, shared in writing.'
+      )}
+      classes={H}
+    />
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        notes.map((n, i) => (
+          <li class="flex flex-col rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-900">
+            <span class="text-sm font-bold text-secondary">{`No. ${i + 1}`}</span>
+            <h3 class="mt-2 text-lg leading-snug font-bold text-heading" set:html={n.title} />
+            <span class="mt-auto pt-6 text-sm text-muted" set:html={t('곧 공개됩니다', 'Coming soon')} />
+          </li>
+        ))
+      }
+    </ul>
   </WidgetWrapper>
 
   <FAQs
