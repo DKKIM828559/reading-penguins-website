@@ -115,7 +115,7 @@ const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
 <section class="bg-white">
   <div class="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
     <h2 class="text-2xl font-bold text-heading" set:html={t('이 책으로 아이가 하는 일', 'What your child does with this book')} />
-    <ul class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    <ul class:list={['mt-6 grid gap-4 sm:grid-cols-2', p.doList.length % 2 ? 'lg:grid-cols-3' : '']}>
       {
         p.doList.map((d) => (
           <li class="flex gap-3 rounded-xl border border-slate-200 p-5">
