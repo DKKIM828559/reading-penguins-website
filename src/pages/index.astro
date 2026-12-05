@@ -335,8 +335,8 @@ const faqs = [
     <Headline
       tagline={t('문제', 'The problem')}
       title={t(
-        '힘들게 싹 틔운 발화, 유창성은 계속 자라고 있나요?',
-        'Your child worked hard to start speaking English. Is that fluency still growing?'
+        "<span class=\"rp-anim\"><span class=\"rp-w\" style=\"--i:0\">힘들게</span> <span class=\"rp-w\" style=\"--i:1\">싹</span> <span class=\"rp-w\" style=\"--i:2\">틔운</span> <span class=\"rp-w\" style=\"--i:3\">발화,</span> <span class=\"rp-hl\" style=\"--d:8\"><span class=\"rp-w\" style=\"--i:4\">유창성은</span> <span class=\"rp-w\" style=\"--i:5\">계속</span> <span class=\"rp-w\" style=\"--i:6\">자라고</span> <span class=\"rp-w\" style=\"--i:7\">있나요?</span></span></span>",
+        "<span class=\"rp-anim\"><span class=\"rp-w\" style=\"--i:0\">Your</span> <span class=\"rp-w\" style=\"--i:1\">child</span> <span class=\"rp-w\" style=\"--i:2\">worked</span> <span class=\"rp-w\" style=\"--i:3\">hard</span> <span class=\"rp-w\" style=\"--i:4\">to</span> <span class=\"rp-w\" style=\"--i:5\">start</span> <span class=\"rp-w\" style=\"--i:6\">speaking</span> <span class=\"rp-w\" style=\"--i:7\">English.</span> <span class=\"rp-hl\" style=\"--d:13\"><span class=\"rp-w\" style=\"--i:8\">Is</span> <span class=\"rp-w\" style=\"--i:9\">that</span> <span class=\"rp-w\" style=\"--i:10\">fluency</span> <span class=\"rp-w\" style=\"--i:11\">still</span> <span class=\"rp-w\" style=\"--i:12\">growing?</span></span></span>"
       )}
       classes={H}
     />
@@ -896,4 +896,21 @@ const faqs = [
   />
 
   <StickyCTA text={CTA_LABEL} href={KAKAO_CHANNEL} target="_blank" />
+
+<script is:inline>
+  (function () {
+    function run() {
+      var el = document.getElementById('problem');
+      if (!el || el.dataset.rpObs) return;
+      el.dataset.rpObs = '1';
+      if (!('IntersectionObserver' in window)) { el.classList.add('rp-in'); return; }
+      var io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { if (e.isIntersecting) { el.classList.add('rp-in'); io.disconnect(); } });
+      }, { threshold: 0.35 });
+      io.observe(el);
+    }
+    run();
+    document.addEventListener('astro:page-load', run);
+  })();
+</script>
 </Layout>

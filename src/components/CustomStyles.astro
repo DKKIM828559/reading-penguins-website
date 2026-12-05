@@ -106,6 +106,34 @@
     border-top: 1px solid rgb(226 232 240);
   }
 
+  /* 문제 섹션 헤드라인 움직임 */
+  .rp-anim .rp-w {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(0.45em);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+    transition-delay: calc(var(--i) * 110ms);
+  }
+  .rp-in .rp-anim .rp-w {
+    opacity: 1;
+    transform: none;
+  }
+  .rp-anim .rp-hl {
+    background-image: linear-gradient(rgb(232 166 119 / 55%), rgb(232 166 119 / 55%));
+    background-repeat: no-repeat;
+    background-position: 0 88%;
+    background-size: 0% 0.32em;
+    transition: background-size 0.9s ease;
+    transition-delay: calc(var(--d) * 110ms + 250ms);
+  }
+  .rp-in .rp-anim .rp-hl {
+    background-size: 100% 0.32em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rp-anim .rp-w { opacity: 1; transform: none; transition: none; }
+    .rp-anim .rp-hl { background-size: 100% 0.32em; transition: none; }
+  }
+
   .rp-lang-toggle {
     display: inline-flex;
     border: 1px solid rgb(148 163 184 / 60%);
