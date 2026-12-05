@@ -183,7 +183,7 @@ const shelves = [
       'Available in print and as eBooks. We’ll share release news through our KakaoTalk channel.'
     ),
     aspect: 'aspect-[2/3]',
-    placeholder: 'bg-white',
+    placeholder: 'bg-slate-50',
     covers: { 1: book1Cover } as Record<number, ImageMetadata>,
   },
   {
@@ -196,7 +196,7 @@ const shelves = [
       'For children who have finished the app lessons, a workbook to bring their speaking back out before the next book.'
     ),
     aspect: 'aspect-[7/10]',
-    placeholder: 'bg-[var(--rp-mint)]',
+    placeholder: 'bg-slate-50',
     covers: { 1: workbookCover } as Record<number, ImageMetadata>,
   },
 ];
@@ -314,10 +314,10 @@ const faqs = [
       { variant: 'primary', text: CTA_LABEL, href: KAKAO_CHANNEL, target: '_blank', icon: 'tabler:message-circle' },
       { text: t('왜 리딩펭귄인가', 'Why Reading Penguins'), href: '#problem' },
     ]}
-    image={{ src: '~/assets/images/characters.jpg', alt: '피코와 포미, 친구들, 그리고 개 메이플', aspect: 'auto' }}
+    image={{ src: '~/assets/images/characters.png', alt: '피코와 포미, 친구들, 그리고 개 메이플', aspect: 'auto' }}
   >
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
     <Fragment slot="content">
       <p
@@ -480,7 +480,7 @@ const faqs = [
   <!-- 0-3. 원리 (IDA) -->
   <WidgetWrapper id="principle" containerClass="max-w-6xl">
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-[var(--rp-mint)] dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-[var(--rp-navy)]"></div>
     </Fragment>
     <Headline
       tagline={t('원리', 'Principle')}
@@ -489,12 +489,17 @@ const faqs = [
         '리딩펭귄 콘텐츠는 독자적 IDA(Input-driven Acquisition) 방법론에 따라 설계, 제작되었습니다.',
         'Reading Penguins content was designed and produced according to our own IDA (Input-driven Acquisition) methodology.'
       )}
-      classes={H}
+      classes={{
+        container: 'max-w-3xl',
+        title: 'text-[1.65rem] md:text-[2rem] leading-[1.3] text-white',
+        tagline: 'text-[var(--rp-peach)]',
+        subtitle: 'text-base text-slate-300',
+      }}
     />
     <div class="mb-10 max-w-3xl">
-      <p class="text-sm font-bold text-secondary" set:html={t('IDA란?', 'What is IDA?')} />
+      <p class="text-sm font-bold text-[var(--rp-peach)]" set:html={t('IDA란?', 'What is IDA?')} />
       <p
-        class="mt-2 leading-relaxed text-default"
+        class="mt-2 leading-relaxed text-white/90"
         set:html={t(
           'IDA는 아이가 영어를 배워서 말하는 것이 아니라, 개연적 상황에서 채워진 영어가 넘쳐서 자연스럽게 말이 되도록 하는 습득 방식입니다. 인간이 태어나서 모국어를 습득하는 이치와 같습니다. 리딩펭귄은 이야기 속 여러 인물과 여러 목소리로 아이에게 영어를 촘촘하게 들려줍니다. 아이는 그 영어를 듣고, 따라 하고, 인물이 되어 연기하며, 마침내 자기 말로 꺼냅니다. 읽은 영어가 이렇게 말하기 유창성으로 옮겨 가는 과정을 리딩펭귄은 전이(Transition)라고 부릅니다.',
           'IDA is a way of acquiring English in which children don’t speak because they were taught, but because English filled through believable situations overflows naturally into speech. It is the same way every person acquires their mother tongue. Reading Penguins delivers English densely, through the many characters and voices of its stories. Children listen, echo, act as the characters, and finally speak in their own words. Reading Penguins calls this move from read English to speaking fluency transition.'
@@ -532,7 +537,7 @@ const faqs = [
   <!-- 1. 차별점 -->
   <WidgetWrapper id="difference" containerClass="max-w-6xl">
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-[var(--rp-sky)] dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
     <Headline
       tagline={t('차별점', 'What’s different')}
@@ -573,7 +578,7 @@ const faqs = [
               <tr class="border-t border-slate-200 dark:border-slate-700">
                 <th scope="row" class="bg-white px-5 py-3.5 align-middle dark:bg-slate-900">
                   <span class="flex items-center gap-3 text-base font-bold text-heading">
-                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--rp-mint)] text-primary">
+                    <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-slate-100 text-primary">
                       <Icon name={r.icon} class="h-4 w-4" />
                     </span>
                     <Fragment set:html={r.label} />
@@ -603,7 +608,7 @@ const faqs = [
         diffRows.map((r) => (
           <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
             <div class="flex items-center gap-3 bg-white px-5 py-3.5 text-base font-bold text-heading dark:bg-slate-900">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--rp-mint)] text-primary">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-slate-100 text-primary">
                 <Icon name={r.icon} class="h-5 w-5" />
               </span>
               <Fragment set:html={r.label} />
@@ -632,7 +637,7 @@ const faqs = [
   <!-- 2. 솔루션 -->
   <WidgetWrapper id="program" containerClass="max-w-6xl">
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
     <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
       <Headline
@@ -658,9 +663,9 @@ const faqs = [
     <div class="mt-14 grid gap-6 md:grid-cols-3">
       {
         pillars.map((p) => (
-          <div class="rounded-2xl bg-white p-7 shadow-sm dark:bg-slate-900">
+          <div class="rounded-2xl border border-slate-200 bg-white p-7 dark:border-slate-700 dark:bg-slate-900">
             <span
-              class="inline-block rounded-full bg-[var(--rp-mint)] px-3 py-1 text-sm font-bold text-primary"
+              class="inline-block rounded-full bg-[var(--rp-navy)] px-3 py-1 text-sm font-bold text-white"
               set:html={p.no}
             />
             <h3 class="mt-4 text-lg font-bold text-heading" set:html={p.title} />
@@ -719,7 +724,7 @@ const faqs = [
   <!-- 3. 세부: 콘텐츠 -->
   <WidgetWrapper id="books" containerClass="max-w-6xl">
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
     <Headline
       tagline={t('전이리더스 · Transitional Readers', 'Transitional Readers')}
@@ -841,7 +846,7 @@ const faqs = [
   <!-- 칼럼: 글 원문이 들어오면 /notes 글로 연결 -->
   <WidgetWrapper id="notes" containerClass="max-w-6xl">
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-[var(--rp-cream)] dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
     <Headline
       tagline={t('칼럼', 'Column')}
@@ -855,7 +860,7 @@ const faqs = [
     <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
       {
         notes.map((n, i) => (
-          <li class="flex flex-col rounded-2xl bg-white p-6 shadow-sm dark:bg-slate-900">
+          <li class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
             <span class="text-sm font-bold text-secondary">{`No. ${i + 1}`}</span>
             <h3 class="mt-2 text-lg leading-snug font-bold text-heading" set:html={n.title} />
             <span class="mt-auto pt-6 text-sm text-muted" set:html={t('곧 공개됩니다', 'Coming soon')} />
@@ -874,7 +879,7 @@ const faqs = [
     classes={{ headline: H }}
   >
     <Fragment slot="bg">
-      <div class="absolute inset-0 bg-[var(--rp-mint)] dark:bg-transparent"></div>
+      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
   </FAQs>
 
