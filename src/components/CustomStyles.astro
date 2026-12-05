@@ -139,6 +139,26 @@
     .rp-anim .rp-c { opacity: 1; transform: none; transition: none; }
   }
 
+  /* IDA 메달: 둘레 글자가 천천히 회전, 살짝 흔들림 */
+  .rp-medal-ring {
+    animation: rp-spin 28s linear infinite;
+  }
+  .rp-medal {
+    animation: rp-sway 6s ease-in-out infinite;
+    transform-origin: 50% 0%;
+    filter: drop-shadow(0 10px 18px rgb(0 0 0 / 30%));
+  }
+  @keyframes rp-spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes rp-sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rp-medal-ring, .rp-medal { animation: none; }
+  }
+
   .rp-lang-toggle {
     display: inline-flex;
     border: 1px solid rgb(148 163 184 / 60%);

@@ -8,6 +8,7 @@ import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import StickyCTA from '~/components/widgets/StickyCTA.astro';
 import WidgetWrapper from '~/components/ui/WidgetWrapper.astro';
+import IdaMedal from '~/components/IdaMedal.astro';
 import Headline from '~/components/ui/Headline.astro';
 import { Image as AstroImage } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
@@ -489,6 +490,10 @@ const faqs = [
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-[var(--rp-navy)]"></div>
     </Fragment>
+    <div class="relative">
+      <div class="mx-auto mb-6 w-36 md:absolute md:top-0 md:right-0 md:mb-0 md:w-48 lg:-top-4 lg:right-6 lg:w-60">
+        <IdaMedal />
+      </div>
     <Headline
       tagline={t('원리', 'Principle')}
       title={t('말하기 유창성은 인풋의 전달 밀도에 비례합니다.', 'Speaking fluency is proportional to how densely input is delivered.')}
@@ -512,6 +517,7 @@ const faqs = [
           'IDA is a way of acquiring English in which children don’t speak because they were taught, but because English filled through believable situations overflows naturally into speech. It is the same way every person acquires their mother tongue. Reading Penguins delivers English densely, through the many characters and voices of its stories. Children listen, echo, act as the characters, and finally speak in their own words. Reading Penguins calls this move from read English to speaking fluency transition.'
         )}
       />
+    </div>
     </div>
     <ul class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           <li class="flex flex-col rounded-lg bg-white p-6 shadow-sm dark:bg-slate-900">
