@@ -1,15 +1,15 @@
 ---
-// Language switching: English first; for visitors in Korea (time zone or browser
-// language), the text flips to Korean one line at a time after 3 seconds.
+// Language switching: English first everywhere; for visitors in Korea (time zone or
+// browser language), after 5 seconds every visible text flips to Korean letter by letter.
 // A choice made with the toggle is remembered and wins on later visits.
 ---
 
 <script is:inline>
   (function () {
-    // 사이트 제작 중: 한국어 기본, 자동 전환 끔.
-    // 영어 우선 + 한국 접속 시 자동 전환으로 되돌리려면 DEFAULT_LANG = 'en', AUTO_KO = true
-    const DEFAULT_LANG = 'ko';
-    const AUTO_KO = false;
+    // 영어 우선. 한국에서 접속하면 5초 뒤 한국어로 자동 전환 (글자 단위 회전).
+    const DEFAULT_LANG = 'en';
+    const AUTO_KO = true;
+    const AUTO_DELAY = 5000;
     const KEY = 'rp-lang';
     const root = document.documentElement;
     let busy = false;
@@ -52,51 +52,139 @@
       const r = el.getBoundingClientRect();
       return r.bottom > 0 && r.top < window.innerHeight && r.width > 0;
     }
-    function switchTo(lang, animate) {
-      if (busy || root.getAttribute('data-lang') === lang) return;
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!animate || reduce || !Element.prototype.animate) return setLang(lang);
-      busy = true;
-      const els = Array.prototype.filter.call(document.querySelectorAll('.t'), visible);
-      const cls = 'show-' + lang;
-      const step = Math.min(90, 1100 / Math.max(els.length, 1));
-      let done = 0;
-      if (!els.length) {
-        busy = false;
-        return setLang(lang);
-      }
-      els.forEach(function (el, i) {
-        setTimeout(function () {
-          const out = el.animate(
-            [
-              { transform: 'perspective(700px) rotateX(0deg)', opacity: 1 },
-              { transform: 'perspective(700px) rotateX(90deg)', opacity: 0 },
-            ],
-            { duration: 200, easing: 'ease-in', fill: 'forwards' }
-          );
-          out.onfinish = function () {
-            el.classList.add(cls);
-            const back = el.animate(
-              [
-                { transform: 'perspective(700px) rotateX(-90deg)', opacity: 0 },
-                { transform: 'perspective(700px) rotateX(0deg)', opacity: 1 },
-              ],
-              { duration: 280, easing: 'ease-out' }
-            );
-            out.cancel();
-            back.onfinish = function () {
-              done++;
-              if (done === els.length) {
-                setLang(lang);
-                els.forEach(function (e) {
-                  e.classList.remove('show-ko', 'show-en');
-                });
-                busy = false;
-              }
-            };
-          };
-        }, i * step);
+    // 글자 단위로 쪼개기 (애니메이션 동안만). 단어는 줄바꿈되지 않게 묶는다.
+    function split(span) {
+      const saved = span.innerHTML;
+      const chars = [];
+      const walker = document.createTreeWalker(span, NodeFilter.SHOW_TEXT);
+      const nodes = [];
+      while (walker.nextNode()) nodes.push(walker.currentNode);
+      nodes.forEach(function (node) {
+        const text = node.nodeValue;
+        if (!text || !text.trim()) return;
+        const frag = document.createDocumentFragment();
+        text.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) {
+            frag.appendChild(document.createTextNode(part));
+            return;
+          }
+          const word = document.createElement('span');
+          word.style.whiteSpace = 'nowrap';
+          Array.from(part).forEach(function (ch) {
+            const c = document.createElement('span');
+            c.textContent = ch;
+            c.style.display = 'inline-block';
+            word.appendChild(c);
+            chars.push(c);
+          });
+          frag.appendChild(word);
+        });
+        node.parentNode.replaceChild(frag, node);
       });
+      return { saved: saved, chars: chars };
+    }
+
+    // 언어 전환이 끝났음을 알림 (문제 섹션 헤드라인 움직임이 이 신호를 기다림)
+    function done() {
+      root.removeAttribute('data-rp-wait');
+      document.dispatchEvent(new Event('rp:lang-done'));
+    }
+
+    function switchTo(lang, animate) {
+      const from = root.getAttribute('data-lang');
+      if (busy) return;
+      if (from === lang) return done();
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!animate || reduce || !Element.prototype.animate) {
+        setLang(lang);
+        return done();
+      }
+      const els = Array.prototype.filter.call(document.querySelectorAll('.t'), visible);
+      if (!els.length) {
+        setLang(lang);
+        return done();
+      }
+      busy = true;
+      const STEP = 14;
+      const MAXI = 45;
+      const OUT = 220;
+      const IN = 360;
+      const jobs = [];
+      els.forEach(function (el) {
+        const outSpan = el.querySelector(':scope > .t-' + from);
+        const inSpan = el.querySelector(':scope > .t-' + lang);
+        if (!outSpan || !inSpan) return;
+        // 자체 움직임이 있는 문장은 통째로 회전
+        const whole = !!(outSpan.querySelector('.rp-anim') || inSpan.querySelector('.rp-anim'));
+        jobs.push({
+          el: el,
+          whole: whole,
+          out: whole ? null : split(outSpan),
+          inn: whole ? null : split(inSpan),
+          outSpan: outSpan,
+          inSpan: inSpan,
+        });
+      });
+      const persp = 'perspective(600px) ';
+      jobs.forEach(function (j) {
+        if (j.whole) {
+          j.el.animate(
+            [
+              { transform: persp + 'rotateX(0deg)', opacity: 1 },
+              { transform: persp + 'rotateX(90deg)', opacity: 0 },
+            ],
+            { duration: OUT + 200, easing: 'ease-in', fill: 'forwards' }
+          );
+          return;
+        }
+        j.out.chars.forEach(function (c, i) {
+          c.animate(
+            [
+              { transform: persp + 'rotateY(0deg)', opacity: 1 },
+              { transform: persp + 'rotateY(90deg)', opacity: 0 },
+            ],
+            { duration: OUT, delay: Math.min(i, MAXI) * STEP, easing: 'ease-in', fill: 'forwards' }
+          );
+        });
+      });
+      const outTotal = OUT + MAXI * STEP;
+      setTimeout(function () {
+        setLang(lang);
+        jobs.forEach(function (j) {
+          if (j.whole) {
+            j.el.getAnimations().forEach(function (a) {
+              a.cancel();
+            });
+            j.el.animate(
+              [
+                { transform: persp + 'rotateX(-90deg)', opacity: 0 },
+                { transform: persp + 'rotateX(0deg)', opacity: 1 },
+              ],
+              { duration: IN + 100, easing: 'ease-out' }
+            );
+            return;
+          }
+          j.inn.chars.forEach(function (c, i) {
+            c.animate(
+              [
+                { transform: persp + 'rotateY(-90deg)', opacity: 0 },
+                { transform: persp + 'rotateY(0deg)', opacity: 1 },
+              ],
+              { duration: IN, delay: Math.min(i, MAXI) * STEP, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)', fill: 'backwards' }
+            );
+          });
+        });
+        setTimeout(function () {
+          jobs.forEach(function (j) {
+            if (j.whole) return;
+            j.outSpan.innerHTML = j.out.saved;
+            j.inSpan.innerHTML = j.inn.saved;
+          });
+          busy = false;
+          done();
+        }, IN + MAXI * STEP + 80);
+      }, outTotal);
     }
 
     function init() {
@@ -116,9 +204,11 @@
     document.addEventListener('astro:page-load', init);
     document.addEventListener('DOMContentLoaded', init);
     if (AUTO_KO && !saved && inKorea()) {
+      root.setAttribute('data-rp-wait', '1');
       setTimeout(function () {
         if (!stored()) switchTo('ko', true);
-      }, 3000);
+        else done();
+      }, AUTO_DELAY);
     }
   })();
 </script>

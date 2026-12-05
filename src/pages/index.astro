@@ -904,8 +904,16 @@ const faqs = [
       if (!el || el.dataset.rpObs) return;
       el.dataset.rpObs = '1';
       if (!('IntersectionObserver' in window)) { el.classList.add('rp-in'); return; }
+      function play() {
+        // 한국 접속자의 자동 언어 전환이 끝난 뒤에 움직임을 시작
+        if (document.documentElement.hasAttribute('data-rp-wait')) {
+          document.addEventListener('rp:lang-done', function () { el.classList.add('rp-in'); }, { once: true });
+        } else {
+          el.classList.add('rp-in');
+        }
+      }
       var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) { if (e.isIntersecting) { el.classList.add('rp-in'); io.disconnect(); } });
+        es.forEach(function (e) { if (e.isIntersecting) { play(); io.disconnect(); } });
       }, { threshold: 0.35 });
       io.observe(el);
     }
