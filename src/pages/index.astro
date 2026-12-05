@@ -184,12 +184,12 @@ const questions = [
 ];
 
 const allBooks = [
-  { n: 1, level: 'L1', title: 'Footprints at the Secret Base' },
-  { n: 2, level: 'L1', title: 'Maple Guards the Cornbread' },
-  { n: 3, level: 'L1', title: "Hoo's There?" },
-  { n: 4, level: 'L2', title: 'Up Goes the Basket!' },
-  { n: 5, level: 'L2', title: 'Sled or Fort' },
-  { n: 6, level: 'L2', title: 'Shade for Rent' },
+  { n: 1, level: 'L1', title: 'Footprints at the Secret Base', line: t('비밀기지 앞에 찍힌 커다란 발자국, 과연 누구의 것일까?', 'A giant footprint outside the secret base. Whose could it be?') },
+  { n: 2, level: 'L1', title: 'Maple Guards the Cornbread', line: t('사라진 콘브레드 통, 정말 메이플이 지켜 준 걸까?', 'The cornbread tin went missing. Did Maple really guard it?') },
+  { n: 3, level: 'L1', title: "Hoo's There?", line: t('캠핑 밤, 어둠 속에서 들려오는 소리의 정체는?', 'A camping night and a mysterious sound in the dark.') },
+  { n: 4, level: 'L2', title: 'Up Goes the Basket!', line: t('도르래 바구니로 소풍 준비 대작전!', 'A pulley basket and a big picnic plan!') },
+  { n: 5, level: 'L2', title: 'Sled or Fort', line: t('썰매를 탈까, 요새를 지을까? 눈 오는 날의 의견 다툼', 'Sled or fort? A snowy day disagreement.') },
+  { n: 6, level: 'L2', title: 'Shade for Rent', line: t('메이플의 그늘을 빌려드립니다', 'Maple’s shade is up for rent.') },
 ];
 // 표지 이미지가 생기면 번호에 맞춰 추가합니다. 없는 권은 임시 표지로 표시됩니다.
 const shelves = [
@@ -806,60 +806,100 @@ const faqs = [
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
-    {
-      shelves.map((shelf) => (
-        <div class="mt-12 first:mt-0">
-          <div class="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 border-b border-slate-300/70 pb-3 dark:border-slate-700">
-            <h3 class="text-lg font-bold text-heading">
-              <Fragment set:html={shelf.name} />{' '}
-              <span
-                class:list={['ml-1 text-base font-semibold text-muted', { 'only-ko-inline': shelf.enKoOnly }]}
-                lang="en"
+    <!-- 책 진열대: 가운데 책이 크게, 양옆은 작게 겹쳐 보이는 회전 진열대 -->
+    <div class="rp-shelf">
+      <div class="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-slate-200 pb-4">
+        <div class="flex gap-2" role="tablist">
+          {
+            shelves.map((shelf, si) => (
+              <button
+                type="button"
+                role="tab"
+                class="rp-shelf-tab rounded-full border border-slate-300 px-5 py-2 text-sm font-bold text-heading transition"
+                data-s={si}
+                aria-selected={si === 0 ? 'true' : 'false'}
               >
-                {shelf.en}
-              </span>
-            </h3>
-            <p class="text-sm text-muted" set:html={shelf.desc} />
-          </div>
-          <ul class="grid grid-cols-3 gap-x-3 gap-y-5 sm:gap-x-4 lg:grid-cols-6">
-            {allBooks.map((b) => (
-              <li class="flex flex-col">
-                {shelf.covers[b.n] ? (
-                  <AstroImage
-                    src={shelf.covers[b.n]}
-                    alt={`Book ${b.n} ${b.title} ${shelf.short.toLowerCase()} cover`}
-                    widths={[240, 360, 480]}
-                    sizes="(max-width: 1023px) 30vw, 180px"
-                    class:list={['w-full rounded-sm object-cover shadow-md', shelf.aspect]}
-                  />
-                ) : (
-                  <div
-                    class:list={[
-                      'flex w-full flex-col justify-between rounded-sm p-2 shadow-sm sm:p-3 ring-1 ring-slate-300/60',
-                      shelf.aspect,
-                      shelf.placeholder,
-                    ]}
-                    lang="en"
-                  >
-                    <span class="self-end rounded bg-[var(--rp-navy)] px-1.5 py-0.5 text-[10px] font-semibold text-white">
-                      BOOK {b.n} · {b.level}
-                    </span>
-                    <span class="text-xs leading-snug font-bold text-[var(--rp-navy)] sm:text-sm">{b.title}</span>
-                    <span class="text-[10px] font-semibold tracking-wider text-[var(--rp-navy)]/60">{shelf.short}</span>
-                  </div>
-                )}
-                <p class="mt-2.5 text-xs font-semibold text-secondary" lang="en">
-                  BOOK {b.n} · {b.level}
-                </p>
-                <p class="mt-0.5 text-xs leading-snug font-medium text-heading sm:text-sm" lang="en">
-                  {b.title}
-                </p>
-              </li>
-            ))}
-          </ul>
+                <Fragment set:html={shelf.name} />
+              </button>
+            ))
+          }
         </div>
-      ))
-    }
+        {shelves.map((shelf, si) => <p class="rp-shelf-desc text-sm text-muted" data-s={si} set:html={shelf.desc} />)}
+      </div>
+
+      {
+        shelves.map((shelf, si) => (
+          <div class="rp-shelf-panel" data-s={si}>
+            <div class="rp-cf relative mx-auto h-[330px] select-none sm:h-[400px] md:h-[460px]" tabindex="0" aria-label="book carousel">
+              {allBooks.map((b, i) => (
+                <button
+                  type="button"
+                  class="rp-cf-item absolute top-1/2 left-1/2 w-[170px] sm:w-[210px] md:w-[250px]"
+                  data-i={i}
+                  aria-label={`Book ${b.n} ${b.title}`}
+                >
+                  {shelf.covers[b.n] ? (
+                    <AstroImage
+                      src={shelf.covers[b.n]}
+                      alt={`Book ${b.n} ${b.title} ${shelf.short.toLowerCase()} cover`}
+                      widths={[320, 520]}
+                      sizes="260px"
+                      class:list={['w-full rounded-md object-cover shadow-2xl', shelf.aspect]}
+                      loading="lazy"
+                    />
+                  ) : (
+                    <div
+                      class:list={[
+                        'flex w-full flex-col justify-between rounded-md bg-[var(--rp-navy)] p-4 text-left shadow-2xl',
+                        shelf.aspect,
+                      ]}
+                      lang="en"
+                    >
+                      <span class="self-start text-[10px] font-bold tracking-[0.2em] text-white/60">
+                        READING PENGUINS
+                      </span>
+                      <span class="font-heading text-lg leading-tight font-bold text-white md:text-2xl">{b.title}</span>
+                      <span class="flex items-center justify-between gap-1">
+                        <span class="text-[10px] font-semibold whitespace-nowrap text-white/70">
+                          BOOK {b.n} · {b.level}
+                        </span>
+                        <span class="rounded-full bg-[var(--rp-peach)] px-1.5 py-0.5 text-[9px] font-bold whitespace-nowrap text-[var(--rp-navy)] md:px-2 md:text-[10px]">
+                          COMING SOON
+                        </span>
+                      </span>
+                    </div>
+                  )}
+                </button>
+              ))}
+            </div>
+
+            <div class="relative mx-auto mt-6 max-w-xl text-center" style="min-height:5.5rem">
+              {allBooks.map((b, i) => (
+                <div class="rp-cf-cap absolute inset-x-0 top-0" data-i={i}>
+                  <p class="text-xs font-bold tracking-wider text-secondary" lang="en">
+                    BOOK {b.n} · {b.level} · {shelf.short}
+                  </p>
+                  <p class="mt-1 text-xl font-bold text-heading" lang="en">{b.title}</p>
+                  <p class="mt-1 text-sm text-muted" set:html={b.line} />
+                </div>
+              ))}
+            </div>
+
+            <div class="mt-4 flex items-center justify-center gap-4">
+              <button type="button" class="rp-cf-prev rounded-full border border-slate-300 p-2.5 text-heading hover:bg-slate-50" aria-label="previous">
+                <Icon name="tabler:chevron-left" class="h-5 w-5" />
+              </button>
+              <div class="flex gap-1.5">
+                {allBooks.map((_, i) => <span class="rp-cf-dot h-1.5 w-1.5 rounded-full bg-slate-300" data-i={i} />)}
+              </div>
+              <button type="button" class="rp-cf-next rounded-full border border-slate-300 p-2.5 text-heading hover:bg-slate-50" aria-label="next">
+                <Icon name="tabler:chevron-right" class="h-5 w-5" />
+              </button>
+            </div>
+          </div>
+        ))
+      }
+    </div>
   </WidgetWrapper>
 
   <WidgetWrapper id="sel" containerClass="max-w-6xl">
@@ -1015,6 +1055,81 @@ const faqs = [
     }
     setup();
     document.addEventListener('astro:page-load', setup);
+  })();
+</script>
+
+<script is:inline>
+  (function () {
+    function setupShelf() {
+      var root = document.querySelector('.rp-shelf');
+      if (!root || root.dataset.rpReady) return;
+      root.dataset.rpReady = '1';
+      var tabs = root.querySelectorAll('.rp-shelf-tab');
+      var descs = root.querySelectorAll('.rp-shelf-desc');
+      var panels = root.querySelectorAll('.rp-shelf-panel');
+      function selectShelf(k) {
+        tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === k ? 'true' : 'false'); });
+        descs.forEach(function (d, i) { d.style.display = i === k ? '' : 'none'; });
+        panels.forEach(function (p, i) { p.style.display = i === k ? '' : 'none'; });
+      }
+      tabs.forEach(function (t, i) { t.addEventListener('click', function () { selectShelf(i); }); });
+      selectShelf(0);
+
+      panels.forEach(function (panel) {
+        var cf = panel.querySelector('.rp-cf');
+        var items = panel.querySelectorAll('.rp-cf-item');
+        var caps = panel.querySelectorAll('.rp-cf-cap');
+        var dots = panel.querySelectorAll('.rp-cf-dot');
+        var n = items.length;
+        var cur = 0;
+        function layout() {
+          var w = cf.clientWidth;
+          var step = w < 640 ? 0.36 : 0.2;
+          items.forEach(function (it, i) {
+            var d = i - cur;
+            var a = Math.abs(d);
+            var x = d * w * step;
+            var sc = a === 0 ? 1 : Math.max(0.55, 0.8 - (a - 1) * 0.12);
+            var ry = a === 0 ? 0 : d > 0 ? -28 : 28;
+            it.style.transform = 'translate(-50%, -50%) translateX(' + x + 'px) perspective(900px) rotateY(' + ry + 'deg) scale(' + sc + ')';
+            it.style.zIndex = String(20 - a);
+            it.style.opacity = a > 3 ? '0' : a === 0 ? '1' : String(Math.max(0.35, 0.85 - (a - 1) * 0.25));
+            it.style.filter = a === 0 ? 'none' : 'saturate(0.85)';
+            it.setAttribute('tabindex', a === 0 ? '0' : '-1');
+          });
+          caps.forEach(function (c, i) { c.classList.toggle('is-on', i === cur); });
+          dots.forEach(function (d, i) { d.classList.toggle('is-on', i === cur); });
+        }
+        function go(k) {
+          cur = (k + n) % n;
+          layout();
+        }
+        items.forEach(function (it, i) {
+          it.addEventListener('click', function () { go(i); });
+          it.addEventListener('mouseenter', function () {
+            if (window.matchMedia('(hover: hover)').matches) go(i);
+          });
+        });
+        panel.querySelector('.rp-cf-prev').addEventListener('click', function () { go(cur - 1); });
+        panel.querySelector('.rp-cf-next').addEventListener('click', function () { go(cur + 1); });
+        cf.addEventListener('keydown', function (e) {
+          if (e.key === 'ArrowLeft') go(cur - 1);
+          if (e.key === 'ArrowRight') go(cur + 1);
+        });
+        var sx = null;
+        cf.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+        cf.addEventListener('touchend', function (e) {
+          if (sx === null) return;
+          var dx = e.changedTouches[0].clientX - sx;
+          if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
+          sx = null;
+        });
+        window.addEventListener('resize', layout);
+        layout();
+      });
+    }
+    setupShelf();
+    document.addEventListener('astro:page-load', setupShelf);
   })();
 </script>
 </Layout>
