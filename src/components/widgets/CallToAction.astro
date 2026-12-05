@@ -26,6 +26,7 @@ const {
   classes = {},
   bg = await Astro.slots.render('bg'),
 } = Astro.props;
+const backdrop = await Astro.slots.render('backdrop');
 ---
 
 <WidgetWrapper id={id} isDark={isDark} containerClass={`max-w-6xl mx-auto ${classes?.container ?? ''}`} bg={bg}>
@@ -33,10 +34,13 @@ const {
     class:list={[
       'text-center',
       layout === 'banner'
-        ? 'mx-auto rounded-2xl bg-primary px-6 py-12 md:py-16 text-white'
+        ? 'relative overflow-hidden mx-auto rounded-2xl bg-primary px-6 py-12 md:py-16 text-white'
         : 'max-w-3xl mx-auto p-6 rounded-md shadow-xl dark:shadow-none dark:border dark:border-slate-600',
+      (classes as Record<string, string>)?.banner,
     ]}
   >
+    {backdrop && <div class="absolute inset-0" aria-hidden="true"><Fragment set:html={backdrop} /></div>}
+    <div class="relative">
     <Headline
       title={title}
       subtitle={subtitle}
@@ -74,4 +78,6 @@ const {
       )
     }
   </div>
+  </div>
+
 </WidgetWrapper>
