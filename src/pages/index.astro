@@ -392,9 +392,10 @@ const faqs = [
       )}
       classes={H}
     />
-    <!-- 말하기 상대 두 겹: 왼쪽 피코와 포미, 오른쪽 원어민 튜터 -->
-    <div class="grid items-stretch gap-8 md:grid-cols-2">
-      <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
+    <!-- 말하기 상대 두 겹: 위 피코와 포미, 아래 원어민 튜터 -->
+    <div class="space-y-6">
+      <div class="grid items-center gap-10 rounded-lg border border-slate-200 p-8 md:grid-cols-2 md:p-12 dark:border-slate-700">
+        <div>
         <p class="text-sm font-bold text-secondary" set:html={t('AI 튜터 · 매일', 'AI tutors · Every day')} />
         <h3
           class="mt-2 text-lg leading-snug font-bold text-heading"
@@ -410,11 +411,13 @@ const faqs = [
             'Picco and Pomi are always your child’s speaking partners. When your child says something in English, they listen closely to the very end. Right or wrong doesn’t matter. Speaking a lot of English comes first.'
           )}
         />
-        <div class="mt-auto flex justify-center pt-8">
-          <AstroImage src={duoImg} alt="피코와 포미 캐릭터" width={480} class="h-44 w-auto object-contain" />
+        </div>
+        <div class="flex justify-center">
+          <AstroImage src={duoImg} alt="피코와 포미 캐릭터" width={560} class="h-52 w-auto object-contain md:h-60" />
         </div>
       </div>
-      <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
+      <div class="grid items-center gap-10 rounded-lg border border-slate-200 p-8 md:grid-cols-2 md:p-12 dark:border-slate-700">
+        <div>
         <p
           class="text-sm font-bold text-secondary"
           set:html={t('원어민 튜터 레슨 · 준비 중', 'Native tutor lessons · Coming soon')}
@@ -443,7 +446,9 @@ const faqs = [
             ))
           }
         </ul>
-        <ul class="mt-auto grid grid-cols-2 gap-x-4 gap-y-6 pt-8 sm:grid-cols-4">
+        </div>
+        <div>
+        <ul class="grid grid-cols-2 gap-x-4 gap-y-8">
           {
             tutors.map((tu) => (
               <li class="flex flex-col items-center text-center">
@@ -451,9 +456,9 @@ const faqs = [
                   <AstroImage
                     src={tu.photo}
                     alt={tu.alt}
-                    widths={[96, 192]}
-                    sizes="96px"
-                    class="aspect-square w-20 rounded-full object-cover shadow-md ring-4 ring-white dark:ring-slate-800"
+                    widths={[112, 224]}
+                    sizes="112px"
+                    class="aspect-square w-24 rounded-full object-cover shadow-md ring-4 ring-white dark:ring-slate-800"
                   />
                 ) : (
                   <div class="flex aspect-square w-20 items-center justify-center rounded-full border-2 border-dashed border-slate-300 text-slate-400">
@@ -467,6 +472,7 @@ const faqs = [
             ))
           }
         </ul>
+        </div>
       </div>
     </div>
   </WidgetWrapper>
