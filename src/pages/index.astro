@@ -392,36 +392,28 @@ const faqs = [
       )}
       classes={H}
     />
-    <!-- 원어민 튜터 소개: 사진·이름·소개가 정해지면 tutors 배열에 채웁니다 -->
-    <div class="mb-14">
-      <ul class="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
-        {
-          tutors.map((tu) => (
-            <li class="flex flex-col">
-              {tu.photo ? (
-                <AstroImage
-                  src={tu.photo}
-                  alt={tu.alt}
-                  widths={[176, 352]}
-                  sizes="176px"
-                  class="aspect-square w-32 rounded-full object-cover shadow-md ring-4 ring-white sm:w-40 dark:ring-slate-800"
-                />
-              ) : (
-                <div class="flex aspect-square w-40 flex-col items-center justify-center gap-1 rounded-full border-2 border-dashed border-slate-300 bg-[var(--rp-sky)] text-slate-400 sm:w-44 dark:border-slate-600 dark:bg-slate-800">
-                  <Icon name="tabler:user" class="h-12 w-12" />
-                  <span class="text-sm font-medium" set:html={t('사진 자리', 'Photo')} />
-                </div>
-              )}
-              <p class="mt-4 text-lg font-bold text-heading" set:html={tu.name} />
-              <p class="mt-1 text-sm font-semibold text-secondary" set:html={tu.role} />
-              <p class="mt-1 text-sm text-muted" set:html={tu.school} />
-              {tu.bio && <p class="mt-2 text-muted" set:html={tu.bio} />}
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-    <div class="grid gap-8 md:grid-cols-2">
+    <!-- 말하기 상대 두 겹: 왼쪽 피코와 포미, 오른쪽 원어민 튜터 -->
+    <div class="grid items-stretch gap-8 md:grid-cols-2">
+      <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
+        <p class="text-sm font-bold text-secondary" set:html={t('AI 튜터 · 매일', 'AI tutors · Every day')} />
+        <h3
+          class="mt-2 text-lg leading-snug font-bold text-heading"
+          set:html={t(
+            '100% 일관성을 기대하기 힘든 휴먼 튜터와 달리 피코와 포미의 성의와 열정은 어느 아이에게나 일관적입니다.',
+            'Unlike human tutors, who can never be 100% consistent, Picco and Pomi bring the same care and enthusiasm to every child.'
+          )}
+        />
+        <p
+          class="mt-3 text-muted"
+          set:html={t(
+            '아이의 말하기 상대는 언제나 피코와 포미입니다. 아이가 영어로 무언가 말하면, 귀를 쫑긋 세우고 끝까지 들어줍니다. 맞든 틀리든 괜찮습니다. 영어로 많이 말해 보는 것이 먼저입니다.',
+            'Picco and Pomi are always your child’s speaking partners. When your child says something in English, they listen closely to the very end. Right or wrong doesn’t matter. Speaking a lot of English comes first.'
+          )}
+        />
+        <div class="mt-auto flex justify-center pt-8">
+          <AstroImage src={duoImg} alt="피코와 포미 캐릭터" width={480} class="h-44 w-auto object-contain" />
+        </div>
+      </div>
       <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
         <p
           class="text-sm font-bold text-secondary"
@@ -451,24 +443,30 @@ const faqs = [
             ))
           }
         </ul>
-      </div>
-      <div class="flex flex-col rounded-lg border border-slate-200 p-8 dark:border-slate-700">
-        <AstroImage src={duoImg} alt="피코와 포미 캐릭터" width={320} class="h-32 w-auto self-start object-contain" />
-        <p class="mt-6 text-sm font-bold text-secondary" set:html={t('AI 튜터 · 매일', 'AI tutors · Every day')} />
-        <h3
-          class="mt-2 text-lg leading-snug font-bold text-heading"
-          set:html={t(
-            '100% 일관성을 기대하기 힘든 휴먼 튜터와 달리 피코와 포미의 성의와 열정은 어느 아이에게나 일관적입니다.',
-            'Unlike human tutors, who can never be 100% consistent, Picco and Pomi bring the same care and enthusiasm to every child.'
-          )}
-        />
-        <p
-          class="mt-3 text-muted"
-          set:html={t(
-            '아이의 말하기 상대는 언제나 피코와 포미입니다. 아이가 영어로 무언가 말하면, 귀를 쫑긋 세우고 끝까지 들어줍니다. 맞든 틀리든 괜찮습니다. 영어로 많이 말해 보는 것이 먼저입니다.',
-            'Picco and Pomi are always your child’s speaking partners. When your child says something in English, they listen closely to the very end. Right or wrong doesn’t matter. Speaking a lot of English comes first.'
-          )}
-        />
+        <ul class="mt-auto grid grid-cols-2 gap-x-4 gap-y-6 pt-8 sm:grid-cols-4">
+          {
+            tutors.map((tu) => (
+              <li class="flex flex-col items-center text-center">
+                {tu.photo ? (
+                  <AstroImage
+                    src={tu.photo}
+                    alt={tu.alt}
+                    widths={[96, 192]}
+                    sizes="96px"
+                    class="aspect-square w-20 rounded-full object-cover shadow-md ring-4 ring-white dark:ring-slate-800"
+                  />
+                ) : (
+                  <div class="flex aspect-square w-20 items-center justify-center rounded-full border-2 border-dashed border-slate-300 text-slate-400">
+                    <Icon name="tabler:user" class="h-8 w-8" />
+                  </div>
+                )}
+                <p class="mt-3 font-bold text-heading" set:html={tu.name} />
+                <p class="mt-0.5 text-xs font-semibold text-secondary" set:html={tu.role} />
+                <p class="mt-0.5 text-xs leading-snug text-muted" set:html={tu.school} />
+              </li>
+            ))
+          }
+        </ul>
       </div>
     </div>
   </WidgetWrapper>
