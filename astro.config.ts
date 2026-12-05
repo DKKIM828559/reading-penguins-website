@@ -45,6 +45,7 @@ export default defineConfig({
       iconDir: 'src/assets/icons',
       include: {
         tabler: ['*'],
+        logos: ['facebook', 'instagram-icon', 'threads-icon'],
         'flat-color-icons': [
           'template',
           'gallery',
