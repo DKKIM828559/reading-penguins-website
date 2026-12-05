@@ -1,0 +1,93 @@
+// 리딩펭귄 회귀 테스트: 이미 완성한 기능이 새 수정으로 깨지지 않았는지 확인합니다.
+// 사용법: node scripts/regression.cjs <base URL>   예) node scripts/regression.cjs http://localhost:8799/
+// base URL은 미리보기 폴더(상대 경로, index.html) 또는 astro preview 서버 모두 가능합니다.
+const { chromium } = require('playwright');
+
+const BASE = (process.argv[2] || 'http://localhost:4321/').replace(/\/?$/, '/');
+const STATIC = /8799|index\.html/.test(BASE) || process.argv.includes('--static');
+const page = (p) => (STATIC ? BASE + (p ? p + '/index.html' : 'index.html') : BASE + p);
+
+let fails = 0;
+const ok = (cond, msg) => {
+  console.log((cond ? 'PASS ' : 'FAIL ') + msg);
+  if (!cond) fails++;
+};
+
+async function open(p, url) {
+  await p.goto(url, { waitUntil: 'domcontentloaded' });
+  await p.addStyleTag({ content: 'html{scroll-behavior:auto!important}' });
+  await p.waitForTimeout(800);
+}
+
+async function clickEl(p, sel) {
+  const h = await p.$(sel);
+  await h.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+  await p.waitForTimeout(700);
+  await h.click({ force: true });
+}
+
+(async () => {
+  const b = await chromium.launch();
+  for (const [name, w, h, touch] of [
+    ['desktop', 1280, 800, false],
+    ['mobile', 390, 844, true],
+  ]) {
+    const p = await b.newPage({ viewport: { width: w, height: h }, hasTouch: touch, isMobile: touch });
+    const errs = [];
+    p.on('pageerror', (e) => errs.push(e.message));
+    const tag = (m) => `[${name}] ${m}`;
+
+    // 1. 스토리북 캐러셀: 옆 책 클릭은 가운데로만, 가운데 책 클릭은 상세 화면으로
+    await open(p, page(''));
+    const S = '#books-shelves .rp-shelf-panel:nth-of-type(1)';
+    await clickEl(p, '#books-shelves .rp-cf-item[data-i="1"]');
+    await p.waitForTimeout(900);
+    ok(/index\.html$|\/$/.test(p.url()) && !/books\//.test(p.url()), tag('옆 책 클릭은 이동하지 않음'));
+    const onCap = await p.$eval('#books-shelves .rp-cf-cap.is-on', (e) => e.textContent.includes('BOOK 2'));
+    ok(onCap, tag('옆 책 클릭 후 Book 2가 가운데로 옴'));
+    await clickEl(p, '#books-shelves .rp-cf-prev');
+    await p.waitForTimeout(900);
+    await clickEl(p, '#books-shelves .rp-cf-item[data-i="0"]');
+    await p.waitForURL(/books\/1-storybook/, { timeout: 5000 }).catch(() => {});
+    ok(/books\/1-storybook/.test(p.url()), tag('가운데 스토리북 클릭 시 상세 화면 열림'));
+
+    // 2. 상세 화면 요소
+    ok((await p.$$('.rp-sample img')).length === 2, tag('스토리북 미리보기 2쪽'));
+    await clickEl(p, 'a[href*="1-workbook"]');
+    await p.waitForURL(/books\/1-workbook/, { timeout: 5000 }).catch(() => {});
+    ok(/books\/1-workbook/.test(p.url()), tag('짝꿍 워크북 링크'));
+    ok((await p.$$('.rp-sample img')).length === 2, tag('워크북 미리보기 2쪽'));
+    await clickEl(p, 'a[href*="books-shelves"]');
+    await p.waitForTimeout(1500);
+    ok(!/books\/1-/.test(p.url()), tag('책 목록으로 돌아가기'));
+
+    // 3. 워크북 탭과 캡션 링크
+    await open(p, page(''));
+    await clickEl(p, '#books-shelves .rp-shelf-tab[data-s="1"]');
+    await p.waitForTimeout(600);
+    const cap = '#books-shelves .rp-shelf-panel:not([style*="none"]) .rp-cf-cap.is-on a';
+    ok(!!(await p.$(cap)), tag('워크북 탭 캡션에 자세히 보기 링크'));
+    await clickEl(p, cap);
+    await p.waitForURL(/books\/1-workbook/, { timeout: 5000 }).catch(() => {});
+    ok(/books\/1-workbook/.test(p.url()), tag('워크북 자세히 보기 링크'));
+
+    // 4. 메인 화면 고정 요소
+    await open(p, page(''));
+    ok(!!(await p.$('#join img[src*="kakao-channel"]')), tag('가장 먼저 알려드리겠습니다 섹션 카카오 로고'));
+    ok(!!(await p.$('img[src*="hero-characters.webp"]')), tag('첫 화면 움직이는 캐릭터'));
+    for (const id of ['problem', 'origin', 'tutors', 'principle', 'program', 'books', 'books-shelves', 'faq', 'join'])
+      ok(!!(await p.$('#' + id)), tag('섹션 #' + id));
+    const clicked = await p.evaluate(() => {
+      const b = [...document.querySelectorAll('[data-set-lang="ko"]')].find((e) => e.offsetParent !== null);
+      if (b) b.click();
+      return !!b;
+    });
+    await p.waitForTimeout(800);
+    ok(clicked && (await p.getAttribute('html', 'data-lang')) === 'ko', tag('한국어 전환 버튼'));
+    ok(errs.length === 0, tag('스크립트 오류 없음 ' + (errs[0] || '')));
+    await p.close();
+  }
+  await b.close();
+  console.log(fails ? `\n${fails}개 실패` : '\n모두 통과');
+  process.exit(fails ? 1 : 0);
+})();

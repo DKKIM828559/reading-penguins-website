@@ -105,6 +105,25 @@ Hero images use `loading="eager"` and `fetchpriority="high"`.
 
 Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.ts` under the `fonts` key (provider, family, `cssVariable`) and injected via the `<Font />` component in `src/layouts/Layout.astro`. Astro self-hosts, subsets, preloads, and generates metric-adjusted fallbacks. To change the typeface, edit the `fonts` entry and point `--aw-font-*` in `CustomStyles.astro` at the new `cssVariable`.
 
+## Reading Penguins Protected Features (DK 확정, 고정 규칙)
+
+아래 기능은 완성되어 고정되었습니다. 새 수정이 이 기능을 바꾸거나 깨뜨리면 안 됩니다. 바꿔야 할 때는 먼저 DK 승인을 받습니다.
+
+* 책 캐러셀 (`index.astro` `setupShelf`): 스토리북/워크북 탭, 옆 책 클릭은 가운데로만 이동, 가운데 책 클릭은 상세 화면으로 이동, 화살표·점·스와이프, 캡션의 "자세히 보기" 링크. 마우스를 올렸을 때 책이 움직이게 하지 않습니다 (움직이는 책 위에서 클릭이 엇나가 이동이 안 되던 문제, 2026-12-05 수정).
+* 페이지 사이 링크(`/books/...`, `/#books-shelves`)에는 `data-astro-reload`를 붙여 Astro 화면 전환 기능을 거치지 않게 합니다.
+* Book 1 상세 화면 (`/books/1-storybook`, `/books/1-workbook`, `BookDetail.astro`): 미리보기 각 2쪽(워터마크, 저해상도), 짝꿍 책 링크, 책 목록으로 돌아가기.
+* 언어 전환: 영어 기본, 한국 접속 시 5초 뒤 한국어로 바뀜, 한국어/EN 버튼.
+* 첫 화면 움직이는 캐릭터(`/video/hero-characters.webp`), 가장 먼저 알려드리겠습니다 섹션의 카카오톡 채널 로고(`/images/kakao-channel.png`).
+
+**수정 후 시안을 올리기 전에 반드시 회귀 테스트를 돌립니다.** 하나라도 실패하면 올리지 않고 먼저 고칩니다.
+
+```
+npm run build
+node scripts/regression.cjs <미리보기 또는 preview 서버 주소>
+```
+
+새 기능이 확정되면 이 목록과 `scripts/regression.cjs`에 검사 항목을 추가합니다.
+
 ## Reading Penguins Typography (DK 확정, 고정 규칙)
 
 같은 종류의 글을 새로 만들 때 아래 크기를 그대로 씁니다. 바꾸려면 DK 승인이 필요합니다.
