@@ -105,6 +105,18 @@ Hero images use `loading="eager"` and `fetchpriority="high"`.
 
 Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.ts` under the `fonts` key (provider, family, `cssVariable`) and injected via the `<Font />` component in `src/layouts/Layout.astro`. Astro self-hosts, subsets, preloads, and generates metric-adjusted fallbacks. To change the typeface, edit the `fonts` entry and point `--aw-font-*` in `CustomStyles.astro` at the new `cssVariable`.
 
+## Reading Penguins Typography (DK 확정, 고정 규칙)
+
+같은 종류의 글을 새로 만들 때 아래 크기를 그대로 씁니다. 바꾸려면 DK 승인이 필요합니다.
+
+| 용도 | 휴대폰 | 데스크톱 | Tailwind 클래스 | 적용 위치 |
+|---|---|---|---|---|
+| 줄거리·소개 문단 (어두운 배경 위 설명 본문) | 15px | 16px | `text-[15px] md:text-base leading-relaxed` | `BookDetail.astro` 줄거리, 워크북 소개 |
+| 영어 원문 인용 (이탤릭 세리프 발췌) | 16px | 18px | `font-heading italic text-base md:text-lg` | `BookDetail.astro` 원문 맛보기 |
+
+* 2026-12-05 확정. 이전 값(줄거리 16/18px, 원문 인용 20/24px)은 크다고 판단되어 줄였습니다.
+* 새 책 상세 화면, 소개 문단, 영어 발췌는 이 규칙을 따릅니다. 별도 컴포넌트를 만들 때도 같은 클래스를 씁니다.
+
 ## Third-party Scripts (Partytown)
 
 `@astrojs/partytown` is wired as an **opt-in** in `astro.config.ts`, gated behind `const hasExternalScripts = false`. Set it to `true` to offload third-party scripts (e.g. Google Analytics via `analytics.vendors.googleAnalytics.partytown`) to a web worker. It is disabled by default so the base template ships no external scripts.
