@@ -354,7 +354,7 @@ const faqs = [
   </WidgetWrapper>
 
   <!-- 0-1. 리딩펭귄이란? -->
-  <WidgetWrapper id="origin" containerClass="max-w-6xl py-20 md:py-0 md:flex md:items-center md:aspect-[3/2] md:max-h-[100svh] lg:py-0">
+  <WidgetWrapper id="origin" containerClass="max-w-6xl py-20 md:py-24 lg:py-0 lg:flex lg:items-center lg:aspect-[3/2] lg:max-h-[100svh]">
     <Fragment slot="bg">
       <AstroImage
         src={originBg}
@@ -363,9 +363,9 @@ const faqs = [
         sizes="100vw"
         class="absolute inset-0 h-full w-full object-cover object-center"
       />
-      <div class="absolute inset-0 bg-[rgb(27_58_75/0.78)] md:bg-transparent md:bg-gradient-to-r md:from-[rgb(27_58_75/0.92)] md:via-[rgb(27_58_75/0.7)] md:to-[rgb(27_58_75/0.25)]"></div>
+      <div class="absolute inset-0 bg-[rgb(27_58_75/0.78)] lg:bg-transparent lg:bg-gradient-to-r lg:from-[rgb(27_58_75/0.92)] lg:via-[rgb(27_58_75/0.7)] lg:to-[rgb(27_58_75/0.25)]"></div>
     </Fragment>
-    <div class="relative w-full md:max-w-[46%]">
+    <div class="relative w-full md:max-w-[75%] lg:max-w-[46%]">
       <p
         class="font-heading text-[1.65rem] leading-[1.3] font-bold italic tracking-tight text-white md:text-[2rem]"
         set:html={t('유창하지 않으면 의미가 없습니다!', 'Without fluency, it means nothing!')}
