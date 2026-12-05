@@ -205,6 +205,7 @@ const shelves = [
     aspect: 'aspect-[2/3]',
     placeholder: 'bg-slate-50',
     covers: { 1: book1Cover } as Record<number, ImageMetadata>,
+    pages: { 1: '/books/1-storybook' } as Record<number, string>,
   },
   {
     name: t('워크북', 'Workbooks'),
@@ -218,6 +219,7 @@ const shelves = [
     aspect: 'aspect-[7/10]',
     placeholder: 'bg-slate-50',
     covers: { 1: workbookCover } as Record<number, ImageMetadata>,
+    pages: { 1: '/books/1-workbook' } as Record<number, string>,
   },
 ];
 
@@ -836,6 +838,7 @@ const faqs = [
                   type="button"
                   class="rp-cf-item absolute top-1/2 left-1/2 w-[170px] sm:w-[210px] md:w-[250px]"
                   data-i={i}
+                  data-href={shelf.pages[b.n]}
                   aria-label={`Book ${b.n} ${b.title}`}
                 >
                   {shelf.covers[b.n] ? (
@@ -873,7 +876,7 @@ const faqs = [
               ))}
             </div>
 
-            <div class="relative mx-auto mt-6 max-w-xl text-center" style="min-height:5.5rem">
+            <div class="relative mx-auto mt-6 max-w-xl text-center" style="min-height:7.5rem">
               {allBooks.map((b, i) => (
                 <div class="rp-cf-cap absolute inset-x-0 top-0" data-i={i}>
                   <p class="text-xs font-bold tracking-wider text-secondary" lang="en">
@@ -881,6 +884,12 @@ const faqs = [
                   </p>
                   <p class="mt-1 text-xl font-bold text-heading" lang="en">{b.title}</p>
                   <p class="mt-1 text-sm text-muted" set:html={b.line} />
+                  {shelf.pages[b.n] && (
+                    <a href={shelf.pages[b.n]} class="mt-2 inline-flex items-center gap-1 text-sm font-bold text-secondary hover:underline">
+                      <Fragment set:html={t('자세히 보기', 'Learn more')} />
+                      <Icon name="tabler:arrow-right" class="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
               ))}
             </div>
@@ -1105,7 +1114,10 @@ const faqs = [
           layout();
         }
         items.forEach(function (it, i) {
-          it.addEventListener('click', function () { go(i); });
+          it.addEventListener('click', function () {
+            if (i === cur && it.dataset.href) { window.location.href = it.dataset.href; return; }
+            go(i);
+          });
           it.addEventListener('mouseenter', function () {
             if (window.matchMedia('(hover: hover)').matches) go(i);
           });

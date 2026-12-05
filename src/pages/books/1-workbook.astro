@@ -1,0 +1,35 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import BookDetail from '~/components/BookDetail.astro';
+import cover from '~/assets/images/book1-workbook-cover.jpg';
+import sbCover from '~/assets/images/book1-cover.jpg';
+import { t } from '~/utils/i18n';
+
+const metadata = { title: 'Footprints at the Secret Base · 워크북 | 리딩펭귄', ignoreTitleTemplate: true };
+---
+
+<Layout metadata={metadata}>
+  <BookDetail
+    kind="WORKBOOK"
+    cover={cover}
+    coverAspect="aspect-[7/10]"
+    title="Footprints at the Secret Base"
+    meta={[t('Spiral Review for Speaking', 'Spiral Review for Speaking'), t('A4 · 32쪽', 'A4 · 32 pages')]}
+    introLabel={t('소개', 'ABOUT')}
+    intro={t(
+      '앱 학습을 마친 아이가 다음 책으로 넘어가기 전에, 같은 이야기로 돌아와 말하기를 다시 꺼내 보는 책입니다. 한 권을 마치면 아이 손에 자기가 대사를 정한 만화와, 책 한 권을 자기 말로 다시 쓴 한 쪽이 남습니다.',
+      'For children who have finished the app lessons: before moving on to the next book, they come back to the same story and bring their speaking out again. At the end, they keep a comic with lines they chose themselves and a page that retells the whole book in their own words.'
+    )}
+    doList={[
+      t('장면 순서를 맞추며 이야기를 다시 말합니다.', 'Retells the story while putting the scenes in order.'),
+      t('누가 한 말인지 찾고 인물의 목소리로 따라 말합니다.', 'Finds who said each line and says it in that character’s voice.'),
+      t('이야기 속 단어로 자기 문장을 만듭니다.', 'Makes their own sentences with words from the story.'),
+      t('만화 말풍선에 직접 대사를 씁니다.', 'Writes their own lines in comic speech bubbles.'),
+      t('마지막에 책 한 권을 네 문장으로 다시 씁니다.', 'Retells the whole book in four sentences at the end.'),
+    ]}
+    samples={[]}
+    samplesNote={t('The Comics 1쪽과 My Retelling 1쪽을 미리 보실 수 있습니다.', 'A look at one page of The Comics and one page of My Retelling.')}
+    extra={t('보호자 안내와 정답은 웹사이트에서 제공합니다.', 'A parent guide and answer key are available on our website.')}
+    pair={{ href: '/books/1-storybook', label: t('짝꿍 스토리북 보기', 'See the companion storybook'), img: sbCover, aspect: 'aspect-[2/3]' }}
+  />
+</Layout>
