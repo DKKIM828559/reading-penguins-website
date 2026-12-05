@@ -15,8 +15,10 @@ import book1Cover from '~/assets/images/book1-cover.jpg';
 import workbookCover from '~/assets/images/book1-workbook-cover.jpg';
 import originBg from '~/assets/images/origin-bg.jpg';
 import sceneImg from '~/assets/images/story-scene.jpg';
-import iceImg from '~/assets/images/picco-pomi-ice.jpg';
-import listenImg from '~/assets/images/picco-pomi-listen.png';
+import app1 from '~/assets/images/app-1.jpg';
+import app2 from '~/assets/images/app-2.jpg';
+import app3 from '~/assets/images/app-3.jpg';
+import app4 from '~/assets/images/app-4.jpg';
 import tutor1 from '~/assets/images/tutor-1.jpg';
 import tutor2 from '~/assets/images/tutor-2.jpg';
 import tutor3 from '~/assets/images/tutor-3.jpg';
@@ -134,14 +136,23 @@ const diffRows = [
 const scenes = [
   {
     tag: t('채우기', 'Fill'),
-    title: t('듣고 이해하기', 'Listen and understand'),
+    title: t('이야기 듣기', 'Listen to the story'),
     text: t(
-      '피코와 포미가 이야기를 읽어 줍니다. 아이는 여러 캐릭터 음성으로 이야기와 핵심 표현을 듣고, 피코와 포미의 질문에 답합니다.',
-      'Picco and Pomi read the story aloud. Children hear the story and key expressions in many character voices, then answer Picco and Pomi’s questions.'
+      '챕터를 고르면 피코와 포미가 이야기를 읽어 줍니다. 아이는 여러 캐릭터 음성으로 이야기와 핵심 표현을 충분히 듣습니다.',
+      'Choose a chapter and Picco and Pomi read the story aloud. Children hear the story and key expressions in many character voices.'
     ),
-    img: sceneImg,
-    alt: '비밀기지 앞에서 커다란 발자국을 발견한 피코와 포미',
-    fit: 'cover',
+    img: app1,
+    alt: '전이리더스 앱의 챕터 선택 화면',
+  },
+  {
+    tag: t('꺼내기', 'Bring out'),
+    title: t('따라 말하기', 'Echo'),
+    text: t(
+      '핵심 문장을 듣고 그대로 따라 말합니다. 놓쳤다면 언제든 다시 듣기를 누릅니다.',
+      'Children hear a key sentence and say it back. They can tap Listen again any time.'
+    ),
+    img: app2,
+    alt: '전이리더스 앱의 Echo 화면',
   },
   {
     tag: t('꺼내기', 'Bring out'),
@@ -150,32 +161,18 @@ const scenes = [
       '이야기 속 인물이 되어 대사를 말합니다. 익숙해지면 대사를 가리고 말합니다.',
       'Children speak lines as characters in the story. Once comfortable, they say them with the lines hidden.'
     ),
-    img: iceImg,
-    alt: '얼음 위에서 이야기를 연기하는 피코와 포미',
-    fit: 'cover',
-  },
-  {
-    tag: t('꺼내기', 'Bring out'),
-    title: t('자기 말로 이야기하기', 'Tell it in their own words'),
-    text: t(
-      '읽은 이야기를 자기 말로 다시 들려줍니다. 막히면 그림과 문장 시작이 도와주고, 피코와 포미는 끝까지 귀 기울여 듣습니다.',
-      'Children retell the story in their own words. Pictures and sentence starters help when they get stuck, and Picco and Pomi listen to the very end.'
-    ),
-    img: listenImg,
-    alt: '아이의 이야기를 귀 기울여 듣는 피코와 포미',
-    fit: 'contain',
+    img: app3,
+    alt: '전이리더스 앱의 Theater 화면',
   },
   {
     tag: t('넓히기', 'Expand'),
     title: t('생각을 나누기', 'Share their thoughts'),
     text: t(
-      '"왜 그랬을까?" 정답 없는 질문에 답하고, 피코와 자유롭게 이야기합니다. 더 하고 싶은 이야기는 원어민 선생님과의 레슨으로 이어집니다.',
-      'Children answer open questions like “Why did she do that?” and talk freely with Picco. Anything more they want to say continues in lessons with a native tutor.'
+      '피코와 포미가 묻고, 아이는 자기 생각을 영어로 말합니다. 정답은 없습니다. 더 하고 싶은 이야기는 원어민 선생님과의 레슨으로 이어집니다.',
+      'Picco and Pomi ask, and children say what they think in English. There are no right answers. Anything more they want to say continues in lessons with a native tutor.'
     ),
-    img: null,
-    src: '/video/picco-pomi.webp',
-    alt: '손을 흔드는 피코와 포미',
-    fit: 'contain',
+    img: app4,
+    alt: '전이리더스 앱의 Story Questions 화면',
   },
 ];
 
@@ -682,8 +679,8 @@ const faqs = [
         'We don’t teach English. Children acquire it themselves.'
       )}
       subtitle={t(
-        '한 챕터는 네 장면으로 진행됩니다. 시간이 다 되어 끝나는 것이 아니라, 활동을 마치면 끝납니다.',
-        'Each chapter moves through four scenes. A session ends when the activities are done, not when time runs out.'
+        '한 챕터는 이렇게 진행됩니다. 시간이 다 되어 끝나는 것이 아니라, 활동을 마치면 끝납니다.',
+        'This is how each chapter works. A session ends when the activities are done, not when time runs out.'
       )}
       classes={H}
     />
@@ -691,7 +688,7 @@ const faqs = [
     <!-- 데스크톱: 스크롤에 따라 장면이 넘어가는 고정 화면 -->
     <div class="rp-story relative hidden lg:block" style={`height:${scenes.length * 85 + 30}vh`}>
       <div class="sticky top-[73px] flex h-[calc(100vh-73px)] items-center">
-        <div class="grid w-full grid-cols-2 items-center gap-16">
+        <div class="grid w-full grid-cols-[2fr_3fr] items-center gap-12">
           <div class="relative h-[340px]">
             <div class="mb-8 flex items-center gap-3">
               {
@@ -716,32 +713,21 @@ const faqs = [
               ))
             }
           </div>
-          <div class="relative aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
-            {
-              scenes.map((sc, i) =>
-                sc.img ? (
+          <div class="rounded-[28px] bg-slate-900 p-3 shadow-2xl">
+            <div class="relative aspect-[16/9] overflow-hidden rounded-[18px] bg-white">
+              {
+                scenes.map((sc, i) => (
                   <AstroImage
                     src={sc.img}
                     alt={sc.alt}
-                    widths={[560, 840, 1120]}
-                    sizes="560px"
-                    class:list={[
-                      'rp-story-img absolute inset-0 h-full w-full',
-                      sc.fit === 'cover' ? 'object-cover' : 'object-contain p-10',
-                    ]}
+                    widths={[720, 1080, 1440]}
+                    sizes="680px"
+                    class="rp-story-img absolute inset-0 h-full w-full object-cover object-top"
                     data-i={i}
                   />
-                ) : (
-                  <img
-                    src={sc.src}
-                    alt={sc.alt}
-                    class="rp-story-img absolute inset-0 h-full w-full object-contain p-12"
-                    data-i={i}
-                    loading="lazy"
-                  />
-                )
-              )
-            }
+                ))
+              }
+            </div>
           </div>
         </div>
       </div>
@@ -752,18 +738,16 @@ const faqs = [
       {
         scenes.map((sc, i) => (
           <li>
-            <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
-              {sc.img ? (
+            <div class="rounded-[20px] bg-slate-900 p-2 shadow-xl">
+              <div class="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-white">
                 <AstroImage
                   src={sc.img}
                   alt={sc.alt}
                   widths={[400, 800]}
                   sizes="100vw"
-                  class:list={['h-full w-full', sc.fit === 'cover' ? 'object-cover' : 'object-contain p-8']}
+                  class="h-full w-full object-cover object-top"
                 />
-              ) : (
-                <img src={sc.src} alt={sc.alt} class="h-full w-full object-contain p-10" loading="lazy" />
-              )}
+              </div>
             </div>
             <div class="mt-5 flex items-baseline gap-3">
               <span class="text-4xl font-bold text-slate-200 tabular-nums">0{i + 1}</span>
