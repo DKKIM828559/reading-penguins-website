@@ -76,6 +76,13 @@ async function clickEl(p, sel) {
     ok(!!(await p.$('#join img[src*="kakao-channel"]')), tag('가장 먼저 알려드리겠습니다 섹션 카카오 로고'));
     ok(!!(await p.$('img[src*="hero-characters.webp"]')), tag('첫 화면 움직이는 캐릭터'));
     ok(!!(await p.$('#join img[src*="join-kids"], #join img[srcset*="join-kids"]')), tag('가입 섹션 아이들 사진 배경'));
+    const navHrefs = await p.$$eval('header nav a', (as) => as.map((a) => a.getAttribute('href') || ''));
+    for (const h of ['#origin', '#principle', '#tutors', '#program', '#books', '#faq'])
+      ok(navHrefs.some((x) => x.endsWith(h)), tag('메뉴 ' + h));
+    ok(!navHrefs.some((x) => x.endsWith('#notes')), tag('메뉴에 칼럼 없음'));
+    ok(!(await p.$('#notes')), tag('칼럼 섹션 없음'));
+    for (const id of ['origin', 'principle', 'difference', 'program', 'books'])
+      ok(!!(await p.$('#' + id + ' a:has-text("네이버 블로그")')), tag('#' + id + ' 블로그 링크'));
     for (const id of ['problem', 'origin', 'tutors', 'principle', 'program', 'books', 'books-shelves', 'faq', 'join'])
       ok(!!(await p.$('#' + id)), tag('섹션 #' + id));
     const clicked = await p.evaluate(() => {

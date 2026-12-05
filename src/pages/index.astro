@@ -1,4 +1,5 @@
 ---
+import BlogLink from '~/components/BlogLink.astro';
 import joinKids from '~/assets/images/join-kids.jpg';
 import Layout from '~/layouts/PageLayout.astro';
 
@@ -265,14 +266,6 @@ const tutors: { photo?: ImageMetadata; alt: string; name: string; role: string; 
 ];
 
 // 칼럼 목록 (원문이 들어오면 각 글 주소로 연결)
-const notes = [
-  { title: t('Sound First', 'Sound First') },
-  { title: t('흘려듣기와 스며듣기', 'Passive listening and immersive listening') },
-  { title: t('파닉스와 ORT', 'Phonics and ORT') },
-  { title: t('스토리타임', 'Storytime') },
-  { title: t('Grade 4의 벽', 'The Grade 4 wall') },
-];
-
 const faqs = [
   {
     title: t('몇 살부터 할 수 있나요?', 'What age is it for?'),
@@ -399,6 +392,7 @@ const faqs = [
           <p set:html={t('리딩펭귄의 목표는 일상 회화가 아닙니다. 읽고 생각한 것을 자신의 목소리로 유창하게 말하는 것입니다. 리딩펭귄이 우리 아이들 곁에 서겠습니다.', 'Reading Penguins does not aim at everyday conversation. Our goal is for children to speak fluently, in their own voice, about what they have read and thought. Reading Penguins will stand beside our children.')} />
       </div>
     </div>
+    <BlogLink dark />
   </WidgetWrapper>
 
   <!-- 0-2. 튜터 (원어민 튜터를 앞에) -->
@@ -568,6 +562,7 @@ const faqs = [
             <p class="mt-3 text-sm leading-relaxed text-muted" set:html={t('듣고, 따라 말하고, 인물이 되어 연기하고, 자기 말로 다시 이야기합니다.', 'Listen, echo, act as the characters, and retell in their own words.')} />
           </li>
     </ul>
+    <BlogLink dark />
   </WidgetWrapper>
 
   <!-- 1. 차별점 -->
@@ -668,6 +663,7 @@ const faqs = [
         ))
       }
     </div>
+    <BlogLink />
   </WidgetWrapper>
 
   <!-- 2. 솔루션 -->
@@ -765,6 +761,7 @@ const faqs = [
         ))
       }
     </ol>
+    <BlogLink class="lg:mb-16" />
   </WidgetWrapper>
 
   <!-- 3. 세부: 콘텐츠 -->
@@ -803,6 +800,7 @@ const faqs = [
         }
       </ul>
     </div>
+    <BlogLink dark />
   </WidgetWrapper>
 
   <WidgetWrapper id="books-shelves" containerClass="max-w-6xl pt-20 md:pt-24 lg:pt-28">
@@ -945,33 +943,6 @@ const faqs = [
         ))
       }
     </div>
-  </WidgetWrapper>
-
-  <!-- 칼럼: 글 원문이 들어오면 /notes 글로 연결 -->
-  <WidgetWrapper id="notes" containerClass="max-w-6xl">
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
-    </Fragment>
-    <Headline
-      tagline={t('칼럼', 'Column')}
-      title={t('유아 영어, 현장에서 본 것들', 'Notes on early English learning')}
-      subtitle={t(
-        '리딩펭귄이 왜 이렇게 설계되었는지, 그 생각을 글로 나눕니다.',
-        'Why Reading Penguins is designed the way it is, shared in writing.'
-      )}
-      classes={H}
-    />
-    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-      {
-        notes.map((n, i) => (
-          <li class="flex flex-col rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-700 dark:bg-slate-900">
-            <span class="text-sm font-bold text-secondary">{`No. ${i + 1}`}</span>
-            <h3 class="mt-2 text-lg leading-snug font-bold text-heading" set:html={n.title} />
-            <span class="mt-auto pt-6 text-sm text-muted" set:html={t('곧 공개됩니다', 'Coming soon')} />
-          </li>
-        ))
-      }
-    </ul>
   </WidgetWrapper>
 
   <FAQs
