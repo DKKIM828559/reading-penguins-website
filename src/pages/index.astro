@@ -3,7 +3,6 @@ import Layout from '~/layouts/PageLayout.astro';
 
 import Hero2 from '~/components/widgets/Hero2.astro';
 import { Icon } from 'astro-icon/components';
-import Steps2 from '~/components/widgets/Steps2.astro';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
 import StickyCTA from '~/components/widgets/StickyCTA.astro';
@@ -16,6 +15,8 @@ import book1Cover from '~/assets/images/book1-cover.jpg';
 import workbookCover from '~/assets/images/book1-workbook-cover.jpg';
 import originBg from '~/assets/images/origin-bg.jpg';
 import sceneImg from '~/assets/images/story-scene.jpg';
+import iceImg from '~/assets/images/picco-pomi-ice.jpg';
+import listenImg from '~/assets/images/picco-pomi-listen.png';
 import tutor1 from '~/assets/images/tutor-1.jpg';
 import tutor2 from '~/assets/images/tutor-2.jpg';
 import tutor3 from '~/assets/images/tutor-3.jpg';
@@ -128,31 +129,53 @@ const diffRows = [
   },
 ];
 
-/* 2. 솔루션 */
-const pillars = [
+
+/* 2. 프로그램: 스크롤 스토리 장면 */
+const scenes = [
   {
-    no: t('채우기', 'Fill'),
-    title: t('전이리더스 이야기', 'Transitional Readers stories'),
+    tag: t('채우기', 'Fill'),
+    title: t('듣고 이해하기', 'Listen and understand'),
     text: t(
-      '내레이션과 캐릭터 음성으로 듣는 자체 제작 이야기로, 말할 영어와 생각할 내용을 먼저 채웁니다.',
-      'Original stories told through narration and character voices fill children with English to say and ideas to think about.'
+      '피코와 포미가 이야기를 읽어 줍니다. 아이는 여러 캐릭터 음성으로 이야기와 핵심 표현을 듣고, 피코와 포미의 질문에 답합니다.',
+      'Picco and Pomi read the story aloud. Children hear the story and key expressions in many character voices, then answer Picco and Pomi’s questions.'
     ),
+    img: sceneImg,
+    alt: '비밀기지 앞에서 커다란 발자국을 발견한 피코와 포미',
+    fit: 'cover',
   },
   {
-    no: t('꺼내기', 'Bring out'),
-    title: t('피코·포미와 매일 말하기', 'Talk every day with Picco and Pomi'),
+    tag: t('꺼내기', 'Bring out'),
+    title: t('캐릭터가 되어 말하기', 'Speak as a character'),
     text: t(
-      '앱에서 이야기 속 인물이 되어 말하고, 읽은 이야기를 자기 말로 다시 들려줍니다.',
-      'In the app, children speak as characters in the story and retell it in their own words.'
+      '이야기 속 인물이 되어 대사를 말합니다. 익숙해지면 대사를 가리고 말합니다.',
+      'Children speak lines as characters in the story. Once comfortable, they say them with the lines hidden.'
     ),
+    img: iceImg,
+    alt: '얼음 위에서 이야기를 연기하는 피코와 포미',
+    fit: 'cover',
   },
   {
-    no: t('넓히기', 'Expand'),
-    title: t('원어민 튜터 레슨', 'Lessons with native tutors'),
+    tag: t('꺼내기', 'Bring out'),
+    title: t('자기 말로 이야기하기', 'Tell it in their own words'),
     text: t(
-      '앱에서 키운 말을 사람과의 대화로 넓힙니다. 피코가 답하지 못한 아이의 질문은 레슨으로 이어집니다.',
-      'Children carry the language they built in the app into real conversations. Questions Picco couldn’t answer continue in the lesson.'
+      '읽은 이야기를 자기 말로 다시 들려줍니다. 막히면 그림과 문장 시작이 도와주고, 피코와 포미는 끝까지 귀 기울여 듣습니다.',
+      'Children retell the story in their own words. Pictures and sentence starters help when they get stuck, and Picco and Pomi listen to the very end.'
     ),
+    img: listenImg,
+    alt: '아이의 이야기를 귀 기울여 듣는 피코와 포미',
+    fit: 'contain',
+  },
+  {
+    tag: t('넓히기', 'Expand'),
+    title: t('생각을 나누기', 'Share their thoughts'),
+    text: t(
+      '"왜 그랬을까?" 정답 없는 질문에 답하고, 피코와 자유롭게 이야기합니다. 더 하고 싶은 이야기는 원어민 선생님과의 레슨으로 이어집니다.',
+      'Children answer open questions like “Why did she do that?” and talk freely with Picco. Anything more they want to say continues in lessons with a native tutor.'
+    ),
+    img: null,
+    src: '/video/picco-pomi.webp',
+    alt: '손을 흔드는 피코와 포미',
+    fit: 'contain',
   },
 ];
 
@@ -648,91 +671,114 @@ const faqs = [
   </WidgetWrapper>
 
   <!-- 2. 솔루션 -->
-  <WidgetWrapper id="program" containerClass="max-w-6xl">
+  <WidgetWrapper id="program" containerClass="max-w-6xl lg:pb-0 motion-safe:md:opacity-100 motion-safe:md:intersect:animate-none">
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
-    <div class="grid items-center gap-10 md:grid-cols-2 md:gap-16">
-      <Headline
-        tagline={t('프로그램', 'Program')}
-        title={t(
-          '가르쳐주는 게 아니라 스스로 영어를 습득하게 합니다.',
-          'We don’t teach English. Children acquire it themselves.'
-        )}
-        subtitle={t(
-          '피코와 포미가 이야기를 읽어 줍니다. 혼자 읽는 아이는 읽으며 듣고, 아직 읽기 전인 아이는 들으며 따라옵니다. 이야기 속 장면과 표현이 충분히 쌓이면, 아이는 이해한 내용을 자기 말로 이야기합니다.',
-          'Picco and Pomi read the story aloud. Children who read on their own read along as they listen, and children who don’t read yet follow by listening. Once the scenes and expressions have built up, children tell what they understood in their own words.'
-        )}
-        classes={{ ...H, container: 'mb-0 md:mb-0' }}
-      />
-      <AstroImage
-        src={sceneImg}
-        alt="비밀기지 앞에서 커다란 발자국을 발견한 피코와 포미"
-        widths={[480, 720, 900]}
-        sizes="(max-width: 767px) 100vw, 540px"
-        class="w-full rounded-2xl shadow-xl"
-      />
-    </div>
-    <div class="mt-14 grid gap-6 md:grid-cols-3">
-      {
-        pillars.map((p) => (
-          <div class="rounded-2xl border border-slate-200 bg-white p-7 dark:border-slate-700 dark:bg-slate-900">
-            <span
-              class="inline-block rounded-full bg-[var(--rp-navy)] px-3 py-1 text-sm font-bold text-white"
-              set:html={p.no}
-            />
-            <h3 class="mt-4 text-lg font-bold text-heading" set:html={p.title} />
-            {p.text && <p class="mt-3 text-muted" set:html={p.text} />}
+    <Headline
+      tagline={t('프로그램', 'Program')}
+      title={t(
+        '가르쳐주는 게 아니라 스스로 영어를 습득하게 합니다.',
+        'We don’t teach English. Children acquire it themselves.'
+      )}
+      subtitle={t(
+        '한 챕터는 네 장면으로 진행됩니다. 시간이 다 되어 끝나는 것이 아니라, 활동을 마치면 끝납니다.',
+        'Each chapter moves through four scenes. A session ends when the activities are done, not when time runs out.'
+      )}
+      classes={H}
+    />
+
+    <!-- 데스크톱: 스크롤에 따라 장면이 넘어가는 고정 화면 -->
+    <div class="rp-story relative hidden lg:block" style={`height:${scenes.length * 85 + 30}vh`}>
+      <div class="sticky top-[73px] flex h-[calc(100vh-73px)] items-center">
+        <div class="grid w-full grid-cols-2 items-center gap-16">
+          <div class="relative h-[340px]">
+            <div class="mb-8 flex items-center gap-3">
+              {
+                scenes.map((_, i) => (
+                  <span class="rp-story-dot h-1.5 w-10 rounded-full bg-slate-200" data-i={i} />
+                ))
+              }
+            </div>
+            {
+              scenes.map((sc, i) => (
+                <div class="rp-story-text absolute inset-x-0 top-12" data-i={i}>
+                  <div class="flex items-baseline gap-4">
+                    <span class="text-6xl font-bold text-slate-200 tabular-nums">0{i + 1}</span>
+                    <span
+                      class="rounded-full bg-[var(--rp-navy)] px-3 py-1 text-sm font-bold text-white"
+                      set:html={sc.tag}
+                    />
+                  </div>
+                  <h3 class="mt-5 text-3xl font-bold text-heading" set:html={sc.title} />
+                  <p class="mt-4 max-w-md text-lg leading-relaxed text-muted" set:html={sc.text} />
+                </div>
+              ))
+            }
           </div>
+          <div class="relative aspect-[4/3] overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-xl">
+            {
+              scenes.map((sc, i) =>
+                sc.img ? (
+                  <AstroImage
+                    src={sc.img}
+                    alt={sc.alt}
+                    widths={[560, 840, 1120]}
+                    sizes="560px"
+                    class:list={[
+                      'rp-story-img absolute inset-0 h-full w-full',
+                      sc.fit === 'cover' ? 'object-cover' : 'object-contain p-10',
+                    ]}
+                    data-i={i}
+                  />
+                ) : (
+                  <img
+                    src={sc.src}
+                    alt={sc.alt}
+                    class="rp-story-img absolute inset-0 h-full w-full object-contain p-12"
+                    data-i={i}
+                    loading="lazy"
+                  />
+                )
+              )
+            }
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 태블릿·휴대폰: 장면을 차례로 쌓기 -->
+    <ol class="space-y-14 lg:hidden">
+      {
+        scenes.map((sc, i) => (
+          <li>
+            <div class="relative aspect-[4/3] overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-lg">
+              {sc.img ? (
+                <AstroImage
+                  src={sc.img}
+                  alt={sc.alt}
+                  widths={[400, 800]}
+                  sizes="100vw"
+                  class:list={['h-full w-full', sc.fit === 'cover' ? 'object-cover' : 'object-contain p-8']}
+                />
+              ) : (
+                <img src={sc.src} alt={sc.alt} class="h-full w-full object-contain p-10" loading="lazy" />
+              )}
+            </div>
+            <div class="mt-5 flex items-baseline gap-3">
+              <span class="text-4xl font-bold text-slate-200 tabular-nums">0{i + 1}</span>
+              <span
+                class="rounded-full bg-[var(--rp-navy)] px-3 py-1 text-sm font-bold text-white"
+                set:html={sc.tag}
+              />
+            </div>
+            <h3 class="mt-3 text-xl font-bold text-heading" set:html={sc.title} />
+            <p class="mt-2 text-muted" set:html={sc.text} />
+          </li>
         ))
       }
-    </div>
+    </ol>
   </WidgetWrapper>
-
-  <Steps2
-    id="flow"
-    tagline={t('학습 흐름', 'How it works')}
-    title={t('한 챕터는 이렇게 진행됩니다', 'How one chapter works')}
-    subtitle={t(
-      '한 챕터를 두 부분으로 나눠 할 수 있습니다. 시간이 다 되어 끝나는 것이 아니라, 활동을 마치면 끝납니다.',
-      'Each chapter can be done in two parts. A session ends when the activities are done, not when time runs out.'
-    )}
-    items={[
-      {
-        title: t('듣고 이해하기', 'Listen and understand'),
-        description: t(
-          '이야기와 핵심 표현을 캐릭터 음성으로 듣고, 피코와 포미의 질문에 답합니다.',
-          'Children hear the story and key expressions in character voices, then answer Picco and Pomi’s questions.'
-        ),
-      },
-      {
-        title: t('캐릭터가 되어 말하기', 'Speak as a character'),
-        description: t(
-          '이야기 속 인물이 되어 대사를 말합니다. 익숙해지면 대사를 가리고 말합니다.',
-          'Children speak lines as characters in the story. Once comfortable, they say them with the lines hidden.'
-        ),
-      },
-      {
-        title: t('자기 말로 이야기하기', 'Tell it in their own words'),
-        description: t(
-          '읽은 이야기를 자기 말로 다시 들려줍니다. 막히면 그림과 문장 시작이 도와줍니다.',
-          'Children retell the story in their own words. Pictures and sentence starters help when they get stuck.'
-        ),
-      },
-      {
-        title: t('생각을 나누기', 'Share their thoughts'),
-        description: t(
-          '"왜 그랬을까?" 정답 없는 질문에 답하고, 피코와 자유롭게 이야기합니다.',
-          'Children answer open questions like “Why did she do that?” and talk freely with Picco.'
-        ),
-      },
-    ]}
-    classes={{ headline: H }}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
-    </Fragment>
-  </Steps2>
 
   <!-- 3. 세부: 콘텐츠 -->
   <WidgetWrapper id="books" containerClass="max-w-6xl">
@@ -936,6 +982,44 @@ const faqs = [
     }
     run();
     document.addEventListener('astro:page-load', run);
+  })();
+</script>
+
+<script is:inline>
+  (function () {
+    function setup() {
+      var box = document.querySelector('.rp-story');
+      if (!box || box.dataset.rpReady) return;
+      box.dataset.rpReady = '1';
+      var texts = box.querySelectorAll('.rp-story-text');
+      var imgs = box.querySelectorAll('.rp-story-img');
+      var dots = box.querySelectorAll('.rp-story-dot');
+      var n = texts.length;
+      var cur = -1;
+      function show(k) {
+        if (k === cur) return;
+        cur = k;
+        for (var i = 0; i < n; i++) {
+          var on = i === k;
+          texts[i].classList.toggle('is-on', on);
+          texts[i].classList.toggle('is-past', i < k);
+          imgs[i].classList.toggle('is-on', on);
+          dots[i].classList.toggle('is-on', i <= k);
+        }
+      }
+      function onScroll() {
+        var r = box.getBoundingClientRect();
+        var total = r.height - window.innerHeight;
+        var p = total > 0 ? Math.min(Math.max(-r.top / total, 0), 0.999) : 0;
+        show(Math.floor(p * n));
+      }
+      show(0);
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll);
+      onScroll();
+    }
+    setup();
+    document.addEventListener('astro:page-load', setup);
   })();
 </script>
 </Layout>
