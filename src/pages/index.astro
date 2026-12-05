@@ -905,12 +905,16 @@ const faqs = [
       el.dataset.rpObs = '1';
       if (!('IntersectionObserver' in window)) { el.classList.add('rp-in'); return; }
       function play() {
-        // 한국 접속자의 자동 언어 전환이 끝난 뒤에 움직임을 시작
-        if (document.documentElement.hasAttribute('data-rp-wait')) {
-          document.addEventListener('rp:lang-done', function () { el.classList.add('rp-in'); }, { once: true });
-        } else {
+        // 한국 접속자의 자동 언어 전환으로 이 헤드라인이 한국어로 바뀐 뒤에 움직임을 시작
+        var head = el.querySelector('.rp-anim');
+        var holder = head && head.closest('.t');
+        var waiting = document.documentElement.hasAttribute('data-rp-wait') || (holder && holder.classList.contains('show-en'));
+        if (!waiting) { el.classList.add('rp-in'); return; }
+        el.addEventListener('rp:flipped', function on(ev) {
+          if (ev.target !== holder) return;
+          el.removeEventListener('rp:flipped', on);
           el.classList.add('rp-in');
-        }
+        });
       }
       var io = new IntersectionObserver(function (es) {
         es.forEach(function (e) { if (e.isIntersecting) { play(); io.disconnect(); } });

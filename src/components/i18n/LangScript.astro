@@ -1,6 +1,7 @@
 ---
 // Language switching: English first everywhere; for visitors in Korea (time zone or
-// browser language), after 5 seconds every visible text flips to Korean letter by letter.
+// browser language), after 5 seconds the visible text flips to Korean letter by letter,
+// and each further section flips as it scrolls into view.
 // A choice made with the toggle is remembered and wins on later visits.
 ---
 
@@ -12,7 +13,6 @@
     const AUTO_DELAY = 5000;
     const KEY = 'rp-lang';
     const root = document.documentElement;
-    let busy = false;
 
     function store(v) {
       try {
@@ -85,106 +85,167 @@
       return { saved: saved, chars: chars };
     }
 
-    // 언어 전환이 끝났음을 알림 (문제 섹션 헤드라인 움직임이 이 신호를 기다림)
-    function done() {
-      root.removeAttribute('data-rp-wait');
-      document.dispatchEvent(new Event('rp:lang-done'));
+    const STEP = 14;
+    const MAXI = 45;
+    const OUT = 220;
+    const IN = 360;
+    const PERSP = 'perspective(600px) ';
+    let io = null;
+
+    function reduced() {
+      return window.matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate;
+    }
+    function flipped(el) {
+      el.dispatchEvent(new CustomEvent('rp:flipped', { bubbles: true }));
     }
 
-    function switchTo(lang, animate) {
-      const from = root.getAttribute('data-lang');
-      if (busy) return;
-      if (from === lang) return done();
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!animate || reduce || !Element.prototype.animate) {
-        setLang(lang);
-        return done();
+    // 요소 하나를 from 언어에서 to 언어로 글자 단위 회전 전환.
+    // 전환 동안 'show-from' 클래스로 이전 언어를 붙잡아 두었다가 중간에 놓는다.
+    function flipEl(el, from, to) {
+      if (el.__rpFlip) return;
+      const hold = 'show-' + from;
+      if (reduced()) {
+        el.classList.remove(hold);
+        flipped(el);
+        return;
       }
-      const els = Array.prototype.filter.call(document.querySelectorAll('.t'), visible);
-      if (!els.length) {
-        setLang(lang);
-        return done();
+      const outSpan = el.querySelector(':scope > .t-' + from);
+      const inSpan = el.querySelector(':scope > .t-' + to);
+      if (!outSpan || !inSpan) {
+        el.classList.remove(hold);
+        flipped(el);
+        return;
       }
-      busy = true;
-      const STEP = 14;
-      const MAXI = 45;
-      const OUT = 220;
-      const IN = 360;
-      const jobs = [];
-      els.forEach(function (el) {
-        const outSpan = el.querySelector(':scope > .t-' + from);
-        const inSpan = el.querySelector(':scope > .t-' + lang);
-        if (!outSpan || !inSpan) return;
-        // 자체 움직임이 있는 문장은 통째로 회전
-        const whole = !!(outSpan.querySelector('.rp-anim') || inSpan.querySelector('.rp-anim'));
-        jobs.push({
-          el: el,
-          whole: whole,
-          out: whole ? null : split(outSpan),
-          inn: whole ? null : split(inSpan),
-          outSpan: outSpan,
-          inSpan: inSpan,
-        });
-      });
-      const persp = 'perspective(600px) ';
-      jobs.forEach(function (j) {
-        if (j.whole) {
-          j.el.animate(
-            [
-              { transform: persp + 'rotateX(0deg)', opacity: 1 },
-              { transform: persp + 'rotateX(90deg)', opacity: 0 },
-            ],
-            { duration: OUT + 200, easing: 'ease-in', fill: 'forwards' }
-          );
-          return;
-        }
-        j.out.chars.forEach(function (c, i) {
+      el.__rpFlip = true;
+      const whole = !!(outSpan.querySelector('.rp-anim') || inSpan.querySelector('.rp-anim'));
+      const out = whole ? null : split(outSpan);
+      const inn = whole ? null : split(inSpan);
+      if (whole) {
+        el.animate(
+          [
+            { transform: PERSP + 'rotateX(0deg)', opacity: 1 },
+            { transform: PERSP + 'rotateX(90deg)', opacity: 0 },
+          ],
+          { duration: OUT + 200, easing: 'ease-in', fill: 'forwards' }
+        );
+      } else {
+        out.chars.forEach(function (c, i) {
           c.animate(
             [
-              { transform: persp + 'rotateY(0deg)', opacity: 1 },
-              { transform: persp + 'rotateY(90deg)', opacity: 0 },
+              { transform: PERSP + 'rotateY(0deg)', opacity: 1 },
+              { transform: PERSP + 'rotateY(90deg)', opacity: 0 },
             ],
             { duration: OUT, delay: Math.min(i, MAXI) * STEP, easing: 'ease-in', fill: 'forwards' }
           );
         });
-      });
-      const outTotal = OUT + MAXI * STEP;
+      }
+      const outTotal = whole ? OUT + 200 : OUT + Math.min(out.chars.length, MAXI) * STEP;
       setTimeout(function () {
-        setLang(lang);
-        jobs.forEach(function (j) {
-          if (j.whole) {
-            j.el.getAnimations().forEach(function (a) {
-              a.cancel();
-            });
-            j.el.animate(
-              [
-                { transform: persp + 'rotateX(-90deg)', opacity: 0 },
-                { transform: persp + 'rotateX(0deg)', opacity: 1 },
-              ],
-              { duration: IN + 100, easing: 'ease-out' }
-            );
-            return;
-          }
-          j.inn.chars.forEach(function (c, i) {
+        el.classList.remove(hold);
+        if (whole) {
+          el.getAnimations().forEach(function (an) {
+            an.cancel();
+          });
+          el.animate(
+            [
+              { transform: PERSP + 'rotateX(-90deg)', opacity: 0 },
+              { transform: PERSP + 'rotateX(0deg)', opacity: 1 },
+            ],
+            { duration: IN + 100, easing: 'ease-out' }
+          );
+        } else {
+          inn.chars.forEach(function (c, i) {
             c.animate(
               [
-                { transform: persp + 'rotateY(-90deg)', opacity: 0 },
-                { transform: persp + 'rotateY(0deg)', opacity: 1 },
+                { transform: PERSP + 'rotateY(-90deg)', opacity: 0 },
+                { transform: PERSP + 'rotateY(0deg)', opacity: 1 },
               ],
-              { duration: IN, delay: Math.min(i, MAXI) * STEP, easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)', fill: 'backwards' }
+              {
+                duration: IN,
+                delay: Math.min(i, MAXI) * STEP,
+                easing: 'cubic-bezier(0.34, 1.4, 0.64, 1)',
+                fill: 'backwards',
+              }
             );
           });
-        });
+        }
+        const inTotal = whole ? IN + 100 : IN + Math.min(inn.chars.length, MAXI) * STEP;
         setTimeout(function () {
-          jobs.forEach(function (j) {
-            if (j.whole) return;
-            j.outSpan.innerHTML = j.out.saved;
-            j.inSpan.innerHTML = j.inn.saved;
-          });
-          busy = false;
-          done();
-        }, IN + MAXI * STEP + 80);
+          if (!whole) {
+            outSpan.innerHTML = out.saved;
+            inSpan.innerHTML = inn.saved;
+          }
+          el.__rpFlip = false;
+          flipped(el);
+        }, inTotal + 60);
       }, outTotal);
+    }
+
+    // 아직 영어로 남아 있는 요소가 화면에 들어오면 그때 한국어로 회전
+    function watchScroll() {
+      if (!('IntersectionObserver' in window)) {
+        document.querySelectorAll('.t.show-en').forEach(function (el) {
+          el.classList.remove('show-en');
+          flipped(el);
+        });
+        return;
+      }
+      io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            const el = e.target;
+            io.unobserve(el);
+            if (el.classList.contains('show-en')) flipEl(el, 'en', 'ko');
+          });
+        },
+        { threshold: 0.15 }
+      );
+      document.querySelectorAll('.t.show-en').forEach(function (el) {
+        io.observe(el);
+      });
+    }
+
+    // 한국 접속자 자동 전환: 화면에 보이는 글자부터 회전, 나머지는 스크롤할 때 회전
+    function autoKo() {
+      const all = Array.prototype.slice.call(document.querySelectorAll('.t'));
+      all.forEach(function (el) {
+        el.classList.add('show-en');
+      });
+      setLang('ko');
+      root.removeAttribute('data-rp-wait');
+      all.filter(visible).forEach(function (el) {
+        flipEl(el, 'en', 'ko');
+      });
+      watchScroll();
+    }
+
+    // 토글로 직접 바꿀 때: 보이는 글자는 회전, 나머지는 즉시
+    function switchTo(lang) {
+      const from = root.getAttribute('data-lang');
+      if (io) {
+        io.disconnect();
+        io = null;
+      }
+      root.removeAttribute('data-rp-wait');
+      const all = Array.prototype.slice.call(document.querySelectorAll('.t'));
+      all.forEach(function (el) {
+        if (!el.__rpFlip) el.classList.remove('show-en', 'show-ko');
+      });
+      if (from === lang) {
+        all.forEach(flipped);
+        return;
+      }
+      const vis = all.filter(function (el) {
+        return visible(el) && !el.__rpFlip;
+      });
+      vis.forEach(function (el) {
+        el.classList.add('show-' + from);
+      });
+      setLang(lang);
+      vis.forEach(function (el) {
+        flipEl(el, from, lang);
+      });
     }
 
     function init() {
@@ -194,7 +255,7 @@
         b.addEventListener('click', function () {
           const lang = b.getAttribute('data-set-lang');
           store(lang);
-          switchTo(lang, true);
+          switchTo(lang);
         });
       });
     }
@@ -206,8 +267,11 @@
     if (AUTO_KO && !saved && inKorea()) {
       root.setAttribute('data-rp-wait', '1');
       setTimeout(function () {
-        if (!stored()) switchTo('ko', true);
-        else done();
+        if (stored()) {
+          root.removeAttribute('data-rp-wait');
+          return;
+        }
+        autoKo();
       }, AUTO_DELAY);
     }
   })();
