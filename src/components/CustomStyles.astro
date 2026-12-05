@@ -118,20 +118,25 @@
     opacity: 1;
     transform: none;
   }
-  .rp-anim .rp-hl {
-    background-image: linear-gradient(rgb(232 166 119 / 55%), rgb(232 166 119 / 55%));
-    background-repeat: no-repeat;
-    background-position: 0 88%;
-    background-size: 0% 0.32em;
-    transition: background-size 0.9s ease;
-    transition-delay: calc(var(--d) * 110ms + 250ms);
+  .rp-anim .rp-cw {
+    display: inline-block;
+    white-space: nowrap;
   }
-  .rp-in .rp-anim .rp-hl {
-    background-size: 100% 0.32em;
+  .rp-anim .rp-c {
+    display: inline-block;
+    opacity: 0;
+    transform: rotate(-90deg);
+    transform-origin: 50% 85%;
+    transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.3s ease;
+    transition-delay: calc(var(--d) * 110ms + var(--j) * 70ms + 150ms);
+  }
+  .rp-in .rp-anim .rp-c {
+    opacity: 1;
+    transform: none;
   }
   @media (prefers-reduced-motion: reduce) {
     .rp-anim .rp-w { opacity: 1; transform: none; transition: none; }
-    .rp-anim .rp-hl { background-size: 100% 0.32em; transition: none; }
+    .rp-anim .rp-c { opacity: 1; transform: none; transition: none; }
   }
 
   .rp-lang-toggle {
