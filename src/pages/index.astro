@@ -19,6 +19,7 @@ import sceneImg from '~/assets/images/story-scene.jpg';
 import tutor1 from '~/assets/images/tutor-1.jpg';
 import tutor2 from '~/assets/images/tutor-2.jpg';
 import tutor3 from '~/assets/images/tutor-3.jpg';
+import tutor4 from '~/assets/images/tutor-4.jpg';
 import StructuredData from '~/components/common/StructuredData.astro';
 
 import { SITE, I18N } from 'astrowind:config';
@@ -225,6 +226,13 @@ const tutors: { photo?: ImageMetadata; alt: string; name: string; role: string; 
     role: TEXAS,
     school: t('UT Austin 컴퓨터과학 전공', 'UT Austin, Computer Science'),
   },
+  {
+    photo: tutor4,
+    alt: '원어민 튜터 Lorrie',
+    name: 'Lorrie',
+    role: TEXAS,
+    school: t('UT Austin 심리학 전공', 'UT Austin, Psychology'),
+  },
 ];
 
 // 칼럼 목록 (원문이 들어오면 각 글 주소로 연결)
@@ -423,7 +431,7 @@ const faqs = [
           )}
         />
       </div>
-      <ul class="grid gap-6 sm:grid-cols-3">
+      <ul class="grid grid-cols-2 gap-x-4 gap-y-8 lg:grid-cols-4">
         {
           tutors.map((tu) => (
             <li class="flex flex-col">
@@ -433,7 +441,7 @@ const faqs = [
                   alt={tu.alt}
                   widths={[176, 352]}
                   sizes="176px"
-                  class="aspect-square w-40 rounded-full object-cover shadow-md ring-4 ring-white sm:w-44 dark:ring-slate-800"
+                  class="aspect-square w-32 rounded-full object-cover shadow-md ring-4 ring-white sm:w-40 dark:ring-slate-800"
                 />
               ) : (
                 <div class="flex aspect-square w-40 flex-col items-center justify-center gap-1 rounded-full border-2 border-dashed border-slate-300 bg-[var(--rp-sky)] text-slate-400 sm:w-44 dark:border-slate-600 dark:bg-slate-800">
