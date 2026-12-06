@@ -12,9 +12,10 @@ metadata:
     default: '리딩펭귄 | 스피킹 유창성을 키우는 영어독서를 만듭니다'
     template: '%s | 리딩펭귄'
   description: "먼저 생각을 채워주고, 자신의 목소리로 표현하게 합니다."
+  # 비공개 미리보기 기간: 검색 노출 금지. 공개 배포 전 index/follow를 true로 되돌립니다.
   robots:
-    index: true
-    follow: true
+    index: false
+    follow: false
   openGraph:
     site_name: 리딩펭귄
     images:

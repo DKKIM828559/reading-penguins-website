@@ -105,6 +105,12 @@ Hero images use `loading="eager"` and `fetchpriority="high"`.
 
 Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.ts` under the `fonts` key (provider, family, `cssVariable`) and injected via the `<Font />` component in `src/layouts/Layout.astro`. Astro self-hosts, subsets, preloads, and generates metric-adjusted fallbacks. To change the typeface, edit the `fonts` entry and point `--aw-font-*` in `CustomStyles.astro` at the new `cssVariable`.
 
+## Reading Penguins 비공개 미리보기 배포 (2026-12-06)
+
+* `astrowind-redesign` 브랜치는 Netlify로 비공개 미리보기 주소에 배포합니다. `main`은 readingpenguins.com의 "준비 중" 한 페이지입니다.
+* 미리보기 기간에는 검색 노출을 막습니다: `src/config.yaml` robots index·follow false, `public/robots.txt` Disallow /, `public/_headers`와 `netlify.toml`의 `X-Robots-Tag: noindex, nofollow`.
+* 공개 배포를 승인받으면 이 네 곳을 되돌립니다.
+
 ## Reading Penguins Protected Features (DK 확정, 고정 규칙)
 
 아래 기능은 완성되어 고정되었습니다. 새 수정이 이 기능을 바꾸거나 깨뜨리면 안 됩니다. 바꿔야 할 때는 먼저 DK 승인을 받습니다.

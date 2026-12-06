@@ -1,2 +1,3 @@
+# 비공개 미리보기: 모든 검색 수집 금지 (공개 배포 전 되돌림)
 User-agent: *
-Disallow:
+Disallow: /
