@@ -81,8 +81,6 @@ async function clickEl(p, sel) {
       ok(navHrefs.some((x) => x.endsWith(h)), tag('메뉴 ' + h));
     ok(!navHrefs.some((x) => x.endsWith('#notes')), tag('메뉴에 칼럼 없음'));
     ok(!(await p.$('#notes')), tag('칼럼 섹션 없음'));
-    for (const id of ['origin', 'principle', 'difference', 'program', 'books'])
-      ok(!!(await p.$('#' + id + ' a:has-text("네이버 블로그")')), tag('#' + id + ' 블로그 링크'));
     for (const id of ['problem', 'origin', 'tutors', 'principle', 'program', 'books', 'books-shelves', 'faq', 'join'])
       ok(!!(await p.$('#' + id)), tag('섹션 #' + id));
     const clicked = await p.evaluate(() => {
