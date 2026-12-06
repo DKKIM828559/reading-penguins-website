@@ -77,9 +77,9 @@ async function clickEl(p, sel) {
     const vid = await p.evaluate(() => {
       const v = document.querySelector('#talk-video video');
       const first = document.querySelector('main > *');
-      return v ? { muted: v.muted, loop: v.loop, inline: v.playsInline, playing: !v.paused, fb: !!v.dataset.fallback, first: first && first.id } : null;
+      return v ? { muted: v.muted, loop: v.loop, inline: v.playsInline, playing: !v.paused, first: first && first.id } : null;
     });
-    ok(!!vid && vid.muted && vid.loop && vid.inline && vid.playing && vid.fb, tag('첫 화면 대화 동영상 (자동 재생 중, 소리 없음, 반복, 대체 이미지 지정)'));
+    ok(!!vid && vid.muted && vid.loop && vid.inline && vid.playing, tag('첫 화면 대화 동영상 (자동 재생 중, 소리 없음, 반복)'));
     ok(!!vid && vid.first === 'talk-video', tag('동영상이 맨 첫 섹션'));
     ok(!(await p.$('#talk-video .rp-talk-sound')), tag('동영상 소리 버튼 없음'));
     ok(!!(await p.$('img[src*="hero-characters.webp"]')), tag('첫 화면 움직이는 캐릭터'));

@@ -319,9 +319,6 @@ const faqs = [
       class="rp-talk-video absolute inset-0 h-full w-full object-cover object-[38%_45%]"
       src="/video/hero-talk.mp4"
       poster="/video/hero-talk-poster.jpg"
-      data-fallback="/video/hero-talk.webp"
-      disablepictureinpicture
-      disableremoteplayback
       autoplay
       muted
       loop
@@ -351,27 +348,9 @@ const faqs = [
         }
         fit();
         window.addEventListener('resize', fit);
-        // 자동 재생이 막히는 기기(저전력 모드, 자동 재생 차단 설정)에서는
-        // 같은 장면의 움직이는 이미지(WebP)로 바꿔 재생 버튼 없이 바로 움직이게 합니다.
-        var swapped = false;
-        function fallback() {
-          if (swapped || !v.paused) return;
-          swapped = true;
-          var img = document.createElement('img');
-          img.src = v.getAttribute('data-fallback');
-          img.alt = v.getAttribute('aria-label') || '';
-          img.className = v.className;
-          img.decoding = 'async';
-          v.replaceWith(img);
-        }
-        function tryPlay() {
-          v.muted = true;
-          var p = v.play && v.play();
-          if (p && p.catch) p.catch(fallback);
-        }
-        tryPlay();
-        v.addEventListener('loadeddata', tryPlay, { once: true });
-        setTimeout(function () { if (v.paused) fallback(); }, 2500);
+        var p = v.play && v.play();
+        if (p && p.catch) p.catch(function () {});
+        v.addEventListener('click', function () { if (v.paused) v.play(); });
       }
       setup();
       document.addEventListener('astro:page-load', setup);
