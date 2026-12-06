@@ -253,4 +253,79 @@
     display: none !important;
     -webkit-appearance: none;
   }
+  /* 저자 후기 섹션: 사이트 공통 레이아웃과 다른 책 후기 느낌 */
+  .rp-afterword {
+    background: #fbf7ef;
+    color: #2b2a28;
+    border-top: 1px solid #eee5d3;
+    border-bottom: 1px solid #eee5d3;
+  }
+  .rp-afterword p {
+    font-family: 'Noto Serif KR', 'Apple SD Gothic Neo', Georgia, serif;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 2;
+    margin-top: 1.4em;
+    word-break: keep-all;
+  }
+  @media (min-width: 768px) {
+    .rp-afterword p { font-size: 17px; }
+  }
+  .rp-afterword .rp-aw-rule {
+    display: block;
+    width: 40px;
+    height: 2px;
+    background: rgb(27 58 75);
+    margin-bottom: 28px;
+  }
+  .rp-afterword .rp-aw-title {
+    font-family: 'Noto Serif KR', 'Apple SD Gothic Neo', Georgia, serif;
+    font-weight: 700;
+    font-size: 22px;
+    line-height: 1.55;
+    color: rgb(27 58 75);
+    letter-spacing: -0.01em;
+    word-break: keep-all;
+  }
+  @media (min-width: 768px) {
+    .rp-afterword .rp-aw-title { font-size: 27px; }
+  }
+  .rp-afterword .rp-aw-lead {
+    margin-top: 2em;
+    color: #55524b;
+    font-style: normal;
+  }
+  .rp-afterword .rp-aw-quote {
+    margin: 1.8em 0 0;
+    padding-left: 1.25em;
+    border-left: 2px solid #d9cdb4;
+  }
+  .rp-afterword .rp-aw-quote blockquote {
+    font-family: 'Literata', Georgia, 'Times New Roman', serif;
+    font-style: italic;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgb(27 58 75);
+  }
+  @media (min-width: 768px) {
+    .rp-afterword .rp-aw-quote blockquote { font-size: 18px; }
+  }
+  .rp-afterword .rp-aw-quote figcaption {
+    margin-top: 0.4em;
+    font-size: 14px;
+    line-height: 1.7;
+    color: #77725f;
+  }
+  .rp-afterword p em,
+  .rp-afterword p em[lang] {
+    font-family: 'Literata', Georgia, serif;
+    font-style: italic;
+  }
+  .rp-afterword strong { font-weight: 700; color: rgb(27 58 75); }
+  .rp-afterword .rp-aw-end {
+    display: flex;
+    justify-content: center;
+    margin-top: 3.5em;
+    color: #b8a988;
+  }
 </style>

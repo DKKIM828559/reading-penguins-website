@@ -89,6 +89,13 @@ async function clickEl(p, sel) {
       ok(navHrefs.some((x) => x.endsWith(h)), tag('메뉴 ' + h));
     ok(!navHrefs.some((x) => x.endsWith('#notes')), tag('메뉴에 칼럼 없음'));
     ok(!(await p.$('#notes')), tag('칼럼 섹션 없음'));
+    const aw = await p.evaluate(() => {
+      const a = document.getElementById('why-we-wrote');
+      const b = document.getElementById('books');
+      const c = document.getElementById('books-shelves');
+      return !!a && !!b && !!c && (b.compareDocumentPosition(a) & 4) > 0 && (a.compareDocumentPosition(c) & 4) > 0;
+    });
+    ok(aw, tag('저자 후기 섹션 (전이리더스 소개와 책 캐러셀 사이)'));
     for (const id of ['problem', 'origin', 'tutors', 'principle', 'program', 'books', 'books-shelves', 'faq', 'join'])
       ok(!!(await p.$('#' + id)), tag('섹션 #' + id));
     const clicked = await p.evaluate(() => {

@@ -121,6 +121,7 @@ Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.t
 * 언어 전환: 영어 기본, 한국 접속 시 5초 뒤 한국어로 바뀜, 한국어/EN 버튼.
 * 맨 첫 섹션 대화 동영상 (`#talk-video`, `/video/hero-talk.mp4`, 포스터 `/video/hero-talk-poster.jpg`): 글 없이 영상만, 소리 트랙 없이 자동 반복 재생(소리 켜기 버튼 두지 않음, DK 결정), 자동 재생이 막히면 같은 장면의 움직이는 WebP(`/video/hero-talk.webp`)로 바꿔 재생 버튼 없이 움직이게 함, 브라우저 기본 재생 버튼은 CSS로 숨김, 가운데 아래 화살표(`#intro`로 이동). 그 아래 슬로건 섹션(`#intro`)부터 기존 내용.
 * 첫 화면 움직이는 캐릭터(`/video/hero-characters.webp`), 가장 먼저 알려드리겠습니다 섹션의 카카오톡 채널 로고(`/images/kakao-channel.png`).
+* 저자 후기 섹션 (`#why-we-wrote`, 2026-12-06 DK 승인 문안 그대로): 전이리더스 소개 띠와 책 캐러셀 사이. 사이트 공통 레이아웃을 쓰지 않고 크림색 바탕, 640px 좁은 단, 왼쪽 정렬, 본문 Noto Serif KR(16/17px, 줄간격 2), 영어 대사 Literata 이탤릭(16/18px) + 한국어 풀이 14px, 끝에 발자국 아이콘. 문안 변경 금지.
 * 메뉴 (`navigation.ts`, 2026-12-05 DK 확정): 리딩펭귄이란 · 학습 원리 · 튜터 · 프로그램 · 전이리더스 · 자주 묻는 질문. 칼럼은 메뉴와 페이지에 두지 않고 네이버 블로그(`NAVER_BLOG`)로 연결합니다.
 * 가장 먼저 알려드리겠습니다 섹션은 사진 없이 텍스트(카카오 로고, 제목, 안내 문장, 버튼)만 둡니다 (2026-12-06 DK 결정).
 

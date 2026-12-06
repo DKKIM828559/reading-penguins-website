@@ -862,6 +862,29 @@ const faqs = [
     </div>
   </WidgetWrapper>
 
+  <!-- 저자 후기: 왜 직접 만들었을까요 (DK 승인 문안 2026-12-06). 사이트 공통 레이아웃과 다르게, 책 후기처럼 좁은 단 · 세리프 -->
+  <section id="why-we-wrote" class="rp-afterword not-prose">
+    <div class="mx-auto max-w-[640px] px-6 py-20 md:py-28">
+      <span class="rp-aw-rule" aria-hidden="true"></span>
+      <h2 class="rp-aw-title" set:html={t('좋은 영어책은 이미 많습니다.<br />그런데 왜 직접 만들었을까요?', 'There are already plenty of good English books.<br />So why did we write our own?')} />
+      <p class="rp-aw-lead" set:html={t('리딩펭귄은 이야기를 쓸 때, 책을 읽고 난 아이가 어떤 말을 하고 싶어질지부터 생각했습니다.', 'When we write a story, we start by asking what a child will want to say after reading it.')} />
+      <p set:html={t('1권에서 피코와 포미는 비밀기지 아래에서 커다란 발자국을 발견합니다. 같은 발자국을 보고도 둘의 생각은 다릅니다.', 'In Book 1, Picco and Pomi find a huge footprint below their secret base. They look at the same footprint, yet they see it differently.')} />
+      <figure class="rp-aw-quote">
+        <blockquote lang="en">“It looks like a dog print to me.”</blockquote>
+        <figcaption set:html={t('포미는 개의 발자국 같다고 합니다.', 'Pomi thinks it looks like a dog’s print.')} />
+      </figure>
+      <figure class="rp-aw-quote">
+        <blockquote lang="en">“No dog is that big. It’s a wolf. I’m sure of it.”</blockquote>
+        <figcaption set:html={t('피코는 이렇게 큰 개가 어디 있느냐며 늑대라고 확신합니다.', 'Picco says no dog could be that big, and he is sure it is a wolf.')} />
+      </figure>
+      <p set:html={t('누구의 발자국인지는 아직 밝히지 않고, 여기서 첫 장을 끝냈습니다. 아이도 그림을 들여다보며 두 친구 사이에 한마디 보탤 수 있도록요. 포미에게 자기 추측을 들려줄 수도 있고, 피코에게 왜 늑대라고 생각하는지 물을 수도 있습니다.', 'We end the first chapter right there, without revealing whose footprint it is, so that your child can study the picture and add a word of their own between the two friends. They might tell Pomi their own guess, or ask Picco why he thinks it is a wolf.')} />
+      <p set:html={t('포미의 <strong><em>“It looks like … to me.”</em></strong>는 다음 날 친구와 구름을 올려다보며 “내 눈에는 토끼처럼 보여”라고 말할 때도 쓸 수 있습니다. 리딩펭귄이 바라는 전이는 이런 순간입니다. 책 속 친구에게서 들은 영어로, 아이가 자기 눈에 보이는 것을 말하는 순간입니다.', 'Pomi’s <strong><em>“It looks like … to me.”</em></strong> works the next day too, when your child looks up at the clouds with a friend and says, “It looks like a rabbit to me.” That is the transition Reading Penguins hopes for: the moment a child uses English heard from a friend in a book to say what they see with their own eyes.')} />
+      <span class="rp-aw-end" aria-hidden="true">
+        <Icon name="tabler:paw" class="h-5 w-5" />
+      </span>
+    </div>
+  </section>
+
   <WidgetWrapper id="books-shelves" containerClass="max-w-6xl pt-20 md:pt-24 lg:pt-28">
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
