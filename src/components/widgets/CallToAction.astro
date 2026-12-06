@@ -62,6 +62,7 @@ const backdrop = await Astro.slots.render('backdrop');
                   {...(action || {})}
                   class:list={[
                     'w-full sm:mb-0 whitespace-nowrap',
+                    (classes as Record<string, string>)?.button,
                     layout === 'banner' && action?.variant === 'primary'
                       ? 'bg-white text-primary border-white hover:bg-white/90 hover:border-white/90 hover:text-primary dark:bg-white dark:text-primary dark:border-white'
                       : layout === 'banner'
