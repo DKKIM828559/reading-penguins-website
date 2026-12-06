@@ -314,8 +314,67 @@ const faqs = [
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={structuredData} />
 
+  <!-- 첫 화면 동영상: 글 없이 영상만, 소리 켜기 버튼과 아래 화살표 -->
+  <section id="talk-video" class="not-prose relative h-[72svh] w-full overflow-hidden bg-[var(--rp-navy)] sm:h-[80svh] md:h-[calc(100svh-73px)]">
+    <video
+      class="rp-talk-video absolute inset-0 h-full w-full object-cover object-[38%_45%]"
+      src="/video/hero-talk.mp4"
+      poster="/video/hero-talk-poster.jpg"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+      aria-label={'아이가 헤드셋을 쓰고 태블릿 속 피코, 포미와 영어로 대화하는 장면'}
+    ></video>
+    <button
+      type="button"
+      class="rp-talk-sound absolute bottom-5 left-5 z-10 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2.5 text-sm font-bold text-[var(--rp-navy)] shadow-lg backdrop-blur transition hover:bg-white md:bottom-8 md:left-8"
+      aria-pressed="false"
+    >
+      <Icon name="tabler:volume-off" class="rp-ico-off h-5 w-5" />
+      <Icon name="tabler:volume" class="rp-ico-on hidden h-5 w-5" />
+      <span class="rp-lbl-off"><Fragment set:html={t('소리 켜기', 'Sound on')} /></span>
+      <span class="rp-lbl-on hidden"><Fragment set:html={t('소리 끄기', 'Sound off')} /></span>
+    </button>
+    <a
+      href="#intro"
+      class="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 text-white/90 drop-shadow transition hover:text-white md:bottom-8"
+      aria-label="Scroll down"
+    >
+      <Icon name="tabler:chevron-down" class="h-8 w-8 animate-bounce" />
+    </a>
+  </section>
+  <script is:inline>
+    (function () {
+      function setup() {
+        var sec = document.getElementById('talk-video');
+        if (!sec || sec.dataset.rpReady) return;
+        sec.dataset.rpReady = '1';
+        var v = sec.querySelector('video');
+        var b = sec.querySelector('.rp-talk-sound');
+        var p = v.play && v.play();
+        if (p && p.catch) p.catch(function () {});
+        b.addEventListener('click', function () {
+          var on = v.muted;
+          v.muted = !on;
+          if (on) { v.currentTime = 0; v.play(); }
+          b.setAttribute('aria-pressed', on ? 'true' : 'false');
+          sec.querySelector('.rp-ico-off').classList.toggle('hidden', on);
+          sec.querySelector('.rp-ico-on').classList.toggle('hidden', !on);
+          sec.querySelector('.rp-lbl-off').classList.toggle('hidden', on);
+          sec.querySelector('.rp-lbl-on').classList.toggle('hidden', !on);
+        });
+        v.addEventListener('click', function () { if (v.paused) v.play(); });
+      }
+      setup();
+      document.addEventListener('astro:page-load', setup);
+    })();
+  </script>
+
   <!-- Hero -->
   <Hero2
+    id="intro"
     tagline="LISTEN · THINK · SPEAK"
     title={t(
       "<span class='md:whitespace-nowrap'>스피킹 유창성을 키우는</span> <span class='md:block'>영어독서를 만듭니다.</span>",

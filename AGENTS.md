@@ -119,6 +119,7 @@ Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.t
 * 페이지 사이 링크(`/books/...`, `/#books-shelves`)에는 `data-astro-reload`를 붙여 Astro 화면 전환 기능을 거치지 않게 합니다.
 * Book 1 상세 화면 (`/books/1-storybook`, `/books/1-workbook`, `BookDetail.astro`): 미리보기 각 2쪽(워터마크, 저해상도), 짝꿍 책 링크, 책 목록으로 돌아가기.
 * 언어 전환: 영어 기본, 한국 접속 시 5초 뒤 한국어로 바뀜, 한국어/EN 버튼.
+* 맨 첫 섹션 대화 동영상 (`#talk-video`, `/video/hero-talk.mp4`, 포스터 `/video/hero-talk-poster.jpg`): 글 없이 영상만, 소리 없이 자동 반복 재생, 왼쪽 아래 소리 켜기 버튼, 가운데 아래 화살표(`#intro`로 이동). 그 아래 슬로건 섹션(`#intro`)부터 기존 내용.
 * 첫 화면 움직이는 캐릭터(`/video/hero-characters.webp`), 가장 먼저 알려드리겠습니다 섹션의 카카오톡 채널 로고(`/images/kakao-channel.png`).
 * 메뉴 (`navigation.ts`, 2026-12-05 DK 확정): 리딩펭귄이란 · 학습 원리 · 튜터 · 프로그램 · 전이리더스 · 자주 묻는 질문. 칼럼은 메뉴와 페이지에 두지 않고 네이버 블로그(`NAVER_BLOG`)로 연결합니다.
 * 가장 먼저 알려드리겠습니다 섹션의 아이들 사진 배경(`join-kids.jpg`, `CallToAction` backdrop 슬롯): 사진(머리 윗부분이 살짝 잘리고 손짓과 태블릿이 또렷한 구도)과 남색 글 영역을 그라데이션 없이 위아래로 나눕니다 (2026-12-06 시험 적용).
