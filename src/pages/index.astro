@@ -1,5 +1,4 @@
 ---
-import joinKids from '~/assets/images/join-kids.jpg';
 import Layout from '~/layouts/PageLayout.astro';
 
 import Hero2 from '~/components/widgets/Hero2.astro';
@@ -314,8 +313,8 @@ const faqs = [
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={structuredData} />
 
-  <!-- 첫 화면 동영상: 글 없이 영상만, 소리 켜기 버튼과 아래 화살표 -->
-  <section id="talk-video" class="not-prose relative h-[72svh] w-full overflow-hidden bg-[var(--rp-navy)] sm:h-[80svh] md:h-[calc(100svh-73px)]">
+  <!-- 첫 화면 동영상: 글 없이 영상만, 소리 없음, 아래 화살표 -->
+  <section id="talk-video" class="not-prose relative h-[calc(100svh-var(--rp-hdr,73px))] w-full overflow-hidden bg-[var(--rp-navy)]">
     <video
       class="rp-talk-video absolute inset-0 h-full w-full object-cover object-[38%_45%]"
       src="/video/hero-talk.mp4"
@@ -327,16 +326,6 @@ const faqs = [
       preload="auto"
       aria-label={'아이가 헤드셋을 쓰고 태블릿 속 피코, 포미와 영어로 대화하는 장면'}
     ></video>
-    <button
-      type="button"
-      class="rp-talk-sound absolute bottom-5 left-5 z-10 inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2.5 text-sm font-bold text-[var(--rp-navy)] shadow-lg backdrop-blur transition hover:bg-white md:bottom-8 md:left-8"
-      aria-pressed="false"
-    >
-      <Icon name="tabler:volume-off" class="rp-ico-off h-5 w-5" />
-      <Icon name="tabler:volume" class="rp-ico-on hidden h-5 w-5" />
-      <span class="rp-lbl-off"><Fragment set:html={t('소리 켜기', 'Sound on')} /></span>
-      <span class="rp-lbl-on hidden"><Fragment set:html={t('소리 끄기', 'Sound off')} /></span>
-    </button>
     <a
       href="#intro"
       class="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 text-white/90 drop-shadow transition hover:text-white md:bottom-8"
@@ -352,19 +341,15 @@ const faqs = [
         if (!sec || sec.dataset.rpReady) return;
         sec.dataset.rpReady = '1';
         var v = sec.querySelector('video');
-        var b = sec.querySelector('.rp-talk-sound');
+        // 헤더 높이를 뺀 나머지 화면을 영상이 꽉 채우도록
+        function fit() {
+          var h = document.querySelector('header');
+          sec.style.setProperty('--rp-hdr', (h ? h.getBoundingClientRect().height : 0) + 'px');
+        }
+        fit();
+        window.addEventListener('resize', fit);
         var p = v.play && v.play();
         if (p && p.catch) p.catch(function () {});
-        b.addEventListener('click', function () {
-          var on = v.muted;
-          v.muted = !on;
-          if (on) { v.currentTime = 0; v.play(); }
-          b.setAttribute('aria-pressed', on ? 'true' : 'false');
-          sec.querySelector('.rp-ico-off').classList.toggle('hidden', on);
-          sec.querySelector('.rp-ico-on').classList.toggle('hidden', !on);
-          sec.querySelector('.rp-lbl-off').classList.toggle('hidden', on);
-          sec.querySelector('.rp-lbl-on').classList.toggle('hidden', !on);
-        });
         v.addEventListener('click', function () { if (v.paused) v.play(); });
       }
       setup();
@@ -1014,7 +999,7 @@ const faqs = [
   <CallToAction
     id="join"
     layout="banner"
-    classes={{ banner: 'pt-[336px] sm:pt-[440px] md:pt-[568px] md:pb-14', headline: { container: 'text-center mx-auto', subtitle: 'text-[15px] md:text-base text-white' } }}
+    classes={{ headline: { container: 'text-center mx-auto', subtitle: 'text-[15px] md:text-base text-white' } }}
     title={t('가장 먼저 알려드리겠습니다', 'Be the first to know')}
     subtitle={t(
       '카카오톡 채널을 추가해 두시면 파일럿 참여 안내와 출간 소식을 보내드립니다.',
@@ -1022,18 +1007,6 @@ const faqs = [
     )}
     actions={[{ variant: 'primary', text: CTA_LABEL, href: KAKAO_CHANNEL, target: '_blank' }]}
   >
-    <Fragment slot="backdrop">
-      <div class="absolute inset-x-0 top-0 h-[300px] sm:h-[400px] md:h-[520px]">
-        <AstroImage
-          src={joinKids}
-          alt=""
-          widths={[480, 800, 1200, 1536]}
-          sizes="(min-width: 1152px) 1120px, 100vw"
-          class="h-full w-full object-cover object-[40%_60%]"
-          loading="lazy"
-        />
-      </div>
-    </Fragment>
     <Fragment slot="tagline">
       <a href={KAKAO_CHANNEL} target="_blank" rel="noopener" class="mx-auto mb-2 block w-fit" aria-label="KakaoTalk Channel">
         <img src="/images/kakao-channel.png" alt="KakaoTalk Channel" width="64" height="64" class="h-14 w-14 rounded-2xl shadow-lg md:h-16 md:w-16" />

@@ -81,17 +81,9 @@ async function clickEl(p, sel) {
     });
     ok(!!vid && vid.muted && vid.loop && vid.inline, tag('첫 화면 대화 동영상 (자동, 소리 없음, 반복)'));
     ok(!!vid && vid.first === 'talk-video', tag('동영상이 맨 첫 섹션'));
-    const snd = await p.evaluate(() => {
-      const b = document.querySelector('#talk-video .rp-talk-sound');
-      const v = document.querySelector('#talk-video video');
-      b.click();
-      const r = v.muted === false;
-      b.click();
-      return r && v.muted === true;
-    });
-    ok(snd, tag('소리 켜기 버튼'));
+    ok(!(await p.$('#talk-video .rp-talk-sound')), tag('동영상 소리 버튼 없음'));
     ok(!!(await p.$('img[src*="hero-characters.webp"]')), tag('첫 화면 움직이는 캐릭터'));
-    ok(!!(await p.$('#join img[src*="join-kids"], #join img[srcset*="join-kids"]')), tag('가입 섹션 아이들 사진 배경'));
+    ok(!(await p.$('#join img[srcset*="join-kids"], #join img[src*="join-kids"]')), tag('가입 섹션 사진 없음 (텍스트만)'));
     const navHrefs = await p.$$eval('header nav a', (as) => as.map((a) => a.getAttribute('href') || ''));
     for (const h of ['#origin', '#principle', '#tutors', '#program', '#books', '#faq'])
       ok(navHrefs.some((x) => x.endsWith(h)), tag('메뉴 ' + h));
