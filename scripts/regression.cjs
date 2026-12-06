@@ -66,6 +66,12 @@ async function clickEl(p, sel) {
     await open(p, page(''));
     await clickEl(p, '#books-shelves .rp-shelf-tab[data-s="1"]');
     await p.waitForTimeout(600);
+    const spread = await p.evaluate(() => {
+      const panel = [...document.querySelectorAll('#books-shelves .rp-shelf-panel')].find((x) => x.style.display !== 'none');
+      const xs = [...panel.querySelectorAll('.rp-cf-item')].map((e) => Math.round(e.getBoundingClientRect().left));
+      return new Set(xs).size;
+    });
+    ok(spread >= 4, tag('워크북 탭 책들이 겹치지 않고 펼쳐짐'));
     const cap = '#books-shelves .rp-shelf-panel:not([style*="none"]) .rp-cf-cap.is-on a';
     ok(!!(await p.$(cap)), tag('워크북 탭 캡션에 자세히 보기 링크'));
     await clickEl(p, cap);
@@ -78,7 +84,7 @@ async function clickEl(p, sel) {
     ok((await p.$$('#books-shelves .rp-cf-item > .rp-book')).length >= 12, tag('캐러셀 표지 입체 효과 (스토리북 6, 워크북 6)'));
     const vid = await p.evaluate(() => {
       const v = document.querySelector('#talk-video video');
-      const first = document.querySelector('main > *');
+      const first = document.querySelector('main > :not(script):not(style)');
       return v ? { muted: v.muted, loop: v.loop, inline: v.playsInline, playing: !v.paused, first: first && first.id } : null;
     });
     ok(!!vid && vid.muted && vid.loop && vid.inline && vid.playing, tag('첫 화면 대화 동영상 (자동 재생 중, 소리 없음, 반복)'));

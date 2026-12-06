@@ -313,6 +313,33 @@ const faqs = [
 <Layout metadata={metadata}>
   <StructuredData slot="head" schema={structuredData} />
 
+  <!-- 다른 화면에서 /#섹션 링크로 들어올 때(책 목록으로, 메뉴) 그 섹션으로 확실히 이동.
+       사파리의 부드러운 스크롤과 늦게 커지는 영상·이미지 때문에 위치가 어긋나는 것을 보정합니다. -->
+  <script is:inline>
+    (function () {
+      if (!location.hash || location.hash.length < 2) return;
+      var id = decodeURIComponent(location.hash.slice(1));
+      var moved = false;
+      ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(function (e) {
+        window.addEventListener(e, function () { moved = true; }, { once: true, passive: true });
+      });
+      function go() {
+        if (moved) return;
+        var el = document.getElementById(id);
+        if (!el) return;
+        var html = document.documentElement;
+        var prev = html.style.scrollBehavior;
+        html.style.scrollBehavior = 'auto';
+        el.scrollIntoView({ block: 'start' });
+        html.style.scrollBehavior = prev;
+      }
+      if (document.readyState === 'complete') go();
+      else window.addEventListener('load', go);
+      document.addEventListener('DOMContentLoaded', go);
+      [200, 700, 1500, 3000, 6000].forEach(function (t) { setTimeout(go, t); });
+    })();
+  </script>
+
   <!-- 첫 화면 동영상: 글 없이 영상만, 소리 없음, 아래 화살표 -->
   <section id="talk-video" class="not-prose relative h-[calc(100svh-var(--rp-hdr,73px))] w-full overflow-hidden bg-[var(--rp-navy)]">
     <video
@@ -1120,7 +1147,11 @@ const faqs = [
       function selectShelf(k) {
         tabs.forEach(function (t, i) { t.setAttribute('aria-selected', i === k ? 'true' : 'false'); });
         descs.forEach(function (d, i) { d.style.display = i === k ? '' : 'none'; });
-        panels.forEach(function (p, i) { p.style.display = i === k ? '' : 'none'; });
+        panels.forEach(function (p, i) {
+          p.style.display = i === k ? '' : 'none';
+          // 숨겨져 있던 탭은 폭이 0으로 계산되어 책이 한곳에 겹치므로, 보일 때 다시 배치
+          if (i === k && p._rpLayout) p._rpLayout();
+        });
       }
       tabs.forEach(function (t, i) { t.addEventListener('click', function () { selectShelf(i); }); });
       selectShelf(0);
@@ -1134,6 +1165,7 @@ const faqs = [
         var cur = 0;
         function layout() {
           var w = cf.clientWidth;
+          if (!w) return;
           var step = w < 640 ? 0.36 : 0.2;
           items.forEach(function (it, i) {
             var d = i - cur;
@@ -1175,6 +1207,7 @@ const faqs = [
           if (Math.abs(dx) > 40) go(cur + (dx < 0 ? 1 : -1));
           sx = null;
         });
+        panel._rpLayout = layout;
         window.addEventListener('resize', layout);
         layout();
       });
