@@ -53,6 +53,7 @@ async function clickEl(p, sel) {
 
     // 2. 상세 화면 요소
     ok((await p.$$('.rp-sample img')).length === 2, tag('스토리북 미리보기 2쪽'));
+    ok(!!(await p.$('.rp-book.rp-book--tilt.rp-book--thick img')), tag('상세 화면 표지 입체 효과'));
     await clickEl(p, 'a[href*="1-workbook"]');
     await p.waitForURL(/books\/1-workbook/, { timeout: 5000 }).catch(() => {});
     ok(/books\/1-workbook/.test(p.url()), tag('짝꿍 워크북 링크'));
@@ -74,6 +75,7 @@ async function clickEl(p, sel) {
     // 4. 메인 화면 고정 요소
     await open(p, page(''));
     ok(!!(await p.$('#join img[src*="kakao-channel"]')), tag('가장 먼저 알려드리겠습니다 섹션 카카오 로고'));
+    ok((await p.$$('#books-shelves .rp-cf-item > .rp-book')).length >= 12, tag('캐러셀 표지 입체 효과 (스토리북 6, 워크북 6)'));
     const vid = await p.evaluate(() => {
       const v = document.querySelector('#talk-video video');
       const first = document.querySelector('main > *');

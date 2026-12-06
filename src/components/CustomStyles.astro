@@ -321,4 +321,83 @@
     margin-top: 3.5em;
     color: #b8a988;
   }
+  /* 책 표지 입체감: 책등 접힘선, 종이 두께, 광택, 그림자 (스토리북 thick, 워크북 thin) */
+  .rp-book {
+    position: relative;
+    display: block;
+    border-radius: 2px 5px 5px 2px;
+  }
+  .rp-book > img,
+  .rp-book > div {
+    display: block;
+    border-radius: inherit;
+  }
+  .rp-book::before,
+  .rp-book::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    z-index: 2;
+  }
+  .rp-book::before {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.32) 0,
+      rgba(255, 255, 255, 0.28) 1.2%,
+      rgba(0, 0, 0, 0.14) 2.6%,
+      rgba(255, 255, 255, 0.1) 4.2%,
+      rgba(255, 255, 255, 0) 7%
+    );
+  }
+  .rp-book::after {
+    background: linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.16) 0%,
+      rgba(255, 255, 255, 0.04) 30%,
+      rgba(255, 255, 255, 0) 55%,
+      rgba(0, 0, 0, 0.07) 100%
+    );
+  }
+  .rp-book--thick {
+    box-shadow:
+      1px 1px 0 #f6f3ec,
+      2px 2px 0 #d8d1c3,
+      3px 3px 0 #f4f1ea,
+      4px 4px 0 #d4cdbf,
+      5px 5px 0 #f1ede5,
+      6px 6px 0 #c9c1b1,
+      12px 16px 20px rgba(16, 24, 40, 0.2),
+      26px 34px 54px rgba(16, 24, 40, 0.16);
+  }
+  .rp-book--thin {
+    box-shadow:
+      1px 1px 0 #f4f1ea,
+      2px 2px 0 #d2cbbd,
+      3px 3px 0 #ece8df,
+      10px 14px 18px rgba(16, 24, 40, 0.2),
+      22px 30px 48px rgba(16, 24, 40, 0.15);
+  }
+  .rp-book--thin::before {
+    background: linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.22) 0,
+      rgba(255, 255, 255, 0.22) 0.8%,
+      rgba(0, 0, 0, 0.08) 1.8%,
+      rgba(255, 255, 255, 0) 4%
+    );
+  }
+  .rp-book--tilt {
+    transform: perspective(1400px) rotateY(12deg) rotateX(2deg);
+    transform-origin: 30% 50%;
+    transition: transform 0.6s ease;
+  }
+  .rp-book--tilt:hover {
+    transform: perspective(1400px) rotateY(4deg) rotateX(1deg);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .rp-book--tilt,
+    .rp-book--tilt:hover { transform: none; }
+  }
 </style>

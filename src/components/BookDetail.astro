@@ -35,14 +35,16 @@ const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
     </a>
     <div class="mt-8 grid items-center gap-10 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] md:gap-14">
       <div class="mx-auto w-[230px] sm:w-[280px] md:w-full md:max-w-[360px]">
-        <AstroImage
-          src={p.cover}
-          alt={`Book 1 ${p.title} ${p.kind.toLowerCase()} cover`}
-          widths={[360, 720]}
-          sizes="(min-width: 768px) 360px, 280px"
-          class:list={['w-full rounded-md object-cover shadow-2xl', p.coverAspect]}
-          loading="eager"
-        />
+        <span class:list={['rp-book rp-book--tilt', p.kind === 'WORKBOOK' ? 'rp-book--thin' : 'rp-book--thick']}>
+          <AstroImage
+            src={p.cover}
+            alt={`Book 1 ${p.title} ${p.kind.toLowerCase()} cover`}
+            widths={[360, 720]}
+            sizes="(min-width: 768px) 360px, 280px"
+            class:list={['w-full object-cover', p.coverAspect]}
+            loading="eager"
+          />
+        </span>
       </div>
       <div>
         <p class="text-xs font-bold tracking-[0.2em] text-[var(--rp-peach)]" lang="en">BOOK 1 · L1 · {p.kind}</p>
@@ -163,13 +165,9 @@ const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
 <section class="bg-white">
   <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-16 md:flex-row md:justify-between md:px-6 md:py-20">
     <a href={p.pair.href} data-astro-reload class="group flex items-center gap-5">
-      <AstroImage
-        src={p.pair.img}
-        alt=""
-        widths={[160]}
-        sizes="96px"
-        class:list={['w-24 rounded shadow-lg transition group-hover:-translate-y-1', p.pair.aspect]}
-      />
+      <span class:list={['rp-book w-24 shrink-0 transition group-hover:-translate-y-1', p.kind === 'WORKBOOK' ? 'rp-book--thick' : 'rp-book--thin']}>
+        <AstroImage src={p.pair.img} alt="" widths={[160]} sizes="96px" class:list={['w-full object-cover', p.pair.aspect]} />
+      </span>
       <span>
         <span class="block text-xs font-bold tracking-wider text-secondary" lang="en">BOOK 1 · {other}</span>
         <span class="mt-1 flex items-center gap-1 text-lg font-bold text-heading">

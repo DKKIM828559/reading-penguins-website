@@ -901,19 +901,20 @@ const faqs = [
                   data-href={shelf.pages[b.n]}
                   aria-label={`Book ${b.n} ${b.title}`}
                 >
+                  <span class:list={['rp-book', shelf.short === 'WORKBOOK' ? 'rp-book--thin' : 'rp-book--thick']}>
                   {shelf.covers[b.n] ? (
                     <AstroImage
                       src={shelf.covers[b.n]}
                       alt={`Book ${b.n} ${b.title} ${shelf.short.toLowerCase()} cover`}
                       widths={[320, 520]}
                       sizes="260px"
-                      class:list={['w-full rounded-md object-cover shadow-2xl', shelf.aspect]}
+                      class:list={['w-full object-cover', shelf.aspect]}
                       loading="lazy"
                     />
                   ) : (
                     <div
                       class:list={[
-                        'flex w-full flex-col justify-between rounded-md bg-[var(--rp-navy)] p-4 text-left shadow-2xl',
+                        'flex w-full flex-col justify-between bg-[var(--rp-navy)] p-4 text-left',
                         shelf.aspect,
                       ]}
                       lang="en"
@@ -932,6 +933,7 @@ const faqs = [
                       </span>
                     </div>
                   )}
+                  </span>
                 </button>
               ))}
             </div>
