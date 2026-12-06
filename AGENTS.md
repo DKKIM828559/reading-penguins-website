@@ -121,7 +121,7 @@ Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.t
 * 언어 전환: 영어 기본, 한국 접속 시 5초 뒤 한국어로 바뀜, 한국어/EN 버튼.
 * 첫 화면 움직이는 캐릭터(`/video/hero-characters.webp`), 가장 먼저 알려드리겠습니다 섹션의 카카오톡 채널 로고(`/images/kakao-channel.png`).
 * 메뉴 (`navigation.ts`, 2026-12-05 DK 확정): 리딩펭귄이란 · 학습 원리 · 튜터 · 프로그램 · 전이리더스 · 자주 묻는 질문. 칼럼은 메뉴와 페이지에 두지 않고 네이버 블로그(`NAVER_BLOG`)로 연결합니다.
-* 가장 먼저 알려드리겠습니다 섹션의 아이들 사진 배경(`join-kids.jpg`, `CallToAction` backdrop 슬롯): 위쪽은 사진, 아래로 남색 그라데이션, 글은 아래쪽.
+* 가장 먼저 알려드리겠습니다 섹션의 아이들 사진 배경(`join-kids.jpg`, `CallToAction` backdrop 슬롯): 사진은 위쪽에 따로 두고(아이 얼굴, 손짓, 태블릿이 모두 보이게) 사진 아래 남색 영역에 글을 둡니다. 글을 사진 위에 겹치지 않습니다.
 
 **수정 후 시안을 올리기 전에 반드시 회귀 테스트를 돌립니다.** 하나라도 실패하면 올리지 않고 먼저 고칩니다.
 
