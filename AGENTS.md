@@ -107,8 +107,9 @@ Fonts are handled by Astro's native **Fonts API**, configured in `astro.config.t
 
 ## Reading Penguins 비공개 미리보기 배포 (2026-12-06)
 
-* `astrowind-redesign` 브랜치는 Netlify로 비공개 미리보기 주소에 배포합니다. `main`은 readingpenguins.com의 "준비 중" 한 페이지입니다.
-* 미리보기 기간에는 검색 노출을 막습니다: `src/config.yaml` robots index·follow false, `public/robots.txt` Disallow /, `public/_headers`와 `netlify.toml`의 `X-Robots-Tag: noindex, nofollow`.
+* `astrowind-redesign` 브랜치는 Cloudflare Pages(프로젝트 `reading-penguins-website`, 주소 https://reading-penguins-website.pages.dev)로 비공개 미리보기에 자동 배포합니다. 무료 요금제 월 500회 빌드. `main`은 readingpenguins.com의 "준비 중" 한 페이지입니다.
+* Netlify(readingpenguins-preview.netlify.app)는 무료 크레딧 소진으로 2026-12-06 이후 배포가 멈춘 상태이며 더 쓰지 않습니다.
+* 미리보기 기간에는 검색 노출을 막습니다: `src/config.yaml` robots index·follow false, `public/robots.txt` Disallow /, `public/_headers`(Cloudflare Pages도 적용)와 `netlify.toml`의 `X-Robots-Tag: noindex, nofollow`.
 * 공개 배포를 승인받으면 이 네 곳을 되돌립니다.
 
 ## Reading Penguins Protected Features (DK 확정, 고정 규칙)
