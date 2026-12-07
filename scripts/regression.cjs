@@ -128,6 +128,8 @@ async function clickEl(p, sel) {
     });
     await p.waitForTimeout(800);
     ok(clicked && (await p.getAttribute('html', 'data-lang')) === 'ko', tag('한국어 전환 버튼'));
+    const sw = await p.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+    ok(sw <= 0, tag('가로 넘침 없음 (화면 폭에 맞음) ' + sw));
     ok(errs.length === 0, tag('스크립트 오류 없음 ' + (errs[0] || '')));
     await p.close();
   }
