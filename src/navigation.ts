@@ -3,7 +3,9 @@ import { t } from './utils/i18n';
 
 export const KAKAO_CHANNEL = 'https://pf.kakao.com/_lxoiiX';
 // 네이버 블로그 주소 (확정되면 교체)
-export const NAVER_BLOG = '#';
+export const NAVER_BLOG = 'https://blog.naver.com/soundfirst';
+// 저자 후기 섹션에서 연결하는 블로그 글 (발행 후 글 주소로 교체: 읽힐 영어책은 많지만…)
+export const BLOG_POST_WHY = NAVER_BLOG;
 
 export const headerData = {
   links: [

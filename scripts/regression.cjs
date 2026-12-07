@@ -104,6 +104,7 @@ async function clickEl(p, sel) {
       return !!a && !!b && !!c && (b.compareDocumentPosition(a) & 4) > 0 && (a.compareDocumentPosition(c) & 4) > 0;
     });
     ok(aw, tag('저자 후기 섹션 (전이리더스 소개와 책 캐러셀 사이)'));
+    ok(!!(await p.$('#why-we-wrote a.rp-aw-link[href*="blog.naver.com/soundfirst"][target="_blank"]')), tag('저자 후기 블로그 링크'));
     for (const id of ['problem', 'origin', 'tutors', 'principle', 'program', 'books', 'books-shelves', 'faq', 'join'])
       ok(!!(await p.$('#' + id)), tag('섹션 #' + id));
     const clicked = await p.evaluate(() => {

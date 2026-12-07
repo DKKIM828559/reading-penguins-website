@@ -315,6 +315,33 @@
     font-style: italic;
   }
   .rp-afterword strong { font-weight: 700; color: rgb(27 58 75); }
+  .rp-afterword .rp-aw-link {
+    display: block;
+    margin-top: 2.6em;
+    padding-top: 1.4em;
+    border-top: 1px solid #e6dcc7;
+    font-family: 'Noto Serif KR', 'Apple SD Gothic Neo', Georgia, serif;
+    font-size: 15px;
+    line-height: 1.7;
+    color: rgb(27 58 75);
+    text-decoration: none;
+  }
+  .rp-afterword .rp-aw-link > span:first-child {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: #c9b994;
+  }
+  .rp-afterword .rp-aw-link:hover > span:first-child { text-decoration-color: rgb(27 58 75); }
+  .rp-afterword .rp-aw-link-title {
+    display: block;
+    margin-top: 0.3em;
+    font-size: 14px;
+    color: #77725f;
+  }
+  .rp-afterword .rp-aw-link-title em { font-family: inherit; font-style: normal; }
+  @media (min-width: 768px) {
+    .rp-afterword .rp-aw-link { font-size: 16px; }
+  }
   .rp-afterword .rp-aw-end {
     display: flex;
     justify-content: center;
