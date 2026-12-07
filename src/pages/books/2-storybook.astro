@@ -1,0 +1,51 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import BookDetail from '~/components/BookDetail.astro';
+import cover from '~/assets/images/book2-cover.jpg';
+import wbCover from '~/assets/images/book2-workbook-cover.jpg';
+import picco from '~/assets/images/char-picco.jpg';
+import pomi from '~/assets/images/char-pomi.jpg';
+import rebecca from '~/assets/images/char-rebecca.jpg';
+import maple from '~/assets/images/char-maple.jpg';
+import { t } from '~/utils/i18n';
+
+const metadata = { title: 'Maple Guards the Cornbread · 스토리북 | 리딩펭귄', ignoreTitleTemplate: true };
+---
+
+<Layout metadata={metadata}>
+  <BookDetail
+    kind="STORYBOOK"
+    book={2}
+    level="L1"
+    cover={cover}
+    coverAspect="aspect-[2/3]"
+    title="Maple Guards the Cornbread"
+    meta={[
+      t('The Great Adventure Squad · 글 Charlie Waddle', 'The Great Adventure Squad · by Charlie Waddle'),
+      t('4개 챕터 · 종이책과 eBook', '4 chapters · Print and eBook'),
+      t('리딩펭귄 앱에서 오디오 제공', 'Audio in the Reading Penguins app'),
+    ]}
+    introLabel={t('줄거리', 'STORY')}
+    intro={t(
+      '토요일 아침, 포미는 엄마가 구운 따끈한 콘브레드를 들고 비밀기지로 갑니다. 상자를 잠든 메이플 곁에 두고 올라간 포미는 친구들과 숲 지도를 그리느라 콘브레드를 까맣게 잊어버립니다. 배가 고파 내려와 보니 상자도, 메이플도 보이지 않습니다. 세 친구는 직접 그린 지도를 들고 개울과 산딸기 덤불을 따라 단서를 찾아 나섭니다. 콘브레드는 아직 따뜻할까요?',
+      'On Saturday morning, Pomi brings warm cornbread her mom just baked to the secret base. She leaves the box beside sleeping Maple and climbs up, but drawing a map of the woods with her friends, she forgets all about it. When they come down hungry, the box is gone, and so is Maple. With the map they drew themselves, the three friends follow the creek and the berry bushes in search of clues. Will the cornbread still be warm?'
+    )}
+    excerpt={['“There’s no frog on the big rock,” said Picco.', '“There could be,” said Pomi.']}
+    characters={[
+      { img: picco, name: t('피코', 'Picco'), desc: t('빨간 목도리. 자기 추측에 신이 나는 탐험가', 'Red scarf. An explorer who gets excited about his own guesses') },
+      { img: pomi, name: t('포미', 'Pomi'), desc: t('파란 니트 모자. 함께 궁금해하고 차분히 살피는 친구', 'Blue knit hat. A friend who wonders along and looks carefully') },
+      { img: rebecca, name: t('레베카', 'Rebecca'), desc: t('노란 리본. 친구를 다독이고 단서를 차분히 이어 보는 친구', 'Yellow ribbon. A friend who comforts others and links the clues together') },
+      { img: maple, name: t('메이플', 'Maple'), desc: t('비밀기지 아래에서 낮잠을 즐기는 커다란 강아지', 'A big fluffy dog who loves a nap under the secret base') },
+    ]}
+    chapters={['The Squad Map', 'I’m Hungry!', 'Where Is It?', 'Guard Captain']}
+    doList={[
+      t('마치 이야기 속 현장에 있는 것 같은 느낌의 실감 오디오로 인풋합니다.', 'Takes in the story through immersive audio that feels like being right there in the scene.'),
+      t('앱으로 장소를 옮겨서 피코와 포미와 영어로 교감합니다.', 'Moves into the app and engages with Picco and Pomi in English.'),
+      t('완전한 내 목소리가 될 때까지 필요한 만큼 반복해서 대화를 나눌 수 있습니다.', 'Can talk it through as many times as needed, until the words become fully their own.'),
+      t('다양한 구어체 표현과 문장을 자연스럽게 자기 것으로 만들 수 있습니다.', 'Naturally makes a wide range of spoken expressions and sentences their own.'),
+    ]}
+    samples={[]}
+    samplesNote=""
+    pair={{ href: '/books/2-workbook', label: t('짝꿍 워크북 보기', 'See the companion workbook'), img: wbCover, aspect: 'aspect-[7/10]' }}
+  />
+</Layout>

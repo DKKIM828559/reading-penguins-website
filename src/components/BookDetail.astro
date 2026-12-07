@@ -7,6 +7,8 @@ import { t } from '~/utils/i18n';
 
 export interface Props {
   kind: 'STORYBOOK' | 'WORKBOOK';
+  book?: number;
+  level?: string;
   cover: ImageMetadata;
   coverAspect: string;
   title: string;
@@ -24,6 +26,8 @@ export interface Props {
 }
 
 const p = Astro.props;
+const no = p.book ?? 1;
+const lv = p.level ?? 'L1';
 const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
 ---
 
@@ -38,7 +42,7 @@ const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
         <span class:list={['rp-book rp-book--tilt', p.kind === 'WORKBOOK' ? 'rp-book--thin' : 'rp-book--thick']}>
           <AstroImage
             src={p.cover}
-            alt={`Book 1 ${p.title} ${p.kind.toLowerCase()} cover`}
+            alt={`Book ${no} ${p.title} ${p.kind.toLowerCase()} cover`}
             widths={[360, 720]}
             sizes="(min-width: 768px) 360px, 280px"
             class:list={['w-full object-cover', p.coverAspect]}
@@ -47,7 +51,7 @@ const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
         </span>
       </div>
       <div>
-        <p class="text-xs font-bold tracking-[0.2em] text-[var(--rp-peach)]" lang="en">BOOK 1 · L1 · {p.kind}</p>
+        <p class="text-xs font-bold tracking-[0.2em] text-[var(--rp-peach)]" lang="en">BOOK {no} · {lv} · {p.kind}</p>
         <h1 class="font-heading mt-3 text-3xl leading-tight font-bold md:text-5xl" lang="en">{p.title}</h1>
         <ul class="mt-6 space-y-1.5 text-sm text-white/80 md:text-base">
           {p.meta.map((m) => <li set:html={m} />)}
@@ -133,7 +137,7 @@ const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
 <section class="bg-slate-50">
   <div class="mx-auto max-w-6xl px-4 py-16 md:px-6 md:py-20">
     <h2 class="text-2xl font-bold text-heading" set:html={t('미리보기', 'Preview')} />
-    <p class="mt-2 text-sm text-muted" set:html={p.samplesNote} />
+    {p.samplesNote && <p class="mt-2 text-sm text-muted" set:html={p.samplesNote} />}
     {
       p.samples.length ? (
         <div class="mt-8 grid gap-6 sm:grid-cols-2">
@@ -169,7 +173,7 @@ const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
         <AstroImage src={p.pair.img} alt="" widths={[160]} sizes="96px" class:list={['w-full object-cover', p.pair.aspect]} />
       </span>
       <span>
-        <span class="block text-xs font-bold tracking-wider text-secondary" lang="en">BOOK 1 · {other}</span>
+        <span class="block text-xs font-bold tracking-wider text-secondary" lang="en">BOOK {no} · {other}</span>
         <span class="mt-1 flex items-center gap-1 text-lg font-bold text-heading">
           <Fragment set:html={p.pair.label} />
           <Icon name="tabler:arrow-right" class="h-5 w-5 transition group-hover:translate-x-1" />

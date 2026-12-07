@@ -62,6 +62,20 @@ async function clickEl(p, sel) {
     await p.waitForTimeout(1500);
     ok(!/books\/1-/.test(p.url()), tag('책 목록으로 돌아가기'));
 
+    // 2-1. Book 2 상세 화면 (스토리북, 워크북)
+    for (const [tab, slug] of [['0', '2-storybook'], ['1', '2-workbook']]) {
+      await open(p, page(''));
+      await clickEl(p, `#books-shelves .rp-shelf-tab[data-s="${tab}"]`);
+      await p.waitForTimeout(500);
+      const P = `#books-shelves .rp-shelf-panel:not([style*="none"])`;
+      await clickEl(p, `${P} .rp-cf-item[data-i="1"]`);
+      await p.waitForTimeout(900);
+      await clickEl(p, `${P} .rp-cf-item[data-i="1"]`);
+      await p.waitForURL(new RegExp('books/' + slug), { timeout: 5000 }).catch(() => {});
+      ok(new RegExp('books/' + slug).test(p.url()), tag('Book 2 ' + slug + ' 상세 화면 열림'));
+      ok(!!(await p.$('.rp-book--tilt img')), tag('Book 2 ' + slug + ' 표지'));
+    }
+
     // 3. 워크북 탭과 캡션 링크
     await open(p, page(''));
     await clickEl(p, '#books-shelves .rp-shelf-tab[data-s="1"]');
