@@ -252,8 +252,8 @@ const tutors: { photo?: ImageMetadata; alt: string; name: string; role: string; 
   },
   {
     photo: tutor2,
-    alt: '원어민 튜터 Ether',
-    name: 'Ether',
+    alt: '원어민 튜터 Esther',
+    name: 'Esther',
     role: TEXAS,
     school: t('UT Austin 유아교육 전공', 'UT Austin, Early Childhood Education'),
   },
@@ -276,10 +276,10 @@ const tutors: { photo?: ImageMetadata; alt: string; name: string; role: string; 
 // 칼럼 목록 (원문이 들어오면 각 글 주소로 연결)
 const faqs = [
   {
-    title: t('몇 살부터 할 수 있나요?', 'What age is it for?'),
+    title: t('어떤 아이에게 맞나요?', 'Which children is it for?'),
     description: t(
-      '영어발화 프로그램은 4세 이상입니다. 짧은 이야기를 듣고 따라가며, 짧은 문장으로 따라 말할 수 있는 아이에게 맞습니다. 4~6세는 보호자 보조 하에, 7세 이상은 혼자 이용할 수 있습니다. 전이리더스 책은 혼자 챕터북을 읽는 7세 이상 아이를 위한 것입니다.',
-      'The speaking program is for ages 4 and up. It suits children who can follow a short story by listening and repeat short sentences. Children aged 4 to 6 use it with a parent nearby; children 7 and up can use it on their own. The Transitional Readers books are for children 7 and up who read chapter books on their own.'
+      '전이리더스는 영어로 말하기 시작했고 유창성이 자라기 시작한 아이를 위해 만들었습니다. 챕터북을 혼자 읽기 시작한 아이, 또는 SR 2.1 이상인 아이에게 추천합니다.',
+      'Transitional Readers is made for children who have started speaking English and whose fluency is beginning to grow. We recommend it for children who have started reading chapter books on their own, or who read at SR 2.1 or above.'
     ),
   },
   {
@@ -308,6 +308,20 @@ const faqs = [
     description: t(
       '기기를 준비하고, 헤드셋을 씌워 주고, 시작과 이어하기를 눌러 주세요. 그다음은 옆에서 지켜봐 주시면 됩니다. 말하기 상대는 피코와 포미가 맡습니다. 답을 알려주거나 따라 말하게 하지 않는 것을 권장합니다.',
       'Set up the device, put the headset on, and tap Start or Continue. After that, just stay nearby. Picco and Pomi are the speaking partners. We recommend not giving answers or having your child repeat after you.'
+    ),
+  },
+  {
+    title: t('워크북은 언제 하나요?', 'When does my child use the workbook?'),
+    description: t(
+      '앱으로 한 권을 충분히 마친 뒤, 다음 책으로 넘어가기 전에 합니다. 이야기 속 표현을 다시 말하고 써 보는 말하기 복습 책입니다. 책은 모두 영어로 되어 있고, 보호자 안내와 정답은 책 밖에서 따로 제공합니다.',
+      'After finishing a book in the app, and before moving on to the next one. It is a speaking review book where children say and write the story’s expressions again. The book is entirely in English; parent guides and answers are provided separately.'
+    ),
+  },
+  {
+    title: t('원어민 튜터 수업도 있나요?', 'Are there lessons with native tutors?'),
+    description: t(
+      '원어민 튜터 레슨은 준비 중입니다. 피코와 포미와 함께하는 앱 학습에 원어민 튜터 세션을 더하는 방식으로 열 예정입니다.',
+      'Native tutor lessons are coming soon. They will be added on top of the app lessons with Picco and Pomi.'
     ),
   },
   {
@@ -592,7 +606,7 @@ const faqs = [
       </div>
     <Headline
       tagline={t('원리', 'Principle')}
-      title={t('말하기 유창성은 인풋의 전달 밀도에 비례합니다', 'Speaking fluency is proportional to how densely input is delivered')}
+      title={t('말하기 유창성은 촘촘하게 전달된 입력에서 자랍니다', 'Speaking fluency grows from densely delivered input')}
       subtitle={t(
         '리딩펭귄 콘텐츠는 독자적 IDA(Input-driven Acquisition) 방법론에 따라 설계, 제작되었습니다.',
         'Reading Penguins content was designed and produced according to our own IDA (Input-driven Acquisition) methodology.'
