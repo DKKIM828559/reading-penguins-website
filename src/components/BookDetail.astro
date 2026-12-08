@@ -22,7 +22,7 @@ export interface Props {
   samples: { img: ImageMetadata; caption: string }[];
   samplesNote: string;
   extra?: string;
-  pair: { href: string; label: string; img: ImageMetadata; aspect: string };
+  pair?: { href: string; label: string; img: ImageMetadata; aspect: string };
 }
 
 const p = Astro.props;
@@ -168,18 +168,20 @@ const other = p.kind === 'STORYBOOK' ? 'WORKBOOK' : 'STORYBOOK';
 
 <section class="bg-white">
   <div class="mx-auto flex max-w-6xl flex-col items-center gap-8 px-4 py-16 md:flex-row md:justify-between md:px-6 md:py-20">
+    {p.pair ? (
     <a href={p.pair.href} data-astro-reload class="group flex items-center gap-5">
-      <span class:list={['rp-book w-24 shrink-0 transition group-hover:-translate-y-1', p.kind === 'WORKBOOK' ? 'rp-book--thick' : 'rp-book--thin']}>
-        <AstroImage src={p.pair.img} alt="" widths={[160]} sizes="96px" class:list={['w-full object-cover', p.pair.aspect]} />
-      </span>
-      <span>
-        <span class="block text-xs font-bold tracking-wider text-secondary" lang="en">BOOK {no} · {other}</span>
-        <span class="mt-1 flex items-center gap-1 text-lg font-bold text-heading">
-          <Fragment set:html={p.pair.label} />
-          <Icon name="tabler:arrow-right" class="h-5 w-5 transition group-hover:translate-x-1" />
+        <span class:list={['rp-book w-24 shrink-0 transition group-hover:-translate-y-1', p.kind === 'WORKBOOK' ? 'rp-book--thick' : 'rp-book--thin']}>
+          <AstroImage src={p.pair.img} alt="" widths={[160]} sizes="96px" class:list={['w-full object-cover', p.pair.aspect]} />
         </span>
-      </span>
-    </a>
+        <span>
+          <span class="block text-xs font-bold tracking-wider text-secondary" lang="en">BOOK {no} · {other}</span>
+          <span class="mt-1 flex items-center gap-1 text-lg font-bold text-heading">
+            <Fragment set:html={p.pair.label} />
+            <Icon name="tabler:arrow-right" class="h-5 w-5 transition group-hover:translate-x-1" />
+          </span>
+        </span>
+      </a>
+    ) : <span />}
     <a
       href={KAKAO_CHANNEL}
       target="_blank"
