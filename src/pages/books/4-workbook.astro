@@ -2,6 +2,7 @@
 import Layout from '~/layouts/PageLayout.astro';
 import BookDetail from '~/components/BookDetail.astro';
 import cover from '~/assets/images/book4-workbook-cover.jpg';
+import sbCover from '~/assets/images/book4-cover.jpg';
 import { t } from '~/utils/i18n';
 
 const metadata = { title: 'Up Goes the Basket! · 워크북 | 리딩펭귄', ignoreTitleTemplate: true };
@@ -31,5 +32,6 @@ const metadata = { title: 'Up Goes the Basket! · 워크북 | 리딩펭귄', ign
     samples={[]}
     samplesNote=""
     extra={t('보호자 안내와 정답은 웹사이트에서 제공합니다.', 'A parent guide and answer key are available on our website.')}
+    pair={{ href: '/books/4-storybook', label: t('짝꿍 스토리북 보기', 'See the companion storybook'), img: sbCover, aspect: 'aspect-[2/3]' }}
   />
 </Layout>
