@@ -15,6 +15,8 @@ import book1Cover from '~/assets/images/book1-cover.jpg';
 import workbookCover from '~/assets/images/book1-workbook-cover.jpg';
 import book2Cover from '~/assets/images/book2-cover.jpg';
 import workbook2Cover from '~/assets/images/book2-workbook-cover.jpg';
+import book3Cover from '~/assets/images/book3-cover.jpg';
+import workbook3Cover from '~/assets/images/book3-workbook-cover.jpg';
 import originBg from '~/assets/images/origin-bg.jpg';
 import sceneImg from '~/assets/images/story-scene.jpg';
 import app1 from '~/assets/images/app-1.jpg';
@@ -206,8 +208,8 @@ const shelves = [
     ),
     aspect: 'aspect-[2/3]',
     placeholder: 'bg-slate-50',
-    covers: { 1: book1Cover, 2: book2Cover } as Record<number, ImageMetadata>,
-    pages: { 1: '/books/1-storybook', 2: '/books/2-storybook' } as Record<number, string>,
+    covers: { 1: book1Cover, 2: book2Cover, 3: book3Cover } as Record<number, ImageMetadata>,
+    pages: { 1: '/books/1-storybook', 2: '/books/2-storybook', 3: '/books/3-storybook' } as Record<number, string>,
   },
   {
     name: t('워크북', 'Workbooks'),
@@ -220,8 +222,8 @@ const shelves = [
     ),
     aspect: 'aspect-[7/10]',
     placeholder: 'bg-slate-50',
-    covers: { 1: workbookCover, 2: workbook2Cover } as Record<number, ImageMetadata>,
-    pages: { 1: '/books/1-workbook', 2: '/books/2-workbook' } as Record<number, string>,
+    covers: { 1: workbookCover, 2: workbook2Cover, 3: workbook3Cover } as Record<number, ImageMetadata>,
+    pages: { 1: '/books/1-workbook', 2: '/books/2-workbook', 3: '/books/3-workbook' } as Record<number, string>,
   },
 ];
 
