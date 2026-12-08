@@ -63,7 +63,7 @@ async function clickEl(p, sel) {
     ok(!/books\/1-/.test(p.url()), tag('책 목록으로 돌아가기'));
 
     // 2-1. Book 2 상세 화면 (스토리북, 워크북)
-    for (const [tab, slug, idx] of [['0', '2-storybook', '1'], ['1', '2-workbook', '1'], ['0', '3-storybook', '2'], ['1', '3-workbook', '2'], ['1', '4-workbook', '3'], ['0', '4-storybook', '3']]) {
+    for (const [tab, slug, idx] of [['0', '2-storybook', '1'], ['1', '2-workbook', '1'], ['0', '3-storybook', '2'], ['1', '3-workbook', '2'], ['1', '4-workbook', '3'], ['0', '4-storybook', '3'], ['0', '5-storybook', '4'], ['1', '5-workbook', '4']]) {
       await open(p, page(''));
       await clickEl(p, `#books-shelves .rp-shelf-tab[data-s="${tab}"]`);
       await p.waitForTimeout(500);

@@ -1,0 +1,51 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import BookDetail from '~/components/BookDetail.astro';
+import cover from '~/assets/images/book5-cover.jpg';
+import wbCover from '~/assets/images/book5-workbook-cover.jpg';
+import picco from '~/assets/images/char-picco.jpg';
+import pomi from '~/assets/images/char-pomi.jpg';
+import rebecca from '~/assets/images/char-rebecca.jpg';
+import maple from '~/assets/images/char-maple.jpg';
+import { t } from '~/utils/i18n';
+
+const metadata = { title: 'Sled or Fort? · 스토리북 | 리딩펭귄', ignoreTitleTemplate: true };
+---
+
+<Layout metadata={metadata}>
+  <BookDetail
+    kind="STORYBOOK"
+    book={5}
+    level="L2"
+    cover={cover}
+    coverAspect="aspect-[2/3]"
+    title="Sled or Fort?"
+    meta={[
+      t('The Great Adventure Squad · 글 Charlie Waddle', 'The Great Adventure Squad · by Charlie Waddle'),
+      t('5개 챕터 · 종이책과 eBook', '5 chapters · Print and eBook'),
+      t('리딩펭귄 앱에서 오디오 제공', 'Audio in the Reading Penguins app'),
+    ]}
+    introLabel={t('줄거리', 'STORY')}
+    intro={t(
+      '밤새 눈이 내린 스노벨 학교의 겨울 축제 날, 세 친구는 함께 만든 눈사람으로 1등을 차지합니다. 상품은 단 하나만 고를 수 있습니다. 셋이 탈 수 있는 긴 빨간 썰매일까요, 눈 요새를 지을 눈벽돌 틀일까요? "썰매!" "요새!" 피코와 포미가 동시에 서로 다른 상품을 가리킵니다.',
+      'After a night of snow, it is the Winter Fair at Snowbell School, and the three friends win first prize with the snowman they made together. But they may choose just one prize: a long red sled big enough for three, or a box of snow brick makers for building a fort. “The sled!” “The fort!” Picco and Pomi point at different prizes at the same time.'
+    )}
+    excerpt={['“You may choose one,” said Mr. Olsen. “Just one.”', 'Picco pointed. Pomi pointed.']}
+    characters={[
+      { img: picco, name: t('피코', 'Picco'), desc: t('빨간 목도리. 언덕을 빠르게 내려가는 썰매를 꿈꾸는 친구', 'Red scarf. A friend who dreams of flying down the hill on a sled') },
+      { img: pomi, name: t('포미', 'Pomi'), desc: t('파란 니트 모자. 겨울 내내 함께 놀 눈 요새를 짓고 싶은 친구', 'Blue knit hat. A friend who wants a snow fort to play in all winter') },
+      { img: rebecca, name: t('레베카', 'Rebecca'), desc: t('노란 리본. 무엇보다 셋이 함께 놀고 싶은 친구', 'Yellow ribbon. A friend who most of all wants the three of them to play together') },
+      { img: maple, name: t('메이플', 'Maple'), desc: t('친구들 곁을 지키며 큰 눈덩이도 코로 밀어 주는 커다란 강아지', 'A big fluffy dog who stays close to her friends and pushes big snowballs with her nose') },
+    ]}
+    chapters={['The Winter Prize', 'Two Wishes', 'Alone in the Snow', 'Together Again', 'A Fort and a Ride']}
+    doList={[
+      t('마치 이야기 속 현장에 있는 것 같은 느낌의 실감 오디오로 인풋합니다.', 'Takes in the story through immersive audio that feels like being right there in the scene.'),
+      t('앱으로 장소를 옮겨서 피코와 포미와 영어로 교감합니다.', 'Moves into the app and engages with Picco and Pomi in English.'),
+      t('완전한 내 목소리가 될 때까지 필요한 만큼 반복해서 대화를 나눌 수 있습니다.', 'Can talk it through as many times as needed, until the words become fully their own.'),
+      t('다양한 구어체 표현과 문장을 자연스럽게 자기 것으로 만들 수 있습니다.', 'Naturally makes a wide range of spoken expressions and sentences their own.'),
+    ]}
+    samples={[]}
+    samplesNote=""
+    pair={{ href: '/books/5-workbook', label: t('짝꿍 워크북 보기', 'See the companion workbook'), img: wbCover, aspect: 'aspect-[7/10]' }}
+  />
+</Layout>
