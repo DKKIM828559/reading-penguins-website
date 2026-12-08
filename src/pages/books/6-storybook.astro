@@ -1,0 +1,57 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import BookDetail from '~/components/BookDetail.astro';
+import cover from '~/assets/images/book6-cover.jpg';
+import wbCover from '~/assets/images/book6-workbook-cover.jpg';
+import picco from '~/assets/images/char-picco.jpg';
+import pomi from '~/assets/images/char-pomi.jpg';
+import rebecca from '~/assets/images/char-rebecca.jpg';
+import maple from '~/assets/images/char-maple.jpg';
+import olsen from '~/assets/images/char-olsen-summer.jpg';
+import plum from '~/assets/images/char-plum.jpg';
+import tuck from '~/assets/images/char-tuck.jpg';
+import { t } from '~/utils/i18n';
+
+const metadata = { title: 'Shade for Rent · 스토리북 | 리딩펭귄', ignoreTitleTemplate: true };
+---
+
+<Layout metadata={metadata}>
+  <BookDetail
+    kind="STORYBOOK"
+    book={6}
+    level="L2"
+    cover={cover}
+    coverAspect="aspect-[2/3]"
+    title="Shade for Rent"
+    meta={[
+      t('The Great Adventure Squad · 글 Charlie Waddle', 'The Great Adventure Squad · by Charlie Waddle'),
+      t('5개 챕터 · 종이책과 eBook', '5 chapters · Print and eBook'),
+      t('리딩펭귄 앱에서 오디오 제공', 'Audio in the Reading Penguins app'),
+    ]}
+    introLabel={t('줄거리', 'STORY')}
+    intro={t(
+      '무더운 여름 토요일, 스노벨 학교가 공원에서 장터를 엽니다. 세 친구도 테이블을 차렸지만 팔 것이 하나도 없습니다. 그때 메이플이 테이블 옆에 털썩 눕자, 길고 넓은 그늘이 모두를 덮습니다. "그늘! 우리는 그늘을 팔아요!" 이렇게 메이플의 그늘 대여점이 문을 엽니다.',
+      'On a hot summer Saturday, Snowbell School holds a market in the park. The three friends set up a table, but they have nothing to sell. Then Maple flops down beside the table, and her long, wide shadow covers everyone. “Shade! We’re selling shade!” And so Maple’s shade for rent is open for business.'
+    )}
+    excerpt={['“Shade!” he said. “We’re selling shade!”', 'Pomi blinked. “We are?”']}
+    characters={[
+      { img: picco, name: t('피코', 'Picco'), desc: t('빨간 목도리. 커다란 피클 병을 사려고 그늘 장사를 시작하는 친구', 'Red scarf. A friend who starts a shade business to buy a giant pickle jar') },
+      { img: pomi, name: t('포미', 'Pomi'), desc: t('파란 니트 모자. 손님과의 약속을 공책에 꼼꼼히 적는 친구', 'Blue knit hat. A friend who writes every promise to their customers in her notebook') },
+      { img: rebecca, name: t('레베카', 'Rebecca'), desc: t('노란 리본. 메이플 곁에서 메이플의 마음을 먼저 헤아리는 친구', 'Yellow ribbon. A friend who stays by Maple and thinks about how she feels') },
+      { img: maple, name: t('메이플', 'Maple'), desc: t('더운 날이면 털썩 누워 커다란 그늘을 만드는 강아지. 크래커를 좋아합니다', 'A big fluffy dog who flops down on hot days and makes a giant shade. She loves crackers') },
+      { img: olsen, name: t('미스터 올센', 'Mr. Olsen'), desc: t('분홍 레모네이드를 파는 그늘 대여점의 첫 손님', 'He sells pink lemonade and is the first customer of the shade shop') },
+      { img: plum, name: t('미시즈 플럼', 'Mrs. Plum'), desc: t('꽃과 배, 잠든 고양이를 그리는 화가', 'An artist who paints flowers, boats and sleepy cats') },
+      { img: tuck, name: t('리틀 턱', 'Little Tuck'), desc: t('빨간 커튼을 단 인형극 무대를 준비한 꼬마', 'A little one with a puppet stage and red curtains') },
+    ]}
+    chapters={['Nothing to Sell', 'The Blue Sneeze', 'Too Many Promises', 'Maple Walks Away', 'Shade for Everyone']}
+    doList={[
+      t('마치 이야기 속 현장에 있는 것 같은 느낌의 실감 오디오로 인풋합니다.', 'Takes in the story through immersive audio that feels like being right there in the scene.'),
+      t('앱으로 장소를 옮겨서 피코와 포미와 영어로 교감합니다.', 'Moves into the app and engages with Picco and Pomi in English.'),
+      t('완전한 내 목소리가 될 때까지 필요한 만큼 반복해서 대화를 나눌 수 있습니다.', 'Can talk it through as many times as needed, until the words become fully their own.'),
+      t('다양한 구어체 표현과 문장을 자연스럽게 자기 것으로 만들 수 있습니다.', 'Naturally makes a wide range of spoken expressions and sentences their own.'),
+    ]}
+    samples={[]}
+    samplesNote=""
+    pair={{ href: '/books/6-workbook', label: t('짝꿍 워크북 보기', 'See the companion workbook'), img: wbCover, aspect: 'aspect-[7/10]' }}
+  />
+</Layout>
