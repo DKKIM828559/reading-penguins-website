@@ -108,6 +108,7 @@ async function clickEl(p, sel) {
     ok(!(await p.$('#talk-video .rp-talk-sound')), tag('동영상 소리 버튼 없음'));
     ok(!!(await p.$('#talk-video .rp-talk-copy h1')) && !!(await p.$('#talk-video .rp-talk-copy a.btn-primary')), tag('첫 화면 영상 위 슬로건과 카카오 버튼'));
     ok(!(await p.$('#intro')), tag('영상 아래 소개 섹션 없음 (영상 위로 옮김)'));
+    ok(!!(await p.$('#talk-video img[src*="hero-characters-alpha.webp"]')), tag('첫 화면 영상 위 움직이는 캐릭터'));
     ok(!(await p.$('#join img[srcset*="join-kids"], #join img[src*="join-kids"]')), tag('가입 섹션 사진 없음 (텍스트만)'));
     const navHrefs = await p.$$eval('header nav a', (as) => as.map((a) => a.getAttribute('href') || ''));
     for (const h of ['#origin', '#principle', '#tutors', '#program', '#books', '#faq'])
