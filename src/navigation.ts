@@ -9,7 +9,7 @@ export const BLOG_POST_WHY = 'https://blog.naver.com/soundfirst/224507150714';
 
 export const headerData = {
   links: [
-    { text: t('리딩펭귄이란', 'About'), href: getPermalink('/#origin') },
+    { text: t('리딩펭귄이란', 'About'), href: getPermalink('/#difference') },
     { text: t('학습 원리', 'Method'), href: getPermalink('/#principle') },
     { text: t('튜터', 'Tutors'), href: getPermalink('/#tutors') },
     { text: t('프로그램', 'Program'), href: getPermalink('/#program') },
@@ -24,7 +24,7 @@ export const footerData = {
     {
       title: t('리딩펭귄', 'Reading Penguins'),
       links: [
-        { text: t('리딩펭귄이란', 'About'), href: getPermalink('/#origin') },
+        { text: t('리딩펭귄이란', 'About'), href: getPermalink('/#difference') },
         { text: t('학습 원리', 'Method'), href: getPermalink('/#principle') },
         { text: t('튜터', 'Tutors'), href: getPermalink('/#tutors') },
         { text: t('프로그램', 'Program'), href: getPermalink('/#program') },

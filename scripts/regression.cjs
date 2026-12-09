@@ -113,7 +113,7 @@ async function clickEl(p, sel) {
     ok(!!(await p.$('#talk-video .rp-hero-chars-wrap.is-in img[src*="hero-characters-v2.webp"]')), tag('첫 화면 영상 위 움직이는 캐릭터 (새 캐릭터, 늦게 불러옴)'));
     ok(!(await p.$('#join img[srcset*="join-kids"], #join img[src*="join-kids"]')), tag('가입 섹션 사진 없음 (텍스트만)'));
     const navHrefs = await p.$$eval('header nav a', (as) => as.map((a) => a.getAttribute('href') || ''));
-    for (const h of ['#origin', '#principle', '#tutors', '#program', '#books', '#faq'])
+    for (const h of ['#difference', '#principle', '#tutors', '#program', '#books', '#faq'])
       ok(navHrefs.some((x) => x.endsWith(h)), tag('메뉴 ' + h));
     ok(!navHrefs.some((x) => x.endsWith('#notes')), tag('메뉴에 칼럼 없음'));
     ok(!(await p.$('#notes')), tag('칼럼 섹션 없음'));
