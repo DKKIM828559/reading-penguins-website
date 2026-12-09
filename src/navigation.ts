@@ -42,10 +42,10 @@ export const footerData = {
   secondaryLinks: [],
   // 링크 주소는 계정이 정해지면 채웁니다 (지금은 자리만)
   socialLinks: [
-    { ariaLabel: 'Facebook', icon: 'logos:facebook', href: 'https://www.facebook.com/readingpenguins' },
-    { ariaLabel: 'Instagram', text: '<svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><defs><radialGradient id="rpIgGrad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset="0.05" stop-color="#fdf497"/><stop offset="0.45" stop-color="#fd5949"/><stop offset="0.6" stop-color="#d6249f"/><stop offset="0.9" stop-color="#285AEB"/></radialGradient></defs><rect width="24" height="24" rx="6" fill="url(#rpIgGrad)"/><rect x="5.5" y="5.5" width="13" height="13" rx="4" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="12" r="3.2" fill="none" stroke="#fff" stroke-width="1.8"/><circle cx="16.3" cy="7.7" r="1" fill="#fff"/></svg>', href: 'https://www.instagram.com/reading.penguins' },
-    { ariaLabel: 'Naver Blog', text: '<svg viewBox="0 0 24 24" class="w-5 h-5" aria-hidden="true"><rect width="24" height="24" rx="5" fill="#03C75A"/><path d="M7.5 6.5h3.1l2.9 4.3V6.5h3v11h-3.1l-2.9-4.3v4.3h-3z" fill="#fff"/></svg>', href: NAVER_BLOG },
-    { ariaLabel: 'Threads', icon: 'logos:threads-icon', href: 'https://www.threads.net/@reading.penguins' },
+    { ariaLabel: 'Facebook', icon: 'tabler:brand-facebook', href: 'https://www.facebook.com/readingpenguins' },
+    { ariaLabel: 'Instagram', icon: 'tabler:brand-instagram', href: 'https://www.instagram.com/reading.penguins' },
+    { ariaLabel: 'Naver Blog', text: '<svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9 16V8l6 8V8"/></svg>', href: NAVER_BLOG },
+    { ariaLabel: 'Threads', icon: 'tabler:brand-threads', href: 'https://www.threads.net/@reading.penguins' },
   ],
   footNote: `© 2026 리딩펭귄 Reading Penguins. All rights reserved.`,
 };
