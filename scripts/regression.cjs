@@ -116,6 +116,8 @@ async function clickEl(p, sel) {
     for (const h of ['#difference', '#principle', '#tutors', '#program', '#books', '#faq'])
       ok(navHrefs.some((x) => x.endsWith(h)), tag('메뉴 ' + h));
     ok(!navHrefs.some((x) => x.endsWith('#notes')), tag('메뉴에 칼럼 없음'));
+    const social = await p.$$eval('footer a[aria-label="Facebook"], footer a[aria-label="Instagram"], footer a[aria-label="Threads"]', (as) => as.map((x) => x.getAttribute('href') || ''));
+    ok(social.length === 3 && social.every((h) => h.startsWith('https://')), tag('하단 SNS 3개 실제 주소로 연결'));
     ok(!(await p.$('#notes')), tag('칼럼 섹션 없음'));
     const aw = await p.evaluate(() => {
       const a = document.getElementById('why-we-wrote');
