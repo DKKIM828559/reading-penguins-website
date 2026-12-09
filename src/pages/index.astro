@@ -400,7 +400,7 @@ const faqs = [
           <span class="rp-hero-shadow" aria-hidden="true"></span>
           <img
             data-src="/video/hero-characters-v2.webp"
-            alt={t('피코와 포미, 레베카, 그리고 개 메이플', 'Picco, Pomi, Rebecca and Maple the dog')}
+            alt="피코, 포미, 레베카와 메이플 (Picco, Pomi, Rebecca and Maple)"
             width="520"
             height="279"
             class="rp-hero-chars relative block h-auto w-full"
@@ -722,7 +722,7 @@ const faqs = [
       <table class="w-full border-collapse text-left">
         <thead>
           <tr>
-            <th scope="col" class="w-[22%] bg-white px-5 py-5 dark:bg-slate-900"><span class="sr-only">기준</span></th>
+            <th scope="col" class="w-[22%] bg-white px-5 py-5 dark:bg-slate-900"><span class="sr-only" set:html={t('기준', 'Criteria')} /></th>
             {
               alternatives.map((alt) => (
                 <th scope="col" class="w-[24%] bg-slate-50 px-5 py-5 align-bottom dark:bg-slate-800">
@@ -803,7 +803,7 @@ const faqs = [
   </WidgetWrapper>
 
   <!-- 2. 솔루션 -->
-  <WidgetWrapper id="program" containerClass="max-w-6xl lg:pb-0 motion-safe:md:opacity-100 motion-safe:md:intersect:animate-none">
+  <WidgetWrapper id="program" containerClass="max-w-6xl motion-safe:md:opacity-100 motion-safe:md:intersect:animate-none">
     <Fragment slot="bg">
       <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
     </Fragment>
@@ -820,56 +820,8 @@ const faqs = [
       classes={H}
     />
 
-    <!-- 데스크톱: 스크롤에 따라 장면이 넘어가는 고정 화면 -->
-    <div class="rp-story relative hidden lg:block" style={`height:${scenes.length * 85 + 30}vh`}>
-      <div class="sticky top-[73px] flex h-[calc(100vh-73px)] items-center">
-        <div class="grid w-full grid-cols-[2fr_3fr] items-center gap-12">
-          <div class="relative h-[340px]">
-            <div class="mb-8 flex items-center gap-3">
-              {
-                scenes.map((_, i) => (
-                  <span class="rp-story-dot h-1.5 w-10 rounded-full bg-slate-200" data-i={i} />
-                ))
-              }
-            </div>
-            {
-              scenes.map((sc, i) => (
-                <div class="rp-story-text absolute inset-x-0 top-12" data-i={i}>
-                  <div class="flex items-baseline gap-4">
-                    <span class="text-6xl font-bold text-slate-200 tabular-nums">0{i + 1}</span>
-                    <span
-                      class="rounded-full bg-[var(--rp-navy)] px-3 py-1 text-sm font-bold text-white"
-                      set:html={sc.tag}
-                    />
-                  </div>
-                  <h3 class="mt-5 text-3xl font-bold text-heading" set:html={sc.title} />
-                  <p class="mt-4 max-w-md text-lg leading-relaxed text-muted" set:html={sc.text} />
-                </div>
-              ))
-            }
-          </div>
-          <div class="rounded-[28px] bg-slate-900 p-3 shadow-2xl">
-            <div class="relative aspect-[16/9] overflow-hidden rounded-[18px] bg-white">
-              {
-                scenes.map((sc, i) => (
-                  <AstroImage
-                    src={sc.img}
-                    alt={sc.alt}
-                    widths={[720, 1080, 1440]}
-                    sizes="680px"
-                    class="rp-story-img absolute inset-0 h-full w-full object-cover object-top"
-                    data-i={i}
-                  />
-                ))
-              }
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- 태블릿·휴대폰: 장면을 차례로 쌓기 -->
-    <ol class="space-y-14 lg:hidden">
+    <!-- 4단계: PC는 4개 나란히, 태블릿 2열, 휴대폰은 차례로 쌓기 (DK 2026-12-09) -->
+    <ol class="rp-steps grid gap-14 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-4 lg:gap-6">
       {
         scenes.map((sc, i) => (
           <li>
@@ -879,7 +831,7 @@ const faqs = [
                   src={sc.img}
                   alt={sc.alt}
                   widths={[400, 800]}
-                  sizes="100vw"
+                  sizes="(min-width: 1024px) 280px, (min-width: 768px) 50vw, 100vw"
                   class="h-full w-full object-cover object-top"
                 />
               </div>
@@ -891,8 +843,8 @@ const faqs = [
                 set:html={sc.tag}
               />
             </div>
-            <h3 class="mt-3 text-xl font-bold text-heading" set:html={sc.title} />
-            <p class="mt-2 text-muted" set:html={sc.text} />
+            <h3 class="mt-3 text-xl font-bold text-heading lg:text-lg" set:html={sc.title} />
+            <p class="mt-2 break-keep text-muted lg:text-[15px] lg:leading-relaxed" set:html={sc.text} />
           </li>
         ))
       }
@@ -939,7 +891,7 @@ const faqs = [
 
   <!-- 저자 후기: 왜 직접 만들었을까요 (DK 승인 문안 2026-12-06). 사이트 공통 레이아웃과 다르게, 책 후기처럼 좁은 단 · 세리프 -->
   <section id="why-we-wrote" class="rp-afterword not-prose">
-    <div class="mx-auto max-w-[640px] px-6 py-20 md:py-28">
+    <div class="mx-auto max-w-[640px] px-6 py-16 md:py-20">
       <span class="rp-aw-rule" aria-hidden="true"></span>
       <h2 class="rp-aw-title" set:html={t('좋은 영어책은 이미 많습니다.<br />그런데 왜 직접 만들까요?', 'There are already plenty of good English books.<br />So why do we write our own?')} />
       <p class="rp-aw-lead" set:html={t('리딩펭귄은 이야기를 쓸 때, 책을 읽고 난 아이가 어떤 말을 하고 싶어질지부터 생각했습니다.', 'When we write a story, we start by asking what a child will want to say after reading it.')} />
@@ -1138,7 +1090,7 @@ const faqs = [
     </Fragment>
   </CallToAction>
 
-  <StickyCTA text={CTA_LABEL} href={KAKAO_CHANNEL} target="_blank" />
+  <StickyCTA text={CTA_LABEL} href={KAKAO_CHANNEL} target="_blank" hideWhen="#trial, #join, footer" />
 
 <script is:inline>
   (function () {

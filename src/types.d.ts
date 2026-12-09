@@ -483,6 +483,8 @@ export interface StickyCTA {
   showAfter?: number;
   /** Hide on md screens and up (default true). */
   mobileOnly?: boolean;
+  /** CSS selector: hide the bar while any matching element is on screen. */
+  hideWhen?: string;
 }
 
 export interface Integration {

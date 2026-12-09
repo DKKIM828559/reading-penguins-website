@@ -118,6 +118,8 @@ async function clickEl(p, sel) {
     ok(!navHrefs.some((x) => x.endsWith('#notes')), tag('메뉴에 칼럼 없음'));
     const social = await p.$$eval('footer a[aria-label="Facebook"], footer a[aria-label="Instagram"], footer a[aria-label="Threads"]', (as) => as.map((x) => x.getAttribute('href') || ''));
     ok(social.length === 3 && social.every((h) => h.startsWith('https://')), tag('하단 SNS 3개 실제 주소로 연결'));
+    ok(!!(await p.$('#program .rp-steps')) && (await p.$$('#program .rp-steps > li')).length === 4, tag('프로그램 4단계 한 번에 보임'));
+    ok((await p.$eval('aw-sticky-cta', (e) => e.dataset.hideWhen || '')).includes('#trial'), tag('고정 버튼: 같은 버튼 섹션에서 숨김 설정'));
     ok(!(await p.$('#notes')), tag('칼럼 섹션 없음'));
     const aw = await p.evaluate(() => {
       const a = document.getElementById('why-we-wrote');

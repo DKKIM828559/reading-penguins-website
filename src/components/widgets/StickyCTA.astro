@@ -6,12 +6,13 @@ import type { StickyCTA as Props } from '~/types';
 // visitor has scrolled past `showAfter` pixels. Mobile-only by default,
 // where the hero button is long gone by the time the reader decides.
 
-const { text, href, label, target, icon = 'tabler:arrow-right', showAfter = 600, mobileOnly = true, id } = Astro.props;
+const { text, href, label, target, icon = 'tabler:arrow-right', showAfter = 600, mobileOnly = true, id, hideWhen } = Astro.props;
 ---
 
 <aw-sticky-cta
   id={id}
   data-show-after={showAfter}
+  data-hide-when={hideWhen}
   class:list={[
     'fixed inset-x-0 bottom-0 z-40 translate-y-full transition-transform duration-300 motion-reduce:transition-none',
     mobileOnly ? 'md:hidden' : '',
@@ -31,10 +32,20 @@ const { text, href, label, target, icon = 'tabler:arrow-right', showAfter = 600,
     connectedCallback() {
       const threshold = Number(this.dataset.showAfter ?? 600);
       let ticking = false;
+      // 같은 버튼이 있는 섹션이 화면에 보이면 고정 버튼을 숨김
+      const seen = new Set<Element>();
       const update = () => {
-        this.classList.toggle('translate-y-full', window.scrollY < threshold);
+        this.classList.toggle('translate-y-full', window.scrollY < threshold || seen.size > 0);
         ticking = false;
       };
+      const sel = this.dataset.hideWhen;
+      if (sel && 'IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => (e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)));
+          update();
+        });
+        document.querySelectorAll(sel).forEach((el) => io.observe(el));
+      }
       this.hidden = false;
       window.addEventListener(
         'scroll',
