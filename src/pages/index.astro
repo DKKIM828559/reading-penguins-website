@@ -412,12 +412,11 @@ const faqs = [
         <div class="rp-hero-chars-wrap pointer-events-none absolute right-4 bottom-[calc(100%+4px)] w-[44%] md:hidden">
           <span class="rp-hero-shadow" aria-hidden="true"></span>
           <img
-            src="/video/hero-characters-alpha.webp"
+            data-src="/video/hero-characters-v2.webp"
             alt={t('피코와 포미, 레베카, 그리고 개 메이플', 'Picco, Pomi, Rebecca and Maple the dog')}
-            width="800"
-            height="430"
+            width="520"
+            height="279"
             class="rp-hero-chars relative block h-auto w-full"
-            fetchpriority="high"
             decoding="async"
           />
         </div>
@@ -426,10 +425,10 @@ const faqs = [
     <div class="rp-hero-chars-wrap pointer-events-none absolute right-[5%] bottom-[11%] hidden w-[30vw] max-w-[460px] md:block">
       <span class="rp-hero-shadow" aria-hidden="true"></span>
       <img
-        src="/video/hero-characters-alpha.webp"
+        data-src="/video/hero-characters-v2.webp"
         alt=""
-        width="800"
-        height="430"
+        width="520"
+        height="279"
         class="rp-hero-chars relative block h-auto w-full"
         decoding="async"
       />
@@ -459,6 +458,17 @@ const faqs = [
         var p = v.play && v.play();
         if (p && p.catch) p.catch(function () {});
         v.addEventListener('click', function () { if (v.paused) v.play(); });
+        // 캐릭터 그림은 화면이 다 뜬 뒤에 불러옴 (용량 큼)
+        function loadChars() {
+          sec.querySelectorAll('img[data-src]').forEach(function (im) {
+            if (im.offsetParent === null && getComputedStyle(im.parentNode).display === 'none') return;
+            im.addEventListener('load', function () { im.parentNode.classList.add('is-in'); });
+            im.src = im.dataset.src; im.removeAttribute('data-src');
+          });
+        }
+        if (document.readyState === 'complete') setTimeout(loadChars, 300);
+        else window.addEventListener('load', function () { setTimeout(loadChars, 300); });
+        window.addEventListener('resize', loadChars);
       }
       setup();
       document.addEventListener('astro:page-load', setup);
