@@ -278,8 +278,8 @@ const faqs = [
   {
     title: t('어떤 아이에게 맞나요?', 'Which children is it for?'),
     description: t(
-      '전이리더스는 영어로 말하기 시작했고 유창성이 자라기 시작한 아이를 위해 만들었습니다. 챕터북을 혼자 읽기 시작한 아이, 또는 SR 2.1 이상인 아이에게 추천합니다.',
-      'Transitional Readers is made for children who have started speaking English and whose fluency is beginning to grow. We recommend it for children who have started reading chapter books on their own, or who read at SR 2.1 or above.'
+      '전이리더스는 영어로 말하기 시작했고 유창성이 자라기 시작한 7~10세 아이를 위해 만들었습니다. 챕터북을 혼자 읽기 시작한 아이, 또는 SR 2.1 이상인 아이에게 추천합니다.',
+      'Transitional Readers is made for children aged 7 to 10 who have started speaking English and whose fluency is beginning to grow. We recommend it for children who have started reading chapter books on their own, or who read at SR 2.1 or above.'
     ),
   },
   {
@@ -915,9 +915,10 @@ const faqs = [
       <ul class="mt-3 space-y-2 text-white/90">
         {
           [
-            t('영어로 자기 생각을 짧게라도 말할 수 있는 아이', 'can say what they think in English, even briefly'),
-            t('챕터북을 혼자 읽기 시작한 아이', 'have started reading chapter books on their own'),
-            t('SR 2.1 이상인 아이', 'read at SR 2.1 or above'),
+            t('7~10세', 'are 7 to 10 years old'),
+            t('영어발화가 트인 아이', 'have started speaking English'),
+            t('말하기 유창성이 필요한 아이', 'need to grow their speaking fluency'),
+            t('독해가 아닌 원서 독서를 원하는 아이', 'want real book reading, not reading comprehension drills'),
           ].map((x) => (
             <li class="flex items-start gap-3">
               <Icon name="tabler:check" class="mt-0.5 h-5 w-5 shrink-0 text-[var(--rp-peach)]" />
