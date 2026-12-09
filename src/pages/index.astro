@@ -379,7 +379,7 @@ const faqs = [
     ></video>
     <!-- 영상 위 문구 (아래 소개 섹션에서 옮김) -->
     <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgb(27_58_75/0.88)] via-[rgb(27_58_75/0.35)] to-transparent md:bg-gradient-to-l md:from-[rgb(27_58_75/0.82)] md:via-[rgb(27_58_75/0.35)] md:to-transparent"></div>
-    <div class="pointer-events-none absolute inset-0 flex items-end md:items-center md:justify-end">
+    <div class="pointer-events-none absolute inset-0 flex items-end md:items-start md:justify-end md:pt-[11vh]">
       <div class="rp-talk-copy w-full px-6 pb-20 md:w-[46%] md:max-w-[560px] md:px-0 md:pb-0 md:pr-[6vw]">
         <p class="text-xs font-bold tracking-[0.2em] text-white/80">LISTEN · THINK · SPEAK</p>
         <h1
@@ -409,16 +409,30 @@ const faqs = [
             'We’ll send January 2027 pilot invitations through our KakaoTalk channel.'
           )}
         />
-        <img
-          src="/video/hero-characters-alpha.webp"
-          alt={t('피코와 포미, 레베카, 그리고 개 메이플', 'Picco, Pomi, Rebecca and Maple the dog')}
-          width="800"
-          height="430"
-          class="rp-hero-chars mt-5 ml-auto block h-auto w-[62%] drop-shadow-lg md:mt-8 md:w-[82%] md:max-w-[440px]"
-          fetchpriority="high"
-          decoding="async"
-        />
+        <div class="rp-hero-chars-wrap relative mt-5 ml-auto w-[62%] md:hidden">
+          <span class="rp-hero-shadow" aria-hidden="true"></span>
+          <img
+            src="/video/hero-characters-alpha.webp"
+            alt={t('피코와 포미, 레베카, 그리고 개 메이플', 'Picco, Pomi, Rebecca and Maple the dog')}
+            width="800"
+            height="430"
+            class="rp-hero-chars relative block h-auto w-full"
+            fetchpriority="high"
+            decoding="async"
+          />
+        </div>
       </div>
+    </div>
+    <div class="rp-hero-chars-wrap pointer-events-none absolute right-[5%] bottom-[11%] hidden w-[30vw] max-w-[460px] md:block">
+      <span class="rp-hero-shadow" aria-hidden="true"></span>
+      <img
+        src="/video/hero-characters-alpha.webp"
+        alt=""
+        width="800"
+        height="430"
+        class="rp-hero-chars relative block h-auto w-full"
+        decoding="async"
+      />
     </div>
     <a
       href="#problem"
