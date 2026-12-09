@@ -463,6 +463,26 @@ const faqs = [
   </script>
 
 
+  <!-- 무료체험 (DK 2026-12-09): 첫 화면 버튼을 이곳으로 옮김. 첫 화면 아래 화살표가 이 섹션으로 연결 -->
+  <section id="trial" class="not-prose scroll-mt-[76px] bg-[var(--rp-cream,#faf6ef)] dark:bg-transparent">
+    <div class="mx-auto max-w-3xl px-6 py-14 text-center md:py-16">
+      <h2 class="font-heading text-[1.65rem] leading-[1.3] font-bold text-heading md:text-[2rem]" set:html={t('무료체험', 'Free trial')} />
+      <p
+        class="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed break-keep text-muted md:text-base"
+        set:html={t(
+          '2027년 1월 무료체험 안내를 카카오톡 채널로 보내드립니다.',
+          'We’ll send January 2027 free trial invitations through our KakaoTalk channel.'
+        )}
+      />
+      <div class="rp-trial-btns mx-auto mt-7 grid max-w-[460px] grid-cols-2 gap-3">
+        <a href={KAKAO_CHANNEL} target="_blank" rel="noopener" class="btn-primary w-full justify-center">
+          <Icon name="tabler:message-circle" class="mr-1.5 h-5 w-5 shrink-0" /><span set:html={CTA_LABEL} />
+        </a>
+        <a href="#principle" class="btn-secondary w-full justify-center" set:html={t('왜 리딩펭귄인가', 'Why Reading Penguins')} />
+      </div>
+    </div>
+  </section>
+
   <!-- 0. 문제와 탄생 -->
   <WidgetWrapper id="problem" containerClass="max-w-5xl py-16 md:py-20">
     <Headline
@@ -485,26 +505,6 @@ const faqs = [
       }
     </ol>
   </WidgetWrapper>
-
-  <!-- 무료체험 (DK 2026-12-09): 첫 화면 버튼을 이곳으로 옮김. 문제 섹션을 한 번 더 읽게 하려고 세 번째 자리에 둠. 첫 화면 아래 화살표가 이 섹션으로 연결 -->
-  <section id="trial" class="not-prose scroll-mt-[76px] bg-[var(--rp-cream,#faf6ef)] dark:bg-transparent">
-    <div class="mx-auto max-w-3xl px-6 py-14 text-center md:py-16">
-      <h2 class="font-heading text-[1.65rem] leading-[1.3] font-bold text-heading md:text-[2rem]" set:html={t('무료체험', 'Free trial')} />
-      <p
-        class="mx-auto mt-3 max-w-xl text-[15px] leading-relaxed break-keep text-muted md:text-base"
-        set:html={t(
-          '2027년 1월 무료체험 안내를 카카오톡 채널로 보내드립니다.',
-          'We’ll send January 2027 free trial invitations through our KakaoTalk channel.'
-        )}
-      />
-      <div class="rp-trial-btns mx-auto mt-7 grid max-w-[460px] grid-cols-2 gap-3">
-        <a href={KAKAO_CHANNEL} target="_blank" rel="noopener" class="btn-primary w-full justify-center">
-          <Icon name="tabler:message-circle" class="mr-1.5 h-5 w-5 shrink-0" /><span set:html={CTA_LABEL} />
-        </a>
-        <a href="#problem" class="btn-secondary w-full justify-center" set:html={t('왜 리딩펭귄인가', 'Why Reading Penguins')} />
-      </div>
-    </div>
-  </section>
 
   <!-- 0-1. 리딩펭귄이란? -->
   <WidgetWrapper id="origin" containerClass="max-w-6xl py-20 md:py-24 lg:py-24 lg:flex lg:items-center lg:min-h-[min(56vw,760px)]">
