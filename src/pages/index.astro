@@ -1,7 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 
-import Hero2 from '~/components/widgets/Hero2.astro';
+
 import { Icon } from 'astro-icon/components';
 import FAQs from '~/components/widgets/FAQs.astro';
 import CallToAction from '~/components/widgets/CallToAction.astro';
@@ -364,7 +364,7 @@ const faqs = [
     })();
   </script>
 
-  <!-- 첫 화면 동영상: 글 없이 영상만, 소리 없음, 아래 화살표 -->
+  <!-- 첫 화면 동영상: 소리 없음, 위에 문구와 버튼, 아래 화살표 -->
   <section id="talk-video" class="not-prose relative h-[calc(100svh-var(--rp-hdr,73px))] w-full overflow-hidden bg-[var(--rp-navy)]">
     <video
       class="rp-talk-video absolute inset-0 h-full w-full object-cover object-[38%_45%]"
@@ -377,8 +377,42 @@ const faqs = [
       preload="auto"
       aria-label={'아이가 헤드셋을 쓰고 태블릿 속 피코, 포미와 영어로 대화하는 장면'}
     ></video>
+    <!-- 영상 위 문구 (아래 소개 섹션에서 옮김) -->
+    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[rgb(27_58_75/0.88)] via-[rgb(27_58_75/0.35)] to-transparent md:bg-gradient-to-l md:from-[rgb(27_58_75/0.82)] md:via-[rgb(27_58_75/0.35)] md:to-transparent"></div>
+    <div class="pointer-events-none absolute inset-0 flex items-end md:items-center md:justify-end">
+      <div class="rp-talk-copy w-full px-6 pb-20 md:w-[46%] md:max-w-[560px] md:px-0 md:pb-0 md:pr-[6vw]">
+        <p class="text-xs font-bold tracking-[0.2em] text-white/80">LISTEN · THINK · SPEAK</p>
+        <h1
+          class="mt-3 font-heading text-[1.9rem] leading-[1.25] font-bold break-keep text-white drop-shadow-sm md:text-[2.6rem]"
+          set:html={t(
+            "<span class='md:whitespace-nowrap'>스피킹 유창성을 키우는</span> <span class='md:block'>영어독서를 만듭니다.</span>",
+            "<span class='md:whitespace-nowrap'>English reading that</span> <span class='md:block'>grows speaking fluency.</span>"
+          )}
+        />
+        <p
+          class="mt-4 text-[15px] leading-relaxed break-keep text-white/90 md:text-lg"
+          set:html={t(
+            '먼저 생각을 채워주고, 자신의 목소리로 표현하게 합니다.',
+            'We fill the thinking first, then let children express it in their own words.'
+          )}
+        />
+        <div class="pointer-events-auto mt-7 flex flex-wrap gap-3">
+          <a href={KAKAO_CHANNEL} target="_blank" rel="noopener" class="btn-primary">
+            <Icon name="tabler:message-circle" class="mr-1.5 h-5 w-5" /><span set:html={CTA_LABEL} />
+          </a>
+          <a href="#problem" class="btn border-white/70 bg-white/10 text-white hover:bg-white/20" set:html={t('왜 리딩펭귄인가', 'Why Reading Penguins')} />
+        </div>
+        <p
+          class="mt-5 text-sm text-white/75"
+          set:html={t(
+            '2027년 1월 파일럿 참여 안내를 카카오톡 채널로 보내드립니다.',
+            'We’ll send January 2027 pilot invitations through our KakaoTalk channel.'
+          )}
+        />
+      </div>
+    </div>
     <a
-      href="#intro"
+      href="#problem"
       class="absolute bottom-5 left-1/2 z-10 -translate-x-1/2 rounded-full p-2 text-white/90 drop-shadow transition hover:text-white md:bottom-8"
       aria-label="Scroll down"
     >
@@ -408,40 +442,9 @@ const faqs = [
     })();
   </script>
 
-  <!-- Hero -->
-  <Hero2
-    id="intro"
-    tagline="LISTEN · THINK · SPEAK"
-    title={t(
-      "<span class='md:whitespace-nowrap'>스피킹 유창성을 키우는</span> <span class='md:block'>영어독서를 만듭니다.</span>",
-      "<span class='md:whitespace-nowrap'>English reading that</span> <span class='md:block'>grows speaking fluency.</span>"
-    )}
-    subtitle={t(
-      '먼저 생각을 채워주고, 자신의 목소리로 표현하게 합니다.',
-      'We fill the thinking first, then let children express it in their own words.'
-    )}
-    actions={[
-      { variant: 'primary', text: CTA_LABEL, href: KAKAO_CHANNEL, target: '_blank', icon: 'tabler:message-circle' },
-      { text: t('왜 리딩펭귄인가', 'Why Reading Penguins'), href: '#problem' },
-    ]}
-    image={'<img src="/video/hero-characters.webp" alt="피코와 포미, 친구들, 그리고 개 메이플" width="1000" height="538" class="mx-auto w-full max-w-[560px] h-auto" fetchpriority="high" decoding="async" />'}
-  >
-    <Fragment slot="bg">
-      <div class="absolute inset-0 bg-white dark:bg-transparent"></div>
-    </Fragment>
-    <Fragment slot="content">
-      <p
-        class="mt-6 text-sm text-muted"
-        set:html={t(
-          '2027년 1월 파일럿 참여 안내를 카카오톡 채널로 보내드립니다.',
-          'We’ll send January 2027 pilot invitations through our KakaoTalk channel.'
-        )}
-      />
-    </Fragment>
-  </Hero2>
 
   <!-- 0. 문제와 탄생 -->
-  <WidgetWrapper id="problem" containerClass="max-w-6xl">
+  <WidgetWrapper id="problem" containerClass="max-w-5xl py-20 md:py-28">
     <Headline
       tagline={t('문제', 'The problem')}
       title={t(
@@ -450,13 +453,13 @@ const faqs = [
       )}
       classes={H}
     />
-    <ol class="grid gap-x-10 gap-y-8 md:grid-cols-3">
+    <ol class="rp-problems mt-2 divide-y divide-gray-200 border-y border-gray-200 md:mt-6 dark:divide-gray-700 dark:border-gray-700">
       {
         problems.map((p, i) => (
-          <li class="border-t-2 border-primary pt-5">
-            <span class="text-sm font-bold text-secondary">{`0${i + 1}`}</span>
-            <h3 class="mt-2 text-lg leading-snug font-bold text-heading" set:html={p.title} />
-            {p.text && <p class="mt-3 text-muted" set:html={p.text} />}
+          <li class="grid gap-x-12 gap-y-3 py-9 md:grid-cols-[88px_minmax(0,0.9fr)_minmax(0,1.3fr)] md:items-center md:py-12">
+            <span class="font-heading text-[2.25rem] leading-none font-bold text-secondary md:text-5xl">{`0${i + 1}`}</span>
+            <h3 class="text-xl leading-snug font-bold break-keep text-heading md:text-[1.6rem]" set:html={p.title} />
+            {p.text && <p class="text-base leading-[1.85] break-keep text-muted md:text-[17px]" set:html={p.text} />}
           </li>
         ))
       }
