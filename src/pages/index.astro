@@ -144,45 +144,43 @@ const diffRows = [
 
 /* 2. 프로그램: 스크롤 스토리 장면 */
 const scenes = [
+  { img: app1, cap: t('챕터 고르기', 'Choose a chapter'), alt: '전이리더스 앱의 챕터 선택 화면' },
+  { img: app2, cap: t('Echo · 따라 말하기', 'Echo'), alt: '전이리더스 앱의 Echo 화면' },
+  { img: app3, cap: t('Role · 역할 말하기', 'Role play'), alt: '전이리더스 앱의 역할 말하기 화면' },
+  { img: app4, cap: t('Story Questions', 'Story Questions'), alt: '전이리더스 앱의 Story Questions 화면' },
+];
+
+/* 프로그램 5일 구성 (DK 2026-12-10) */
+const days = [
   {
-    tag: t('채우기', 'Fill'),
-    title: t('스며 듣기', 'Soak in the story'),
-    text: t(
-      '챕터를 고르면 피코와 포미의 좌충우돌 대화가 이어지고, 아이는 그 현장 속으로 빠져들게 됩니다.',
-      'Choose a chapter and Picco and Pomi’s lively back and forth begins, and children are drawn right into the scene.'
-    ),
-    img: app1,
-    alt: '전이리더스 앱의 챕터 선택 화면',
+    day: 'DAY 1 · Input & Echo',
+    title: t('이야기 속 영어를 내 입으로', 'The story’s English, in my own mouth'),
+    text: t('이야기 듣기, 핵심 구문 따라 말하기, 감정을 바꾸어 표현하기, 문장을 연결해 말하기.', 'Listening to the story, echoing key phrases, saying them with different feelings, and linking sentences together.'),
+    goal: t('충분한 인풋과 발화 자동화', 'Rich input and automatic speech'),
   },
   {
-    tag: t('꺼내기', 'Bring out'),
-    title: t('따라 말하기', 'Echo'),
-    text: t(
-      '자신의 목소리가 될 수 있게, 핵심 문장은 피코와 포미가 직접 따라 하게 하고 확인시킵니다.',
-      'So that the words become their own voice, Picco and Pomi have children repeat each key sentence and check it with them.'
-    ),
-    img: app2,
-    alt: '전이리더스 앱의 Echo 화면',
+    day: 'DAY 2 · Role Play',
+    title: t('이야기 속 인물이 되어 보기', 'Becoming a character in the story'),
+    text: t('피코와 포미의 역할을 번갈아 수행하고, 상대의 대사에 반응하며 여러 장면을 경험.', 'Taking turns as Picco and Pomi, responding to the other character’s lines across several scenes.'),
+    goal: t('상대의 말을 듣고 적절하게 응답', 'Listening and responding appropriately'),
   },
   {
-    tag: t('꺼내기', 'Bring out'),
-    title: t('캐릭터 역할극', 'Character role play'),
-    text: t(
-      '이야기 속 등장인물이 되어 대사를 말합니다. 익숙해지면 대사를 보지 않고 표현합니다.',
-      'Children become characters in the story and speak their lines. Once comfortable, they express them without looking at the lines.'
-    ),
-    img: app3,
-    alt: '전이리더스 앱의 Theater 화면',
+    day: 'DAY 3 · Theater',
+    title: t('하나의 이야기를 공연하기', 'Performing one story'),
+    text: t('대본이 있는 공연, 대본을 가린 공연, 도움이 필요한 장면 다시 연습하기.', 'Performing with the script, performing with the script hidden, and practicing again the scenes that need help.'),
+    goal: t('연속 발화와 표현력', 'Continuous speech and expressiveness'),
   },
   {
-    tag: t('넓히기', 'Expand'),
-    title: t('자기 말로 이야기하기', 'Tell it in their own words'),
-    text: t(
-      '피코와 포미가 묻고, 아이는 자기 생각을 영어로 말합니다. 정답은 없습니다. 더 하고 싶은 이야기는 원어민 선생님과의 레슨으로 이어집니다.',
-      'Picco and Pomi ask, and children say what they think in English. There are no right answers. Anything more they want to say continues in lessons with a native tutor.'
-    ),
-    img: app4,
-    alt: '전이리더스 앱의 Story Questions 화면',
+    day: 'DAY 4 · Story Questions',
+    title: t('이야기를 가지고 생각을 나누기', 'Sharing thoughts about the story'),
+    text: t('사건과 단서, 인물의 생각, 자신의 판단, 반대 의견과 개인적인 경험에 관한 대화.', 'Conversations about events and clues, characters’ thoughts, their own judgment, opposing views and personal experiences.'),
+    goal: t('자발적인 문장 구성과 설명 능력', 'Building their own sentences and explaining'),
+  },
+  {
+    day: 'DAY 5 · Retelling & Free Talk',
+    title: t('이야기를 나의 영어로 만들기', 'Making the story my own English'),
+    text: t('자기 말로 이야기하기, 다음 사건 예측하기, 자신의 경험을 이야기와 연결하기.', 'Retelling in their own words, predicting what happens next, and connecting their own experiences to the story.'),
+    goal: t('학습한 영어의 전이와 내재화', 'Transfer and internalization of the English they learned'),
   },
 ];
 
@@ -820,35 +818,44 @@ const faqs = [
       classes={H}
     />
 
-    <!-- 4단계: PC는 4개 나란히, 태블릿 2열, 휴대폰은 차례로 쌓기 (DK 2026-12-09) -->
-    <ol class="rp-steps grid gap-14 md:grid-cols-2 md:gap-x-8 md:gap-y-12 lg:grid-cols-4 lg:gap-6">
+    <!-- 5일 구성: PC 5열, 태블릿 2열, 휴대폰 차례로 (DK 2026-12-10) -->
+    <ol class="rp-days grid gap-4 md:grid-cols-2 lg:grid-cols-5 lg:gap-4">
       {
-        scenes.map((sc, i) => (
-          <li>
-            <div class="rounded-[20px] bg-slate-900 p-2 shadow-xl">
-              <div class="relative aspect-[16/9] overflow-hidden rounded-[14px] bg-white">
-                <AstroImage
-                  src={sc.img}
-                  alt={sc.alt}
-                  widths={[400, 800]}
-                  sizes="(min-width: 1024px) 280px, (min-width: 768px) 50vw, 100vw"
-                  class="h-full w-full object-cover object-top"
-                />
-              </div>
-            </div>
-            <div class="mt-5 flex items-baseline gap-3">
-              <span class="text-4xl font-bold text-slate-200 tabular-nums">0{i + 1}</span>
-              <span
-                class="rounded-full bg-[var(--rp-navy)] px-3 py-1 text-sm font-bold text-white"
-                set:html={sc.tag}
-              />
-            </div>
-            <h3 class="mt-3 text-xl font-bold text-heading lg:text-lg" set:html={sc.title} />
-            <p class="mt-2 break-keep text-muted lg:text-[15px] lg:leading-relaxed" set:html={sc.text} />
+        days.map((d) => (
+          <li class="flex flex-col rounded-2xl border border-slate-200 bg-white p-5 dark:border-slate-700 dark:bg-slate-900">
+            <span class="self-start rounded-full bg-[var(--rp-navy)] px-3 py-1 text-[11px] font-bold whitespace-nowrap text-white lg:px-2.5 lg:text-[10.5px] xl:text-[11px]">{d.day}</span>
+            <h3 class="mt-4 text-lg leading-snug font-bold break-keep text-heading" set:html={d.title} />
+            <p class="mt-2 flex-1 text-[15px] leading-relaxed break-keep text-muted" set:html={d.text} />
+            <p class="mt-4 border-t border-slate-200 pt-3 text-sm leading-snug break-keep text-heading lg:min-h-[4.6rem] dark:border-slate-700">
+              <span class="block text-xs font-bold text-[var(--rp-peach)]" set:html={t('목표', 'Goal')} />
+              <span class="mt-0.5 block" set:html={d.goal} />
+            </p>
           </li>
         ))
       }
     </ol>
+
+    <!-- 앱 화면 -->
+    <ul class="rp-shots mt-12 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
+      {
+        scenes.map((sc) => (
+          <li>
+            <div class="rounded-[16px] bg-slate-900 p-1.5 shadow-lg">
+              <div class="relative aspect-[16/9] overflow-hidden rounded-[11px] bg-white">
+                <AstroImage
+                  src={sc.img}
+                  alt={sc.alt}
+                  widths={[400, 800]}
+                  sizes="(min-width: 1024px) 280px, 50vw"
+                  class="h-full w-full object-cover object-top"
+                />
+              </div>
+            </div>
+            <p class="mt-2 text-center text-xs font-medium text-muted" set:html={sc.cap} />
+          </li>
+        ))
+      }
+    </ul>
   </WidgetWrapper>
 
   <!-- 3. 세부: 콘텐츠 -->
